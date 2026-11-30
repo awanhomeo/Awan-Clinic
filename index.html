@@ -123,6 +123,7 @@ async function exportBackup(){let data=await all(),blob=new Blob([JSON.stringify
 async function importBackup(e){let f=e.target.files[0];if(!f)return;let j=JSON.parse(await f.text());for(let p of j.patients||[])await put(p);alert('بیک اپ بحال ہوگیا');}
 let googleAccessToken = null;
 let syncInProgress = false;
+  let autoSyncInProgress = false;
 function connectGoogle() {
   if (!window.google || !google.accounts?.oauth2) {
     alert('Google سروس لوڈ نہیں ہوئی۔ صفحہ دوبارہ کھولیں۔');
@@ -388,10 +389,10 @@ updated++;
     if (typeof renderPatients === 'function') {
       renderPatients();
     }
-
+return true;
   } catch (error) {
     $('syncLog').textContent = 'Sync ناکام: ' + error.message;
-
+return false;
   } finally {
     syncInProgress = false;
   }

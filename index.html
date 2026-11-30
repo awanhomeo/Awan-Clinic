@@ -94,15 +94,12 @@ let visits=old?.visits||[];let ix=visits.findIndex(v=>v.id===visitId);if(ix>=0)v
 let p={id,serial:old?.serial||Math.max(0,...patients.map(x=>Number(x.serial)||0))+1,name:$('name').value,age:$('age').value,gender:$('gender').value,address:$('address').value,phone:$('phone').value,photo,reports,visits,updatedAt:Date.now(),syncStatus:'pending'};
 await put(p);
 
-if (navigator.onLine && googleAccessToken) {
-  await syncToGoogleCloud();
-  await syncFromGoogleCloud();
-}
+// Automatic sync temporarily disabled
 alert('ریکارڈ محفوظ ہوگیا');
 resetForm();
 show('search');
 };
-async function renderPatients(){let q=($('q')?.value||'').toLowerCase(),ps=await all();ps=ps.filter(p=>[p.serial,p.name,p.address,p.phone].some(v=>String(v||'').toLowerCase().includes(q))).sort((a,b)=>a.serial-b.serial);
+  async function renderPatients(){let q=($('q')?.value||'').toLowerCase(),ps=await all();ps=ps.filter(p=>[p.serial,p.name,p.address,p.phone].some(v=>String(v||'').toLowerCase().includes(q))).sort((a,b)=>a.serial-b.serial);
 $('patientRows').innerHTML=ps.map(p=>`<tr><td>${p.serial}</td><td>${esc(p.name)}</td><td>${esc(p.age)}<br>${esc(p.gender)}</td><td>${esc(p.phone||'')}</td><td>${p.visits.length}</td><td><div class="actions"><button onclick="viewPatient('${p.id}')">کھولیں</button><button class="secondary" onclick="editPatient('${p.id}')">نئی وزٹ / ایڈٹ</button></div></td></tr>`).join('')||'<tr><td colspan="6">کوئی مریض نہیں ملا</td></tr>'}
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 async function editPatient(id,visitId=null){let p=(await all()).find(x=>x.id===id);if(!p)return;show('form');$('patientId').value=id;$('name').value=p.name;$('age').value=p.age;$('gender').value=p.gender;$('address').value=p.address;$('phone').value=p.phone||'';$('serialLabel').textContent='سیریل نمبر: '+p.serial;$('formTitle').textContent='مریض کا ریکارڈ / وزٹ درج کریں';let v=visitId?p.visits.find(x=>x.id===visitId):null;
@@ -483,7 +480,24 @@ async function autoSync() {
 }
 
 // window.addEventListener('online', autoSync);
-// setInterval(autoSync, 30000);(async()=>{await openDB();$('endpoint').value=localStorage.getItem('awanEndpoint')||'';resetForm();if('serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{});if(navigator.onLine)setTimeout(autoSync,2500)})();
+
+// Automatic Sync temporarily disabled
+// window.addEventListener('online', autoSync);
+// setInterval(autoSync, 30000);
+
+(async () => {
+  await openDB();
+
+  $('endpoint').value =
+    localStorage.getItem('awanEndpoint') || '';
+
+  resetForm();
+
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('./sw.js').catch(() => {});
+  }
+
+})();
 const GOOGLE_CLIENT_ID = "605119911294-n2vsqmhp1sd4vu9aj3p6sfkcblp3ju5h.apps.googleusercontent.com";
 const GOOGLE_DEPLOYMENT_ID = "1qRzfHuV2TdbrTWUe9Q9i2vZONsq1VrGpQI2vAgUIoF3tPpAPEnu4NYQ-";
 </script>

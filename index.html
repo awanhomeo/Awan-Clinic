@@ -521,3 +521,28 @@ async function autoSync() {
     autoSyncInProgress = false;
   }
 }
+// Clinic App Initialization
+(async function () {
+  try {
+    await openDB();
+
+    $('endpoint').value =
+      localStorage.getItem('awanEndpoint') || '';
+
+    resetForm();
+
+    console.log('Awan Clinic App initialized successfully');
+
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('./sw.js')
+        .catch(error => console.log('Service Worker:', error));
+    }
+
+  } catch (error) {
+    console.error('App Initialization Error:', error);
+    alert('ایپ شروع کرنے میں مسئلہ ہے: ' + error.message);
+  }
+})();
+</script>
+</body>
+</html>

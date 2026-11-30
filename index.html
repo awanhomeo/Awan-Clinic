@@ -265,10 +265,10 @@ async function testCloudConnection() {
 
     $('syncLog').textContent =
       'سنک کامیاب! مریض: ' + result.patients.length;
-
+return true;
   } catch (error) {
     $('syncLog').textContent = 'سنک ناکام: ' + error.message;
-
+return false;
   } finally {
     syncInProgress = false;
   }

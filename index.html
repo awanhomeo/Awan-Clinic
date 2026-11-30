@@ -185,13 +185,15 @@ async function testCloudConnection() {
     }
 
     const patients = result.patients || [];
-    const visits = result.visits || [];
-
+    const totalVisits = patients.reduce(
+  (total, patient) => total + (patient.visits || []).length,
+  0
+);
     $('syncLog').textContent =
       'Google کنکشن کامیاب! PWA مریض: ' +
       patients.length +
       '، PWA وزٹس: ' +
-      visits.length;
+     totalVisits;
 
   } catch (error) {
     $('syncLog').textContent = 'کنکشن ناکام: ' + error.message;

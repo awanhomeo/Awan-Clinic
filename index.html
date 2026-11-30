@@ -489,37 +489,34 @@ return false;
 
   function saveEndpoint(){localStorage.setItem('awanEndpoint',$('endpoint').value.trim());alert('URL محفوظ ہوگیا')}
 async function syncNow(){let url=localStorage.getItem('awanEndpoint');if(!url){alert('پہلے Apps Script URL درج کریں');return}let patients=await all();$('syncLog').textContent='سنک جاری ہے...';try{let r=await fetch(url,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'sync',patients})});let j=await r.json();$('syncLog').textContent=j.message||'سنک مکمل';$('status').textContent='آخری سنک: '+new Date().toLocaleString()}catch(e){$('syncLog').textContent='سنک نہ ہوسکا؛ ڈیٹا اس ڈیوائس پر محفوظ ہے۔ '+e.message}}
+
 async function autoSync() {
-  if (!navigator.onLine || !googleAccessToken || syncInProgress) return;
-  $('syncLog').textContent = 'خودکار Cloud Sync جاری ہے...';
+  if (
+    !navigator.onLine ||
+    !googleAccessToken ||
+    syncInProgress ||
+    autoSyncInProgress
+  ) return;
 
-  await syncToGoogleCloud();
-  await syncFromGoogleCloud();
-}
+  autoSyncInProgress = true;
 
-// window.addEventListener('online', autoSync);
+  try {
+    $('syncLog').textContent =
+      'خودکار Cloud Sync جاری ہے...';
 
-// Automatic Sync temporarily disabled
-// window.addEventListener('online', autoSync);
-// setInterval(autoSync, 30000);
+    const uploaded = await syncToGoogleCloud();
 
-(async () => {
-  await openDB();
+    if (!uploaded) {
+      return;
+    }
 
-  window.addEventListener('online', autoSync);
-  setInterval(autoSync, 30000);
+    await syncFromGoogleCloud();
 
-  $('endpoint').value =
-    localStorage.getItem('awanEndpoint') || '';
-  resetForm();
+  } catch (error) {
+    $('syncLog').textContent =
+      'Auto Sync ناکام: ' + error.message;
 
-  if ('serviceWorker' in navigator) {
-    navigator.serviceWorker.register('./sw.js').catch(() => {});
+  } finally {
+    autoSyncInProgress = false;
   }
-
-})();
-const GOOGLE_CLIENT_ID = "605119911294-n2vsqmhp1sd4vu9aj3p6sfkcblp3ju5h.apps.googleusercontent.com";
-const GOOGLE_DEPLOYMENT_ID = "1qRzfHuV2TdbrTWUe9Q9i2vZONsq1VrGpQI2vAgUIoF3tPpAPEnu4NYQ-";
-</script>
-</body>
-</html>
+}

@@ -160,7 +160,7 @@ async function testCloudConnection() {
           'Content-Type': 'application/json'
         },
         body: JSON.stringify({
-          function: 'getClinicSyncSnapshot',
+          function: 'getPwaCloudData',
           parameters: []
         })
       }
@@ -184,17 +184,20 @@ async function testCloudConnection() {
       throw new Error('Google Sheets سے درست جواب نہیں ملا');
     }
 
+    const patients = result.patients || [];
+    const visits = result.visits || [];
+
     $('syncLog').textContent =
-      'Google کنکشن کامیاب! مریضوں کی قطاریں: ' +
-      Math.max(0, result.patients.length - 1) +
-      '، وزٹس کی قطاریں: ' +
-      Math.max(0, result.visits.length - 1);
+      'Google کنکشن کامیاب! PWA مریض: ' +
+      patients.length +
+      '، PWA وزٹس: ' +
+      visits.length;
 
   } catch (error) {
     $('syncLog').textContent = 'کنکشن ناکام: ' + error.message;
   }
 }
-async function syncToGoogleCloud() {
+  async function syncToGoogleCloud() {
   if (!googleAccessToken) {
     alert('پہلے Google اکاؤنٹ منسلک کریں۔');
     return;

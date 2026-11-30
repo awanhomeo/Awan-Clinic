@@ -505,9 +505,11 @@ async function autoSync() {
 (async () => {
   await openDB();
 
+  window.addEventListener('online', autoSync);
+  setInterval(autoSync, 30000);
+
   $('endpoint').value =
     localStorage.getItem('awanEndpoint') || '';
-
   resetForm();
 
   if ('serviceWorker' in navigator) {

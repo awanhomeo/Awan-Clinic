@@ -482,8 +482,7 @@ async function autoSync() {
   await syncFromGoogleCloud();
 }
 
-window.addEventListener('online', autoSync);
-
+// window.addEventListener('online', autoSync);
 // setInterval(autoSync, 30000);(async()=>{await openDB();$('endpoint').value=localStorage.getItem('awanEndpoint')||'';resetForm();if('serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{});if(navigator.onLine)setTimeout(autoSync,2500)})();
 const GOOGLE_CLIENT_ID = "605119911294-n2vsqmhp1sd4vu9aj3p6sfkcblp3ju5h.apps.googleusercontent.com";
 const GOOGLE_DEPLOYMENT_ID = "1qRzfHuV2TdbrTWUe9Q9i2vZONsq1VrGpQI2vAgUIoF3tPpAPEnu4NYQ-";

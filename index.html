@@ -232,7 +232,20 @@ $('patientForm').onsubmit=async e=>{e.preventDefault();let patients=await all(),
 let meds=[...document.querySelectorAll('.medicine')].map(d=>({name:d.querySelector('.mname').value,potency:d.querySelector('.mpotency').value,dose:d.querySelector('.mdose').value})).filter(m=>m.name||m.potency||m.dose);
 let photo=$('photo').files[0]?await fileData($('photo').files[0]):old?.photo||null;
 let reports=old?.reports||[];for(let f of $('reports').files)reports.push(await fileData(f));
-let visit={id:visitId,date:$('visitDate').value, disease:$('disease').value,medicines:meds,followup:$('followup').value,notes:$('notes').value,updatedAt:Date.now()};
+
+let visit={
+  id: visitId,
+  date: $('visitDate').value,
+  disease: $('disease').value,
+  medicines: meds,
+  followup: $('followup').value,
+  notes: $('notes').value,
+  totalFee: Number($('totalFee').value) || 0,
+  paidAmount: Number($('paidAmount').value) || 0,
+  remainingBalance: Number($('remainingBalance').value) || 0,
+  updatedAt: Date.now()
+};
+
 let visits=old?.visits||[];let ix=visits.findIndex(v=>v.id===visitId);if(ix>=0)visits[ix]=visit;else visits.push(visit);
 let p={id,serial:old?.serial||Math.max(0,...patients.map(x=>Number(x.serial)||0))+1,name:$('name').value,age:$('age').value,gender:$('gender').value,address:$('address').value,phone:$('phone').value,photo,reports,visits,updatedAt:Date.now(),syncStatus:'pending'};
 await put(p);

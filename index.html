@@ -374,10 +374,14 @@ async function testCloudConnection() {
         id: v.id,
         date: v.date,
         disease: v.disease,
-        medicines: v.medicines || [],
-        followup: v.followup,
-        notes: v.notes,
-        updatedAt: v.updatedAt || 0
+        
+medicines: v.medicines || [],
+followup: v.followup,
+notes: v.notes,
+totalFee: v.totalFee || 0,
+paidAmount: v.paidAmount || 0,
+remainingBalance: v.remainingBalance || 0,
+updatedAt: v.updatedAt || 0
       }))
     }));
 

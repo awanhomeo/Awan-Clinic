@@ -276,8 +276,38 @@ show('search');
   async function renderPatients(){let q=($('q')?.value||'').toLowerCase(),ps=await all();ps=ps.filter(p=>[p.serial,p.name,p.address,p.phone].some(v=>String(v||'').toLowerCase().includes(q))).sort((a,b)=>a.serial-b.serial);
 $('patientRows').innerHTML=ps.map(p=>`<tr><td>${p.serial}</td><td>${esc(p.name)}</td><td>${esc(p.age)}<br>${esc(p.gender)}</td><td>${esc(p.phone||'')}</td><td>${p.visits.length}</td><td><div class="actions"><button onclick="viewPatient('${p.id}')">کھولیں</button><button class="secondary" onclick="editPatient('${p.id}')">نئی وزٹ / ایڈٹ</button></div></td></tr>`).join('')||'<tr><td colspan="6">کوئی مریض نہیں ملا</td></tr>'}
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-async function editPatient(id,visitId=null){let p=(await all()).find(x=>x.id===id);if(!p)return;show('form');$('patientId').value=id;$('name').value=p.name;$('age').value=p.age;$('gender').value=p.gender;$('address').value=p.address;$('phone').value=p.phone||'';$('serialLabel').textContent='سیریل نمبر: '+p.serial;$('formTitle').textContent='مریض کا ریکارڈ / وزٹ درج کریں';let v=visitId?p.visits.find(x=>x.id===visitId):null;
-$('visitId').value=v?.id||'';$('disease').value=v?.disease||'';$('visitDate').value=v?.date||new Date().toISOString().slice(0,10);$('followup').value=v?.followup||'';$('notes').value=v?.notes||'';$('medicines').innerHTML='';(v?.medicines||[{},{},{}]).forEach(addMedicine)}
+
+async function editPatient(id, visitId = null) {
+  let p = (await all()).find(x => x.id === id);
+  if (!p) return;
+
+  show('form');
+
+  $('patientId').value = id;
+  $('name').value = p.name;
+  $('age').value = p.age;
+  $('gender').value = p.gender;
+  $('address').value = p.address;
+  $('phone').value = p.phone || '';
+
+  $('serialLabel').textContent = 'سیریل نمبر: ' + p.serial;
+  $('formTitle').textContent = 'مریض کا ریکارڈ / وزٹ درج کریں';
+
+  let v = visitId ? p.visits.find(x => x.id === visitId) : null;
+
+  $('visitId').value = v?.id || '';
+  $('disease').value = v?.disease || '';
+  $('visitDate').value = v?.date || new Date().toISOString().slice(0, 10);
+  $('followup').value = v?.followup || '';
+  $('notes').value = v?.notes || '';
+
+  $('totalFee').value = v?.totalFee || 0;
+  $('paidAmount').value = v?.paidAmount || 0;
+  calculateBalance();
+
+  $('medicines').innerHTML = '';
+  (v?.medicines || [{}, {}, {}]).forEach(addMedicine);
+}
 async function viewPatient(id){let p=(await all()).find(x=>x.id===id);currentPrint=p;show('detail');$('detail').innerHTML=`<div class="cardtitle"><h2>${esc(p.name)} <span class="pill">#${p.serial}</span></h2><div class="actions"><button onclick="editPatient('${id}')">نئی وزٹ</button><button class="gold" onclick="openPrint('${id}')">پرنٹ تیار کریں</button></div></div><p>عمر: ${esc(p.age)} · جنس: ${esc(p.gender)} · فون: ${esc(p.phone||'')}</p><p>ایڈریس: ${esc(p.address)}</p>${p.photo?`<img src="${p.photo.data}" style="max-width:130px;max-height:130px">`:''}<h3>میڈیکل رپورٹس</h3>${p.reports.map((r,i)=>`<a href="${r.data}" download="${esc(r.name)}">${esc(r.name)}</a><br>`).join('')}<h3>وزٹس / Visit History</h3>${p.visits.map(v=>`<div class="panel"><b>${esc(v.date)}</b><p>${esc(v.disease)}</p><p>${v.medicines.map(m=>esc([m.name,m.potency,m.dose].filter(Boolean).join(' — '))).join('<br>')}</p><p>${esc(v.notes||'')}</p><button class="secondary" onclick="editPatient('${id}','${v.id}')">اس وزٹ میں ترمیم</button></div>`).join('')}`}
 async function openPrint(id){currentPrint=(await all()).find(p=>p.id===id);show('printEditor')}
 function printCurrent(){if(!currentPrint)return;let p=currentPrint,ad=esc($('printAdvice').value),diet=esc($('dietAdvice').value),head=esc($('printHeading').value);let visits=p.visits.map(v=>`<h3>وزٹ: ${esc(v.date)}</h3><p>${esc(v.disease)}</p><table><tr><th>Medicine</th><th>Potency</th><th>Dosage</th></tr>${v.medicines.map(m=>`<tr><td>${esc(m.name)}</td><td>${esc(m.potency)}</td><td>${esc(m.dose)}</td></tr>`).join('')}</table><p>${esc(v.notes||'')}</p>`).join('');

@@ -147,6 +147,48 @@ function all(){return new Promise(res=>{let r=db.transaction(STORE).objectStore(
 function put(p){return new Promise(res=>{let r=db.transaction(STORE,'readwrite').objectStore(STORE).put(p);r.onsuccess=()=>res()})}
 function show(id){['form','search','settings','detail','printEditor','dashboard'].forEach(x=>$(x).classList.toggle('hidden',x!==id));if(id==='search')renderPatients()}
 window.show = show;
+  
+async function loadDashboard() {
+  const patients = await all();
+
+  const today = new Date().toLocaleDateString('en-CA');
+
+  let totalVisits = 0;
+  let todayPatients = 0;
+  let todayVisits = 0;
+
+  patients.forEach(patient => {
+    const visits = patient.visits || [];
+
+    totalVisits += visits.length;
+
+    const patientVisitedToday = visits.some(visit => {
+      if (!visit.date) return false;
+
+      const visitDate = new Date(visit.date)
+        .toLocaleDateString('en-CA');
+
+      return visitDate === today;
+    });
+
+    if (patientVisitedToday) todayPatients++;
+
+    visits.forEach(visit => {
+      if (!visit.date) return;
+
+      const visitDate = new Date(visit.date)
+        .toLocaleDateString('en-CA');
+
+      if (visitDate === today) todayVisits++;
+    });
+  });
+
+  $('totalPatients').textContent = patients.length;
+  $('todayPatients').textContent = todayPatients;
+  $('totalVisits').textContent = totalVisits;
+  $('todayVisits').textContent = todayVisits;
+}
+
   function addMedicine(data={}){let d=document.createElement('div');d.className='medicine';d.innerHTML='<input placeholder="دوا / Medicine" class="mname"><input placeholder="طاقت / Potency" class="mpotency"><input placeholder="خوراک / Dosage" class="mdose"><button type="button" class="secondary" onclick="this.parentElement.remove()">×</button>';d.querySelector('.mname').value=data.name||'';d.querySelector('.mpotency').value=data.potency||'';d.querySelector('.mdose').value=data.dose||'';$('medicines').append(d)}
 function resetForm(){ $('patientForm').reset();$('patientId').value='';$('visitId').value='';$('medicines').innerHTML='';for(let i=0;i<3;i++)addMedicine();$('visitDate').value=new Date().toISOString().slice(0,10);$('formTitle').textContent='نیا مریض درج کریں';$('serialLabel').textContent='نیا سیریل نمبر خودکار';pendingFiles={}}
 async function fileData(file){return new Promise((resolve,reject)=>{let r=new FileReader();r.onload=()=>resolve({name:file.name,type:file.type,data:r.result});r.onerror=reject;r.readAsDataURL(file)})}

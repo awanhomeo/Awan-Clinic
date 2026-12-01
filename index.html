@@ -101,7 +101,28 @@ table{width:100%;border-collapse:collapse}th,td{padding:10px;border-bottom:1px s
 </div>
 <hr><div class="cardtitle"><h3>تجویز کردہ ادویات / Prescribed Medicines</h3><button type="button" class="secondary" onclick="addMedicine()">+ دوا شامل کریں</button></div>
 <div id="medicines"></div><p class="muted">ابتدائی طور پر تین ادویات کے خانے؛ ضرورت کے مطابق مزید شامل کیے جا سکتے ہیں۔</p>
-<div class="grid"><div><label>وزٹ کی تاریخ</label><input id="visitDate" type="date" required></div><div><label>اگلی ملاقات / Follow-up</label><input id="followup" type="date"></div><div class="full"><label>ڈاکٹر کے نوٹس / Visit Notes</label><textarea id="notes"></textarea></div></div>
+<div class="grid"><div><label>وزٹ کی تاریخ</label><input id="visitDate" type="date" required></div>
+  
+<div class="grid">
+  <div>
+    <label>کل فیس / Total Fee</label>
+    <input id="totalFee" type="number" min="0" value="0"
+      oninput="calculateBalance()">
+  </div>
+
+  <div>
+    <label>وصول شدہ رقم / Paid Amount</label>
+    <input id="paidAmount" type="number" min="0" value="0"
+      oninput="calculateBalance()">
+  </div>
+
+  <div>
+    <label>بقایا رقم / Remaining Balance</label>
+    <input id="remainingBalance" type="number" readonly value="0">
+  </div>
+</div>
+
+  <div><label>اگلی ملاقات / Follow-up</label><input id="followup" type="date"></div><div class="full"><label>ڈاکٹر کے نوٹس / Visit Notes</label><textarea id="notes"></textarea></div></div>
 <div class="actions" style="margin-top:15px"><button type="submit">ریکارڈ محفوظ کریں</button><button type="button" class="secondary" onclick="resetForm()">نیا فارم</button></div>
 </form></section>
 <section id="search" class="panel hidden">

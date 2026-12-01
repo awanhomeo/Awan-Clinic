@@ -198,14 +198,22 @@ function show(id) {
 }
 window.show = show;
   
+
 async function loadDashboard() {
   const patients = await all();
 
-  const today = new Date().toLocaleDateString('en-CA');
+  const now = new Date();
+  const today = now.toLocaleDateString('en-CA');
+  const currentMonth = today.slice(0, 7);
 
   let totalVisits = 0;
   let todayPatients = 0;
   let todayVisits = 0;
+
+  let todayIncome = 0;
+  let monthlyIncome = 0;
+  let totalReceived = 0;
+  let totalOutstanding = 0;
 
   patients.forEach(patient => {
     const visits = patient.visits || [];
@@ -214,22 +222,29 @@ async function loadDashboard() {
 
     const patientVisitedToday = visits.some(visit => {
       if (!visit.date) return false;
-
-      const visitDate = new Date(visit.date)
-        .toLocaleDateString('en-CA');
-
-      return visitDate === today;
+      return new Date(visit.date).toLocaleDateString('en-CA') === today;
     });
 
     if (patientVisitedToday) todayPatients++;
 
     visits.forEach(visit => {
-      if (!visit.date) return;
+      if (visit.date) {
+        const visitDate = new Date(visit.date)
+          .toLocaleDateString('en-CA');
 
-      const visitDate = new Date(visit.date)
-        .toLocaleDateString('en-CA');
+        if (visitDate === today) todayVisits++;
 
-      if (visitDate === today) todayVisits++;
+        if (visitDate.slice(0, 7) === currentMonth) {
+          monthlyIncome += Number(visit.paidAmount) || 0;
+        }
+
+        if (visitDate === today) {
+          todayIncome += Number(visit.paidAmount) || 0;
+        }
+      }
+
+      totalReceived += Number(visit.paidAmount) || 0;
+      totalOutstanding += Number(visit.remainingBalance) || 0;
     });
   });
 
@@ -237,6 +252,11 @@ async function loadDashboard() {
   $('todayPatients').textContent = todayPatients;
   $('totalVisits').textContent = totalVisits;
   $('todayVisits').textContent = todayVisits;
+
+  $('todayIncome').textContent = todayIncome.toLocaleString();
+  $('monthlyIncome').textContent = monthlyIncome.toLocaleString();
+  $('totalReceived').textContent = totalReceived.toLocaleString();
+  $('totalOutstanding').textContent = totalOutstanding.toLocaleString();
 }
 
 function calculateBalance() {

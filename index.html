@@ -145,7 +145,15 @@ const $=id=>document.getElementById(id);
 function openDB(){return new Promise((res,rej)=>{let r=indexedDB.open(DB,1);r.onupgradeneeded=()=>r.result.createObjectStore(STORE,{keyPath:'id'});r.onsuccess=()=>{db=r.result;res()};r.onerror=()=>rej(r.error)})}
 function all(){return new Promise(res=>{let r=db.transaction(STORE).objectStore(STORE).getAll();r.onsuccess=()=>res(r.result||[])})}
 function put(p){return new Promise(res=>{let r=db.transaction(STORE,'readwrite').objectStore(STORE).put(p);r.onsuccess=()=>res()})}
-function show(id){['form','search','settings','detail','printEditor','dashboard'].forEach(x=>$(x).classList.toggle('hidden',x!==id));if(id==='search')renderPatients()}
+
+function show(id) {
+  ['form','search','settings','detail','printEditor','dashboard']
+    .forEach(x => $(x).classList.toggle('hidden', x !== id));
+
+  if (id === 'search') renderPatients();
+
+  if (id === 'dashboard') loadDashboard();
+}
 window.show = show;
   
 async function loadDashboard() {

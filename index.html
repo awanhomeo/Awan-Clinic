@@ -226,7 +226,9 @@ function calculateBalance() {
 }
 
 function addMedicine(data={}){let d=document.createElement('div');d.className='medicine';d.innerHTML='<input placeholder="دوا / Medicine" class="mname"><input placeholder="طاقت / Potency" class="mpotency"><input placeholder="خوراک / Dosage" class="mdose"><button type="button" class="secondary" onclick="this.parentElement.remove()">×</button>';d.querySelector('.mname').value=data.name||'';d.querySelector('.mpotency').value=data.potency||'';d.querySelector('.mdose').value=data.dose||'';$('medicines').append(d)}
-function resetForm(){ $('patientForm').reset();$('patientId').value='';$('visitId').value='';$('medicines').innerHTML='';for(let i=0;i<3;i++)addMedicine();$('visitDate').value=new Date().toISOString().slice(0,10);$('formTitle').textContent='نیا مریض درج کریں';$('serialLabel').textContent='نیا سیریل نمبر خودکار';pendingFiles={}}
+function resetForm(){ $('patientForm').reset();$('patientId').value='';$('visitId').value='';$('medicines').innerHTML='';for(let i=0;i<3;i++)addMedicine();$('visitDate').value=new Date().toISOString().slice(0,10);$('formTitle').textContent='نیا مریض درج کریں';$('serialLabel').textContent='نیا سیریل نمبر خودکار';pendingFiles={}$('totalFee').value = 0;
+$('paidAmount').value = 0;
+$('remainingBalance').value = 0;}
 async function fileData(file){return new Promise((resolve,reject)=>{let r=new FileReader();r.onload=()=>resolve({name:file.name,type:file.type,data:r.result});r.onerror=reject;r.readAsDataURL(file)})}
 $('patientForm').onsubmit=async e=>{e.preventDefault();let patients=await all(),id=$('patientId').value||crypto.randomUUID(),old=patients.find(p=>p.id===id),visitId=$('visitId').value||crypto.randomUUID();
 let meds=[...document.querySelectorAll('.medicine')].map(d=>({name:d.querySelector('.mname').value,potency:d.querySelector('.mpotency').value,dose:d.querySelector('.mdose').value})).filter(m=>m.name||m.potency||m.dose);

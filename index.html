@@ -120,7 +120,7 @@ const $=id=>document.getElementById(id);
 function openDB(){return new Promise((res,rej)=>{let r=indexedDB.open(DB,1);r.onupgradeneeded=()=>r.result.createObjectStore(STORE,{keyPath:'id'});r.onsuccess=()=>{db=r.result;res()};r.onerror=()=>rej(r.error)})}
 function all(){return new Promise(res=>{let r=db.transaction(STORE).objectStore(STORE).getAll();r.onsuccess=()=>res(r.result||[])})}
 function put(p){return new Promise(res=>{let r=db.transaction(STORE,'readwrite').objectStore(STORE).put(p);r.onsuccess=()=>res()})}
-function show(id){['form','search','settings','detail','printEditor'].forEach(x=>$(x).classList.toggle('hidden',x!==id));if(id==='search')renderPatients()}
+function show(id){['form','search','settings','detail','printEditor','dashboard'].forEach(x=>$(x).classList.toggle('hidden',x!==id));if(id==='search')renderPatients()}
 window.show = show;
   function addMedicine(data={}){let d=document.createElement('div');d.className='medicine';d.innerHTML='<input placeholder="دوا / Medicine" class="mname"><input placeholder="طاقت / Potency" class="mpotency"><input placeholder="خوراک / Dosage" class="mdose"><button type="button" class="secondary" onclick="this.parentElement.remove()">×</button>';d.querySelector('.mname').value=data.name||'';d.querySelector('.mpotency').value=data.potency||'';d.querySelector('.mdose').value=data.dose||'';$('medicines').append(d)}
 function resetForm(){ $('patientForm').reset();$('patientId').value='';$('visitId').value='';$('medicines').innerHTML='';for(let i=0;i<3;i++)addMedicine();$('visitDate').value=new Date().toISOString().slice(0,10);$('formTitle').textContent='نیا مریض درج کریں';$('serialLabel').textContent='نیا سیریل نمبر خودکار';pendingFiles={}}

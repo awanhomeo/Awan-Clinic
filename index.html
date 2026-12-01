@@ -530,6 +530,9 @@ for (const cv of (cloud.visits || [])) {
   const index = visits.findIndex(v => v.id === cv.id);
 
   if (index === -1) {
+   cv.totalFee = Number(cv.totalFee) || 0;
+cv.paidAmount = Number(cv.paidAmount) || 0;
+cv.remainingBalance = Number(cv.remainingBalance) || 0;
     visits.push(cv);
   } else {
     const localVisitTime = Number(visits[index].updatedAt) || 0;
@@ -538,6 +541,9 @@ for (const cv of (cloud.visits || [])) {
     if (localVisitTime > cloudVisitTime) {
       localVisitIsNewer = true;
     } else if (cloudVisitTime > localVisitTime) {
+      cv.totalFee = Number(cv.totalFee) || 0;
+cv.paidAmount = Number(cv.paidAmount) || 0;
+cv.remainingBalance = Number(cv.remainingBalance) || 0;
       visits[index] = cv;
     }
   }
@@ -590,10 +596,14 @@ return false;
         id: v.id,
         date: v.date,
         disease: v.disease,
-        medicines: v.medicines || [],
-        followup: v.followup,
-        notes: v.notes,
-        updatedAt: v.updatedAt || 0
+      
+medicines: v.medicines || [],
+followup: v.followup,
+notes: v.notes,
+totalFee: v.totalFee || 0,
+paidAmount: v.paidAmount || 0,
+remainingBalance: v.remainingBalance || 0,
+updatedAt: v.updatedAt || 0
       }))
     }));
 

@@ -314,8 +314,61 @@ alert('ریکارڈ محفوظ ہوگیا');
 resetForm();
 show('search');
 };
-  async function renderPatients(){let q=($('q')?.value||'').toLowerCase(),ps=await all();ps=ps.filter(p=>[p.serial,p.name,p.address,p.phone].some(v=>String(v||'').toLowerCase().includes(q))).sort((a,b)=>a.serial-b.serial);
-$('patientRows').innerHTML=ps.map(p=>`<tr><td>${p.serial}</td><td>${esc(p.name)}</td><td>${esc(p.age)}<br>${esc(p.gender)}</td><td>${esc(p.phone||'')}</td><td>${p.visits.length}</td><td><div class="actions"><button onclick="viewPatient('${p.id}')">کھولیں</button><button class="secondary" onclick="editPatient('${p.id}')">نئی وزٹ / ایڈٹ</button></div></td></tr>`).join('')||'<tr><td colspan="6">کوئی مریض نہیں ملا</td></tr>'}
+  
+async function renderPatients(){
+  let q=($('q')?.value||'').toLowerCase(),
+  ps=await all();
+
+  ps=ps.filter(p=>
+    [p.serial,p.name,p.address,p.phone]
+    .some(v=>String(v||'').toLowerCase().includes(q))
+  ).sort((a,b)=>a.serial-b.serial);
+
+  $('patientRows').innerHTML=ps.map(p=>`
+    <tr>
+      <td>${p.serial}</td>
+      <td>${esc(p.name)}</td>
+      <td>${esc(p.age)}<br>${esc(p.gender)}</td>
+      <td>${esc(p.phone||'')}</td>
+      <td>${p.visits.length}</td>
+      <td>
+        <div class="actions">
+          <button onclick="viewPatient('${p.id}')">کھولیں</button>
+          <button class="secondary" onclick="editPatient('${p.id}')">نئی وزٹ / ایڈٹ</button>
+          <button class="secondary" onclick="openWhatsApp('${encodeURIComponent(p.phone||'')}','${encodeURIComponent(p.name||'')}','${p.serial}')">WhatsApp</button>
+        </div>
+      </td>
+    </tr>
+  `).join('')||'<tr><td colspan="6">کوئی مریض نہیں ملا</td></tr>';
+}
+
+function openWhatsApp(phone,name,serial){
+  phone=decodeURIComponent(phone).replace(/\D/g,'');
+
+  if(phone.startsWith('0')){
+    phone='92'+phone.substring(1);
+  }
+
+  if(!phone.startsWith('92') || phone.length!==12){
+    alert('مریض کا درست پاکستانی موبائل نمبر درج کریں۔');
+    return;
+  }
+
+  name=decodeURIComponent(name);
+
+  const message=
+    `السلام علیکم ${name} صاحب!
+اعوان ہومیو پیتھک کلینک آمد کا شکریہ
+آپ کا پیشنٹ رجسٹریشن نمبر ${serial} ہے۔
+آئندہ رابطے کے لیے یہ نمبر محفوظ رکھیں۔
+شکریہ
+ہم آپ کو بہتر خدمات کی فراہمی کیلئے کوشاں اور آپ کی جلد صحت یابی کیلئے دعا گو ہیں `;
+
+  window.open(
+    'https://wa.me/'+phone+'?text='+encodeURIComponent(message),
+    '_blank'
+  );
+}
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 
 async function editPatient(id, visitId = null) {

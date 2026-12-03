@@ -492,16 +492,109 @@ function openWhatsApp(phone,name,serial){
     alert('مریض کا درست پاکستانی موبائل نمبر درج کریں۔');
     return;
   }
+function getLocalToday(){
+  const d = new Date();
+  return d.getFullYear() + '-' +
+    String(d.getMonth()+1).padStart(2,'0') + '-' +
+    String(d.getDate()).padStart(2,'0');
+}
+
+async function loadFollowups(){
+
+  const patients = await all();
+  const today = getLocalToday();
+  let records = [];
+
+  patients.forEach(p=>{
+    (p.visits || []).forEach(v=>{
+
+      const date = String(v.followup || '').trim();
+
+      if(!/^\d{4}-\d{2}-\d{2}$/.test(date)) return;
+
+      records.push({
+        serial:p.serial,
+        name:p.name || '',
+        phone:p.phone || '',
+        date:date
+      });
+
+    });
+  });
+
+  records.sort((a,b)=>a.date.localeCompare(b.date));
+
+  const dueToday = records.filter(x=>x.date===today);
+  const overdue = records.filter(x=>x.date<today);
+  const upcoming = records.filter(x=>x.date>today);
+
+  $('dueTodayCount').textContent=dueToday.length;
+  $('overdueCount').textContent=overdue.length;
+  $('upcomingCount').textContent=upcoming.length;
+
+  $('followupRows').innerHTML=records.map(x=>{
+
+    const dateParts=x.date.split('-');
+    const displayDate=
+      dateParts[2]+'/'+dateParts[1]+'/'+dateParts[0];
+
+    let status='آنے والا فالو اَپ';
+
+    if(x.date===today) status='آج کا فالو اَپ';
+    if(x.date<today) status='تاریخ گزر چکی ہے';
+
+    return `
+      <tr>
+        <td>${esc(x.serial)}</td>
+        <td>${esc(x.name)}</td>
+        <td>${esc(x.phone)}</td>
+        <td>
+          ${displayDate}<br>
+          <small>${status}</small>
+        </td>
+        <td>
+          <button class="secondary"
+            onclick="openFollowupWhatsApp(
+              '${encodeURIComponent(x.phone)}',
+              '${encodeURIComponent(x.name)}',
+              '${x.serial}',
+              '${x.date}'
+            )">
+            WhatsApp یاددہانی
+          </button>
+        </td>
+      </tr>
+    `;
+  }).join('') ||
+  '<tr><td colspan="5">کوئی فالو اَپ مریض موجود نہیں</td></tr>';
+}
+
+function openFollowupWhatsApp(phone,name,serial,date){
+
+  phone=decodeURIComponent(phone).replace(/\D/g,'');
+
+  if(phone.startsWith('0')){
+    phone='92'+phone.substring(1);
+  }
+
+  if(!phone.startsWith('92') || phone.length!==12){
+    alert('مریض کا درست پاکستانی موبائل نمبر درج کریں۔');
+    return;
+  }
 
   name=decodeURIComponent(name);
 
+  const parts=date.split('-');
+  const displayDate=
+    parts[2]+'/'+parts[1]+'/'+parts[0];
+
   const message=
     `السلام علیکم ${name}!
-اعوان ہومیو پیتھک کلینک پر اعتماد شکریہ
-آپ کا پیشنٹ رجسٹریشن نمبر ${serial} ہے۔
-آئندہ رابطے کے لیے یہ نمبر محفوظ رکھیں۔ شکریہ
-ہم آپ کو بہتر خدمات کی فراہمی کیلئے کوشاں
-اور آپ کی جلد صحت یابی کیلئے دعا گو ہیں `;
+اعوان ہومیو پیتھک کلینک کی طرف سے یاددہانی ہے کہ آپ کی اگلی وزٹ کی تاریخ ${displayDate} مقرر ہے۔
+آپ سے گزارش ہے کہ مقررہ تاریخ پر کلینک تشریف لائیں۔
+مریض رجسٹریشن نمبر: ${serial}
+شکریہ
+اعوان ہومیو پیتھک کلینک`;
 
   window.open(
     'https://wa.me/'+phone+'?text='+encodeURIComponent(message),

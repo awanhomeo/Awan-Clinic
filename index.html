@@ -144,8 +144,19 @@ table{width:100%;border-collapse:collapse}th,td{padding:10px;border-bottom:1px s
 </div>
 
   <div><label>اگلی ملاقات / Follow-up</label><input id="followup" type="date"></div><div class="full"><label>ڈاکٹر کے نوٹس / Visit Notes</label><textarea id="notes"></textarea></div></div>
-<div class="actions" style="margin-top:15px"><button type="submit">ریکارڈ محفوظ کریں</button><button type="button" class="secondary" onclick="resetForm()">نیا فارم</button></div>
-</form></section>
+<div class="actions" style="margin-top:15px">
+  <button type="submit" id="savePatientBtn">
+    ریکارڈ محفوظ کریں
+  </button>
+
+  <button type="submit" id="saveAndWhatsAppBtn" class="secondary">
+    محفوظ کریں اور WhatsApp کھولیں
+  </button>
+
+  <button type="button" class="secondary" onclick="resetForm()">
+    نیا فارم
+  </button>
+</div></form></section>
 <section id="search" class="panel hidden">
 <div class="cardtitle"><h2>مریض تلاش کریں / Patient Search</h2><input style="max-width:360px" id="q" placeholder="سیریل نمبر، نام، ایڈریس یا فون نمبر..." oninput="renderPatients()"></div>
 <div class="tablewrap"><table><thead><tr><th>سیریل</th><th>نام</th><th>عمر / جنس</th><th>فون</th><th>وزٹس</th><th>عمل</th></tr></thead><tbody id="patientRows"></tbody></table></div>

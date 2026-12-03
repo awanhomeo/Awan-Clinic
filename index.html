@@ -298,32 +298,108 @@ function resetForm() {
   $('remainingBalance').value = 0;
 }
 async function fileData(file){return new Promise((resolve,reject)=>{let r=new FileReader();r.onload=()=>resolve({name:file.name,type:file.type,data:r.result});r.onerror=reject;r.readAsDataURL(file)})}
-$('patientForm').onsubmit=async e=>{e.preventDefault();let patients=await all(),id=$('patientId').value||crypto.randomUUID(),old=patients.find(p=>p.id===id),visitId=$('visitId').value||crypto.randomUUID();
-let meds=[...document.querySelectorAll('.medicine')].map(d=>({name:d.querySelector('.mname').value,potency:d.querySelector('.mpotency').value,dose:d.querySelector('.mdose').value})).filter(m=>m.name||m.potency||m.dose);
-let photo=$('photo').files[0]?await fileData($('photo').files[0]):old?.photo||null;
-let reports=old?.reports||[];for(let f of $('reports').files)reports.push(await fileData(f));
 
-let visit={
-  id: visitId,
-  date: $('visitDate').value,
-  disease: $('disease').value,
-  medicines: meds,
-  followup: $('followup').value,
-  notes: $('notes').value,
-  totalFee: Number($('totalFee').value) || 0,
-  paidAmount: Number($('paidAmount').value) || 0,
-  remainingBalance: Number($('remainingBalance').value) || 0,
-  updatedAt: Date.now()
-};
+$('patientForm').onsubmit=async e=>{
+  e.preventDefault();
 
-let visits=old?.visits||[];let ix=visits.findIndex(v=>v.id===visitId);if(ix>=0)visits[ix]=visit;else visits.push(visit);
-let p={id,serial:old?.serial||Math.max(0,...patients.map(x=>Number(x.serial)||0))+1,name:$('name').value,age:$('age').value,gender:$('gender').value,address:$('address').value,phone:$('phone').value,photo,reports,visits,updatedAt:Date.now(),syncStatus:'pending'};
-await put(p);
+  const wantsWhatsApp =
+    e.submitter?.id === 'saveAndWhatsAppBtn';
 
-// Automatic sync temporarily disabled
-alert('ریکارڈ محفوظ ہوگیا');
-resetForm();
-show('search');
+  // WhatsApp window پہلے کھولیں تاکہ browser اسے block نہ کرے
+  let waWindow = wantsWhatsApp
+    ? window.open('about:blank', '_blank')
+    : null;
+
+  let patients=await all(),
+  id=$('patientId').value||crypto.randomUUID(),
+  old=patients.find(p=>p.id===id),
+  visitId=$('visitId').value||crypto.randomUUID();
+
+  let meds=[...document.querySelectorAll('.medicine')]
+    .map(d=>({
+      name:d.querySelector('.mname').value,
+      potency:d.querySelector('.mpotency').value,
+      dose:d.querySelector('.mdose').value
+    }))
+    .filter(m=>m.name||m.potency||m.dose);
+
+  let photo=$('photo').files[0]
+    ? await fileData($('photo').files[0])
+    : old?.photo||null;
+
+  let reports=old?.reports||[];
+  for(let f of $('reports').files)
+    reports.push(await fileData(f));
+
+  let visit={
+    id:visitId,
+    date:$('visitDate').value,
+    disease:$('disease').value,
+    medicines:meds,
+    followup:$('followup').value,
+    notes:$('notes').value,
+    totalFee:Number($('totalFee').value)||0,
+    paidAmount:Number($('paidAmount').value)||0,
+    remainingBalance:Number($('remainingBalance').value)||0,
+    updatedAt:Date.now()
+  };
+
+  let visits=old?.visits||[];
+  let ix=visits.findIndex(v=>v.id===visitId);
+
+  if(ix>=0) visits[ix]=visit;
+  else visits.push(visit);
+
+  let p={
+    id,
+    serial:old?.serial||
+      Math.max(0,...patients.map(x=>Number(x.serial)||0))+1,
+    name:$('name').value,
+    age:$('age').value,
+    gender:$('gender').value,
+    address:$('address').value,
+    phone:$('phone').value,
+    photo,
+    reports,
+    visits,
+    updatedAt:Date.now(),
+    syncStatus:'pending'
+  };
+
+  await put(p);
+
+  // WhatsApp صرف Save & WhatsApp والے بٹن سے کھلے گا
+  if(wantsWhatsApp){
+
+    if(!waWindow){
+      alert('ریکارڈ محفوظ ہوگیا، لیکن براؤزر نے WhatsApp ونڈو روک دی۔');
+    } else {
+      let phone=String(p.phone||'').replace(/\D/g,'');
+
+      if(phone.startsWith('0')){
+        phone='92'+phone.substring(1);
+      }
+
+      if(!phone.startsWith('92')||phone.length!==12){
+        waWindow.close();
+        alert('مریض کا درست پاکستانی موبائل نمبر درج کریں۔');
+      } else {
+        const message=
+          `السلام علیکم ${p.name} صاحب!
+Awan Homoeopathic Clinic میں رابطے کا شکریہ۔
+آپ کا مریض رجسٹریشن نمبر ${p.serial} ہے۔
+آئندہ رابطے کے لیے یہ نمبر محفوظ رکھیں۔
+شکریہ`;
+
+        waWindow.location.href=
+          'https://wa.me/'+phone+'?text='+encodeURIComponent(message);
+      }
+    }
+  }
+
+  alert('ریکارڈ محفوظ ہوگیا');
+  resetForm();
+  show('search');
 };
   
 async function renderPatients(){

@@ -426,12 +426,21 @@ $('patientForm').onsubmit=async e=>{
     updatedAt:Date.now()
   };
 
-  let visits=old?.visits||[];
-  let ix=visits.findIndex(v=>v.id===visitId);
+ let visits = old?.visits || [];
+let ix = visits.findIndex(v => v.id === visitId);
 
-  if(ix>=0) visits[ix]=visit;
-  else visits.push(visit);
+if (ix >= 0) {
+  if (visits[ix].followup === visit.followup) {
+    visit.followupCompleted = visits[ix].followupCompleted === true;
+  } else {
+    visit.followupCompleted = false;
+  }
 
+  visits[ix] = visit;
+} else {
+  visit.followupCompleted = false;
+  visits.push(visit);
+}
   let p={
     id,
     serial:old?.serial||

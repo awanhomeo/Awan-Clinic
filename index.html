@@ -129,8 +129,7 @@ table{width:100%;border-collapse:collapse}th,td{padding:10px;border-bottom:1px s
     </div>
   </div>
 
-  <h3>فالو اَپ کی فہرست</h3>
-
+    <h3>آج کے فالو اَپ / Due Today</h3>
   <div style="overflow-x:auto">
     <table>
       <thead>
@@ -142,14 +141,47 @@ table{width:100%;border-collapse:collapse}th,td{padding:10px;border-bottom:1px s
           <th>عمل</th>
         </tr>
       </thead>
-      <tbody id="followupRows">
-        <tr>
-          <td colspan="5">فہرست لوڈ ہو رہی ہے</td>
-        </tr>
+      <tbody id="dueTodayRows">
+        <tr><td colspan="5">فہرست لوڈ ہو رہی ہے</td></tr>
       </tbody>
     </table>
   </div>
 
+  <h3>گزرے ہوئے فالو اَپ / Overdue</h3>
+  <div style="overflow-x:auto">
+    <table>
+      <thead>
+        <tr>
+          <th>نمبر</th>
+          <th>مریض کا نام</th>
+          <th>موبائل</th>
+          <th>فالو اَپ تاریخ</th>
+          <th>عمل</th>
+        </tr>
+      </thead>
+      <tbody id="overdueRows">
+        <tr><td colspan="5">فہرست لوڈ ہو رہی ہے</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>آنے والے فالو اَپ / Upcoming</h3>
+  <div style="overflow-x:auto">
+    <table>
+      <thead>
+        <tr>
+          <th>نمبر</th>
+          <th>مریض کا نام</th>
+          <th>موبائل</th>
+          <th>فالو اَپ تاریخ</th>
+          <th>عمل</th>
+        </tr>
+      </thead>
+      <tbody id="upcomingRows">
+        <tr><td colspan="5">فہرست لوڈ ہو رہی ہے</td></tr>
+      </tbody>
+    </table>
+  </div>
   <button class="secondary" onclick="show('search')">
     واپس مریضوں کی فہرست
   </button>

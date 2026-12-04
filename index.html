@@ -578,47 +578,51 @@ async function loadFollowups(){
   const overdue = records.filter(x=>x.date<today);
   const upcoming = records.filter(x=>x.date>today);
 
-  $('dueTodayCount').textContent=dueToday.length;
-  $('overdueCount').textContent=overdue.length;
-  $('upcomingCount').textContent=upcoming.length;
+  $('dueTodayCount').textContent = dueToday.length;
+  $('overdueCount').textContent = overdue.length;
+  $('upcomingCount').textContent = upcoming.length;
 
-  $('followupRows').innerHTML=records.map(x=>{
+  function renderRows(list, emptyMessage){
 
-    const dateParts=x.date.split('-');
-    const displayDate=
-      dateParts[2]+'/'+dateParts[1]+'/'+dateParts[0];
+    return list.map(x=>{
 
-    let status='آنے والا فالو اَپ';
+      const parts = x.date.split('-');
+      const displayDate =
+        parts[2]+'/'+parts[1]+'/'+parts[0];
 
-    if(x.date===today) status='آج کا فالو اَپ';
-    if(x.date<today) status='تاریخ گزر چکی ہے';
+      return `
+        <tr>
+          <td>${esc(x.serial)}</td>
+          <td>${esc(x.name)}</td>
+          <td>${esc(x.phone)}</td>
+          <td>${displayDate}</td>
+          <td>
+            <button class="secondary"
+              onclick="openFollowupWhatsApp(
+                '${encodeURIComponent(x.phone)}',
+                '${encodeURIComponent(x.name)}',
+                '${x.serial}',
+                '${x.date}'
+              )">
+              WhatsApp یاددہانی
+            </button>
+          </td>
+        </tr>
+      `;
 
-    return `
-      <tr>
-        <td>${esc(x.serial)}</td>
-        <td>${esc(x.name)}</td>
-        <td>${esc(x.phone)}</td>
-        <td>
-          ${displayDate}<br>
-          <small>${status}</small>
-        </td>
-        <td>
-          <button class="secondary"
-            onclick="openFollowupWhatsApp(
-              '${encodeURIComponent(x.phone)}',
-              '${encodeURIComponent(x.name)}',
-              '${x.serial}',
-              '${x.date}'
-            )">
-            WhatsApp یاددہانی
-          </button>
-        </td>
-      </tr>
-    `;
-  }).join('') ||
-  '<tr><td colspan="5">کوئی فالو اَپ مریض موجود نہیں</td></tr>';
+    }).join('') ||
+    `<tr><td colspan="5">${emptyMessage}</td></tr>`;
+  }
+
+  $('dueTodayRows').innerHTML =
+    renderRows(dueToday,'آج کوئی فالو اَپ مریض نہیں');
+
+  $('overdueRows').innerHTML =
+    renderRows(overdue,'کوئی پرانا فالو اَپ مریض نہیں');
+
+  $('upcomingRows').innerHTML =
+    renderRows(upcoming,'کوئی آنے والا فالو اَپ مریض نہیں');
 }
-
 function openFollowupWhatsApp(phone,name,serial,date){
 
   phone=decodeURIComponent(phone).replace(/\D/g,'');

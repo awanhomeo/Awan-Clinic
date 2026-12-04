@@ -549,46 +549,46 @@ function getLocalToday(){
     String(d.getDate()).padStart(2,'0');
 }
 
-async function loadFollowups(){
 
+async function loadFollowups() {
   const patients = await all();
   const today = getLocalToday();
   let records = [];
 
-  patients.forEach(p=>{
-    (p.visits || []).forEach(v=>{
-
+  patients.forEach(p => {
+    (p.visits || []).forEach(v => {
       const date = String(v.followup || '').trim();
 
-      if(!/^\d{4}-\d{2}-\d{2}$/.test(date)) return;
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return;
+
+      // مکمل شدہ فالو اَپ فعال فہرست میں شامل نہیں ہوگا
+      if (v.followupCompleted === true) return;
 
       records.push({
-        serial:p.serial,
-        name:p.name || '',
-        phone:p.phone || '',
-        date:date
+        patientId: p.id,
+        visitId: v.id,
+        serial: p.serial,
+        name: p.name || '',
+        phone: p.phone || '',
+        date: date
       });
-
     });
   });
 
-  records.sort((a,b)=>a.date.localeCompare(b.date));
+  records.sort((a, b) => a.date.localeCompare(b.date));
 
-  const dueToday = records.filter(x=>x.date===today);
-  const overdue = records.filter(x=>x.date<today);
-  const upcoming = records.filter(x=>x.date>today);
+  const dueToday = records.filter(x => x.date === today);
+  const overdue = records.filter(x => x.date < today);
+  const upcoming = records.filter(x => x.date > today);
 
   $('dueTodayCount').textContent = dueToday.length;
   $('overdueCount').textContent = overdue.length;
   $('upcomingCount').textContent = upcoming.length;
 
-  function renderRows(list, emptyMessage){
-
-    return list.map(x=>{
-
+  function renderRows(list, emptyMessage) {
+    return list.map(x => {
       const parts = x.date.split('-');
-      const displayDate =
-        parts[2]+'/'+parts[1]+'/'+parts[0];
+      const displayDate = parts[2] + '/' + parts[1] + '/' + parts[0];
 
       return `
         <tr>
@@ -597,31 +597,74 @@ async function loadFollowups(){
           <td>${esc(x.phone)}</td>
           <td>${displayDate}</td>
           <td>
-            <button class="secondary"
-              onclick="openFollowupWhatsApp(
-                '${encodeURIComponent(x.phone)}',
-                '${encodeURIComponent(x.name)}',
-                '${x.serial}',
-                '${x.date}'
-              )">
-              WhatsApp یاددہانی
-            </button>
+            <div class="actions">
+              <button class="secondary"
+                onclick="openFollowupWhatsApp(
+                  '${encodeURIComponent(x.phone)}',
+                  '${encodeURIComponent(x.name)}',
+                  '${x.serial}',
+                  '${x.date}'
+                )">
+                WhatsApp یاددہانی
+              </button>
+
+              <button class="gold"
+                onclick="markFollowupCompleted(
+                  '${x.patientId}',
+                  '${x.visitId}'
+                )">
+                فالو اَپ مکمل
+              </button>
+            </div>
           </td>
         </tr>
       `;
-
     }).join('') ||
     `<tr><td colspan="5">${emptyMessage}</td></tr>`;
   }
 
   $('dueTodayRows').innerHTML =
-    renderRows(dueToday,'آج کوئی فالو اَپ مریض نہیں');
+    renderRows(dueToday, 'آج کوئی فالو اَپ مریض نہیں');
 
   $('overdueRows').innerHTML =
-    renderRows(overdue,'کوئی پرانا فالو اَپ مریض نہیں');
+    renderRows(overdue, 'کوئی پرانا فالو اَپ مریض نہیں');
 
   $('upcomingRows').innerHTML =
-    renderRows(upcoming,'کوئی آنے والا فالو اَپ مریض نہیں');
+    renderRows(upcoming, 'کوئی آنے والا فالو اَپ مریض نہیں');
+}
+
+
+// فالو اَپ مکمل نشان زد کرنے کا فنکشن
+async function markFollowupCompleted(patientId, visitId) {
+  const patients = await all();
+  const patient = patients.find(p => p.id === patientId);
+
+  if (!patient) {
+    alert('مریض کا ریکارڈ نہیں ملا۔');
+    return;
+  }
+
+  const visit = (patient.visits || []).find(v => v.id === visitId);
+
+  if (!visit) {
+    alert('وزٹ کا ریکارڈ نہیں ملا۔');
+    return;
+  }
+
+  if (!confirm('کیا آپ اس فالو اَپ کو مکمل نشان زد کرنا چاہتے ہیں؟')) {
+    return;
+  }
+
+  visit.followupCompleted = true;
+  visit.updatedAt = Date.now();
+
+  patient.updatedAt = Date.now();
+  patient.syncStatus = 'pending';
+
+  await put(patient);
+
+  alert('فالو اَپ مکمل ہوگیا۔');
+  await loadFollowups();
 }
 function openFollowupWhatsApp(phone,name,serial,date){
 

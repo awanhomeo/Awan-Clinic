@@ -51,7 +51,16 @@ table{width:100%;border-collapse:collapse}th,td{padding:10px;border-bottom:1px s
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 </head>
 <body>
-<header><div><h1>اعوان ہومیوپیتھک کلینک</h1><small>AWAN HOMOEOPATHIC CLINIC · Patient Management</small></div><div id="status">آف لائن ڈیٹا محفوظ</div></header>
+<header>
+  <div>
+    <h1>AWAN HOMOEOPATHIC CLINIC</h1>
+    <small>اعوان ہومیوپیتھک کلینک · Patient Management System</small>
+  </div>
+  <div style="display:flex;align-items:center;gap:10px;">
+    <button id="languageToggle" onclick="toggleLanguage()">اردو</button>
+    <div id="status">Offline Data Saved</div>
+  </div>
+</header>
 <main>
 <div class="tabs no-print">
 <button onclick="show('form')">نیا مریض / New Patient</button><button class="secondary" onclick="show('search')">مریض تلاش کریں / Search</button>

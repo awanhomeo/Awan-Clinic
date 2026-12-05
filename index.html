@@ -566,10 +566,22 @@ async function loadFollowups() {
 
   patients.forEach(p => {
     (p.visits || []).forEach(v => {
-      const date = String(v.followup || '').trim();
+    const rawDate = v.followup;
+let date = '';
 
-      if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return;
+if (rawDate instanceof Date) {
+  date = rawDate.getFullYear() + '-' +
+    String(rawDate.getMonth() + 1).padStart(2, '0') + '-' +
+    String(rawDate.getDate()).padStart(2, '0');
+} else {
+  const value = String(rawDate || '').trim();
 
+  if (/^\d{4}-\d{2}-\d{2}/.test(value)) {
+    date = value.substring(0, 10);
+  }
+}
+
+if (!date) return;
       // مکمل شدہ فالو اَپ فعال فہرست میں شامل نہیں ہوگا
       if (v.followupCompleted === true) return;
 

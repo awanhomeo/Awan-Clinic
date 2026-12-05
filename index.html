@@ -285,6 +285,20 @@ table{width:100%;border-collapse:collapse}th,td{padding:10px;border-bottom:1px s
 <script>
 const DB='awanClinicDB', STORE='patients';let db, currentPrint=null, pendingFiles={};
 const $=id=>document.getElementById(id);
+  let currentLanguage = 'en';
+
+function toggleLanguage() {
+  currentLanguage = currentLanguage === 'en' ? 'ur' : 'en';
+
+  document.documentElement.lang = currentLanguage;
+  document.documentElement.dir =
+    currentLanguage === 'ur' ? 'rtl' : 'ltr';
+
+  $('languageToggle').textContent =
+    currentLanguage === 'en' ? 'اردو' : 'English';
+}
+
+window.toggleLanguage = toggleLanguage;
 function openDB(){return new Promise((res,rej)=>{let r=indexedDB.open(DB,1);r.onupgradeneeded=()=>r.result.createObjectStore(STORE,{keyPath:'id'});r.onsuccess=()=>{db=r.result;res()};r.onerror=()=>rej(r.error)})}
 function all(){return new Promise(res=>{let r=db.transaction(STORE).objectStore(STORE).getAll();r.onsuccess=()=>res(r.result||[])})}
 function put(p){return new Promise(res=>{let r=db.transaction(STORE,'readwrite').objectStore(STORE).put(p);r.onsuccess=()=>res()})}

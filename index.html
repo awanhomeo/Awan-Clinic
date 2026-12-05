@@ -1117,9 +1117,14 @@ updated++;
       'Cloud Sync مکمل! نئے مریض: ' + added +
       '، اپ ڈیٹ مریض: ' + updated;
 
-    if (typeof renderPatients === 'function') {
-      renderPatients();
-    }
+   if (typeof renderPatients === 'function') {
+  await renderPatients();
+}
+
+// Refresh Dashboard and Follow-up data
+await loadDashboard();
+await loadFollowups();
+
 return true;
   } catch (error) {
     $('syncLog').textContent = 'Sync ناکام: ' + error.message;

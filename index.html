@@ -1278,6 +1278,14 @@ async function autoSync() {
     alert('ایپ شروع کرنے میں مسئلہ ہے: ' + error.message);
   }
 })();
+  
+// Automatic Cloud Sync - Every 2 Minutes
+setInterval(() => {
+  if (navigator.onLine && googleAccessToken) {
+    autoSync();
+  }
+}, 2 * 60 * 1000);
+
 </script>
 </body>
 </html>

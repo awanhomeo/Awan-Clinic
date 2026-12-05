@@ -1106,14 +1106,28 @@ cv.remainingBalance = Number(cv.remainingBalance) || 0;
     const localVisitTime = Number(visits[index].updatedAt) || 0;
     const cloudVisitTime = Number(cv.updatedAt) || 0;
 
-    if (localVisitTime > cloudVisitTime) {
-      localVisitIsNewer = true;
-    } else if (cloudVisitTime > localVisitTime) {
-      cv.totalFee = Number(cv.totalFee) || 0;
-cv.paidAmount = Number(cv.paidAmount) || 0;
-cv.remainingBalance = Number(cv.remainingBalance) || 0;
-      visits[index] = cv;
-    }
+  if (localVisitTime > cloudVisitTime) {
+  localVisitIsNewer = true;
+
+} else if (cloudVisitTime > localVisitTime) {
+  cv.totalFee = Number(cv.totalFee) || 0;
+  cv.paidAmount = Number(cv.paidAmount) || 0;
+  cv.remainingBalance = Number(cv.remainingBalance) || 0;
+  visits[index] = cv;
+}
+
+// اگر موبائل میں Follow-up خالی ہے
+// تو Cloud سے تاریخ حاصل کریں
+const localVisit = visits[index];
+
+if (
+  !String(localVisit.followup || '').trim() &&
+  String(cv.followup || '').trim()
+) {
+  localVisit.followup = cv.followup;
+  localVisit.followupCompleted =
+    cv.followupCompleted === true;
+}
   }
 }
 

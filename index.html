@@ -62,18 +62,26 @@ table{width:100%;border-collapse:collapse}th,td{padding:10px;border-bottom:1px s
   </div>
 </header>
 <main>
+
 <div class="tabs no-print">
-<button onclick="show('form')">نیا مریض / New Patient</button><button class="secondary" onclick="show('search')">مریض تلاش کریں / Search</button>
-<button class="secondary" onclick="show('settings')">سنک اور سیٹنگز</button><button class="secondary" onclick="show('dashboard')">
-  ڈیش بورڈ / Dashboard
-</button><button class="secondary" onclick="show('followups')">
-  فالو اَپ مریض / Follow-up
-</button>
+  <button onclick="show('form')"
+    data-en="New Patient" data-ur="نیا مریض">New Patient</button>
+
+  <button class="secondary" onclick="show('search')"
+    data-en="Search Patients" data-ur="مریض تلاش کریں">Search Patients</button>
+
+  <button class="secondary" onclick="show('settings')"
+    data-en="Sync & Settings" data-ur="سنک اور سیٹنگز">Sync & Settings</button>
+
+  <button class="secondary" onclick="show('dashboard')"
+    data-en="Dashboard" data-ur="ڈیش بورڈ">Dashboard</button>
+
+  <button class="secondary" onclick="show('followups')"
+    data-en="Follow-up Patients" data-ur="فالو اَپ مریض">Follow-up Patients</button>
 </div>
   <!-- Dashboard -->
 <div id="dashboard" class="hidden">
-  <h2>کلینک ڈیش بورڈ / Clinic Dashboard</h2>
-
+  <h2 data-en="Clinic Dashboard" data-ur="کلینک ڈیش بورڈ">Clinic Dashboard</h2>
   <div class="dashboard-grid">
     <div class="dashboard-card">
       <h3>کل مریض</h3>
@@ -287,6 +295,9 @@ const DB='awanClinicDB', STORE='patients';let db, currentPrint=null, pendingFile
 const $=id=>document.getElementById(id);
   let currentLanguage = 'en';
 
+
+let currentLanguage = 'en';
+
 function toggleLanguage() {
   currentLanguage = currentLanguage === 'en' ? 'ur' : 'en';
 
@@ -296,6 +307,17 @@ function toggleLanguage() {
 
   $('languageToggle').textContent =
     currentLanguage === 'en' ? 'اردو' : 'English';
+
+  applyLanguage();
+}
+
+function applyLanguage() {
+  document.querySelectorAll('[data-en][data-ur]').forEach(el => {
+    el.textContent =
+      currentLanguage === 'en'
+        ? el.getAttribute('data-en')
+        : el.getAttribute('data-ur');
+  });
 }
 
 window.toggleLanguage = toggleLanguage;

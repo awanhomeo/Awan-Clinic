@@ -398,28 +398,87 @@ table{width:100%;border-collapse:collapse}th,td{padding:10px;border-bottom:1px s
     </table>
   </div>
 </section>
+
 <section id="settings" class="panel hidden">
-<h2>سنک، بیک اپ اور سیٹنگز</h2>
-<p>یہ ایپ پہلے آپ کے اسی ڈیوائس پر ریکارڈ محفوظ کرتی ہے۔ سنک کے لیے Google Apps Script ویب ایپ کا URL درج کریں۔</p>
-<label>Google Apps Script Web App URL</label><input id="endpoint" placeholder="https://script.google.com/macros/s/.../exec">
-<div class="actions" style="margin:12px 0"><button onclick="saveEndpoint()">URL محفوظ کریں</button><button class="gold" onclick="syncNow()">ابھی سنک کریں</button><button class="secondary" onclick="exportBackup()">JSON بیک اپ ڈاؤن لوڈ</button><label class="btn secondary">بیک اپ بحال کریں<input type="file" accept=".json,application/json" onchange="importBackup(event)" hidden></label></div>
-<p class="muted">اہم: خودکار کلاؤڈ سنک کے لیے Apps Script کوڈ انسٹال اور ویب ایپ Deploy کرنا ضروری ہے۔ مقامی ڈیٹا براؤزر کے ڈیٹا/سائٹ اسٹوریج میں رہتا ہے؛ وقتاً فوقتاً JSON بیک اپ بھی محفوظ کریں۔</p>
-<div id="syncLog" class="muted"></div>
-<div class="actions" style="margin-top:12px">
 
-  <button onclick="connectGoogle()">
-    Google اکاؤنٹ منسلک کریں
-  </button>
+  <h2 data-en="Sync, Backup & Settings"
+      data-ur="سنک، بیک اپ اور سیٹنگز">
+    Sync, Backup & Settings
+  </h2>
 
-  <button class="gold" onclick="syncToGoogleCloud()">
-    Google Cloud میں ریکارڈ سنک کریں
-  </button>
+  <p data-en="This app first saves records on this device. Enter the Google Apps Script Web App URL for synchronization."
+     data-ur="یہ ایپ پہلے آپ کے اسی ڈیوائس پر ریکارڈ محفوظ کرتی ہے۔ سنک کے لیے Google Apps Script ویب ایپ کا URL درج کریں۔">
+    This app first saves records on this device. Enter the Google Apps Script Web App URL for synchronization.
+  </p>
 
-  <button class="secondary" onclick="syncFromGoogleCloud()">
-    Cloud سے ریکارڈ حاصل کریں
-  </button>
+  <label data-en="Google Apps Script Web App URL"
+         data-ur="Google Apps Script Web App URL">
+    Google Apps Script Web App URL
+  </label>
 
-</div>
+  <input id="endpoint"
+         placeholder="https://script.google.com/macros/s/.../exec">
+
+  <div class="actions" style="margin:12px 0">
+
+    <button onclick="saveEndpoint()"
+      data-en="Save URL"
+      data-ur="URL محفوظ کریں">
+      Save URL
+    </button>
+
+    <button class="gold" onclick="syncNow()"
+      data-en="Sync Now"
+      data-ur="ابھی سنک کریں">
+      Sync Now
+    </button>
+
+    <button class="secondary" onclick="exportBackup()"
+      data-en="Download JSON Backup"
+      data-ur="JSON بیک اپ ڈاؤن لوڈ">
+      Download JSON Backup
+    </button>
+
+    <label class="btn secondary"
+      data-en="Restore Backup"
+      data-ur="بیک اپ بحال کریں">
+      Restore Backup
+      <input type="file" accept=".json,application/json"
+             onchange="importBackup(event)" hidden>
+    </label>
+
+  </div>
+
+  <p class="muted"
+     data-en="Important: Automatic cloud sync requires Apps Script code installation and Web App deployment. Local data remains in your browser's site storage; save JSON backups regularly."
+     data-ur="اہم: خودکار کلاؤڈ سنک کے لیے Apps Script کوڈ انسٹال اور ویب ایپ Deploy کرنا ضروری ہے۔ مقامی ڈیٹا براؤزر کے ڈیٹا/سائٹ اسٹوریج میں رہتا ہے؛ وقتاً فوقتاً JSON بیک اپ بھی محفوظ کریں۔">
+    Important: Automatic cloud sync requires Apps Script code installation and Web App deployment. Local data remains in your browser's site storage; save JSON backups regularly.
+  </p>
+
+  <div id="syncLog" class="muted"></div>
+
+  <div class="actions" style="margin-top:12px">
+
+    <button onclick="connectGoogle()"
+      data-en="Connect Google Account"
+      data-ur="Google اکاؤنٹ منسلک کریں">
+      Connect Google Account
+    </button>
+
+    <button class="gold" onclick="syncToGoogleCloud()"
+      data-en="Sync Records to Google Cloud"
+      data-ur="Google Cloud میں ریکارڈ سنک کریں">
+      Sync Records to Google Cloud
+    </button>
+
+    <button class="secondary" onclick="syncFromGoogleCloud()"
+      data-en="Restore Records from Cloud"
+      data-ur="Cloud سے ریکارڈ حاصل کریں">
+      Restore Records from Cloud
+    </button>
+
+  </div>
+
 </section>
   <section id="detail" class="panel hidden"></section>
 <section id="printEditor" class="panel hidden">

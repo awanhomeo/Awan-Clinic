@@ -241,23 +241,36 @@ table{width:100%;border-collapse:collapse}th,td{padding:10px;border-bottom:1px s
   </div>
 </div>
 
-  <div><label>اگلی ملاقات / Follow-up</label><input id="followup" type="date"></div><div class="full"><label>ڈاکٹر کے نوٹس / Visit Notes</label><textarea id="notes"></textarea></div></div>
+
+<div>
+  <label data-en="Follow-up" data-ur="اگلی ملاقات">Follow-up</label>
+  <input id="followup" type="date">
+</div>
+
+<div class="full">
+  <label data-en="Visit Notes" data-ur="ڈاکٹر کے نوٹس">Visit Notes</label>
+  <textarea id="notes"></textarea>
+</div>
+</div>
+
 <div class="actions" style="margin-top:15px">
-  <button type="submit" id="savePatientBtn">
-    ریکارڈ محفوظ کریں
+  <button type="submit" id="savePatientBtn"
+    data-en="Save Record" data-ur="ریکارڈ محفوظ کریں">
+    Save Record
   </button>
 
-  <button type="submit" id="saveAndWhatsAppBtn" class="secondary">
-    محفوظ کریں اور WhatsApp کھولیں
+  <button type="submit" id="saveAndWhatsAppBtn" class="secondary"
+    data-en="Save & Open WhatsApp" data-ur="محفوظ کریں اور WhatsApp کھولیں">
+    Save & Open WhatsApp
   </button>
 
-  <button type="button" class="secondary" onclick="resetForm()">
-    نیا فارم
+  <button type="button" class="secondary" onclick="resetForm()"
+    data-en="New Form" data-ur="نیا فارم">
+    New Form
   </button>
-</div></form></section>
-<section id="search" class="panel hidden">
-<div class="cardtitle"><h2>مریض تلاش کریں / Patient Search</h2><input style="max-width:360px" id="q" placeholder="سیریل نمبر، نام، ایڈریس یا فون نمبر..." oninput="renderPatients()"></div>
-<div class="tablewrap"><table><thead><tr><th data-en="Serial No." data-ur="سیریل">Serial No.</th>
+</div>
+</form>
+</section>
 <th data-en="Name" data-ur="نام">Name</th>
 <th data-en="Age / Gender" data-ur="عمر / جنس">Age / Gender</th>
 <th data-en="Phone" data-ur="فون">Phone</th>

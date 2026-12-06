@@ -1066,11 +1066,26 @@ async function editPatient(id, visitId = null) {
   $('medicines').innerHTML = '';
   (v?.medicines || [{}, {}, {}]).forEach(addMedicine);
 }
+
 async function viewPatient(id) {
   let p = (await all()).find(x => x.id === id);
+
+  if (!p) {
+    alert(currentLanguage === 'ur'
+      ? 'مریض کا ریکارڈ نہیں ملا'
+      : 'Patient record not found');
+    return;
+  }
+
   currentPrint = p;
 
   const isUrdu = currentLanguage === 'ur';
+
+  const visits = [...(p.visits || [])].sort((a, b) =>
+    String(b.date || '').localeCompare(String(a.date || ''))
+  );
+
+  const reports = p.reports || [];
 
   show('detail');
 
@@ -1092,6 +1107,8 @@ async function viewPatient(id) {
       </div>
     </div>
 
+    <h3>${isUrdu ? 'مریض کی تفصیلات' : 'Patient Information'}</h3>
+
     <p>
       ${isUrdu ? 'عمر' : 'Age'}: ${esc(p.age)}
       · ${isUrdu ? 'جنس' : 'Gender'}: ${esc(p.gender)}
@@ -1109,40 +1126,94 @@ async function viewPatient(id) {
 
     <h3>${isUrdu ? 'میڈیکل رپورٹس' : 'Medical Reports'}</h3>
 
-    ${p.reports.map((r, i) => `
+    ${reports.length ? reports.map((r, i) => `
       <a href="${r.data}" download="${esc(r.name)}">
         ${esc(r.name)}
       </a><br>
-    `).join('')}
+    `).join('') :
+      `<p>${isUrdu ? 'کوئی رپورٹ موجود نہیں' : 'No reports available'}</p>`
+    }
 
-    <h3>${isUrdu ? 'وزٹس کی تاریخ' : 'Visit History'}</h3>
+    <h3>
+      ${isUrdu ? 'مریض کی مکمل وزٹ ہسٹری' : 'Complete Visit History'}
+      (${visits.length})
+    </h3>
 
-    ${p.visits.map(v => `
-      <div class="panel">
-        <b>${esc(v.date)}</b>
+    ${visits.length ? visits.map((v, index) => {
 
-        <p>${esc(v.disease)}</p>
+      const medicines = v.medicines || [];
 
-        <p>
-          ${v.medicines.map(m =>
-            esc([m.name, m.potency, m.dose]
-              .filter(Boolean).join(' — '))
-          ).join('<br>')}
-        </p>
+      const totalFee = v.totalFee ?? v.charges;
+      const paidAmount = v.paidAmount ?? v.paid;
+      const remainingBalance = v.remainingBalance;
 
-        <p>${esc(v.notes || '')}</p>
+      return `
+        <div class="panel">
 
-        <button class="secondary"
-          onclick="editPatient('${id}','${v.id}')">
-          ${isUrdu ? 'اس وزٹ میں ترمیم' : 'Edit This Visit'}
-        </button>
+          <h3>
+            ${isUrdu ? 'وزٹ نمبر' : 'Visit No.'} ${visits.length - index}
+          </h3>
 
-        <button class="gold"
-          onclick="openPrint('${id}','${v.id}')">
-          ${isUrdu ? 'اس وزٹ کا نسخہ پرنٹ کریں' : 'Print This Prescription'}
-        </button>
-      </div>
-    `).join('')}
+          <b>
+            ${isUrdu ? 'تاریخ' : 'Date'}:
+            ${esc(v.date || '')}
+          </b>
+
+          <p>
+            <b>${isUrdu ? 'بیماری' : 'Case Details'}:</b><br>
+            ${esc(v.disease || '')}
+          </p>
+
+          <p>
+            <b>${isUrdu ? 'ادویات' : 'Medicines'}:</b><br>
+
+            ${medicines.length ? medicines.map(m =>
+              esc([m.name, m.potency, m.dose]
+                .filter(Boolean).join(' — '))
+            ).join('<br>') :
+              (isUrdu ? 'کوئی دوا درج نہیں' : 'No medicines recorded')
+            }
+          </p>
+
+          ${totalFee != null || paidAmount != null || remainingBalance != null ? `
+            <p>
+              <b>${isUrdu ? 'کل فیس' : 'Total Fee'}:</b>
+              ${esc(totalFee ?? 0)}
+              ·
+              <b>${isUrdu ? 'وصول شدہ' : 'Paid'}:</b>
+              ${esc(paidAmount ?? 0)}
+              ·
+              <b>${isUrdu ? 'بقایا' : 'Balance'}:</b>
+              ${esc(remainingBalance ?? 0)}
+            </p>
+          ` : ''}
+
+          ${v.notes ? `
+            <p>
+              <b>${isUrdu ? 'نوٹس' : 'Notes'}:</b><br>
+              ${esc(v.notes)}
+            </p>
+          ` : ''}
+
+          <div class="actions">
+
+            <button class="secondary"
+              onclick="editPatient('${id}','${v.id}')">
+              ${isUrdu ? 'اس وزٹ میں ترمیم' : 'Edit This Visit'}
+            </button>
+
+            <button class="gold"
+              onclick="openPrint('${id}','${v.id}')">
+              ${isUrdu ? 'اس وزٹ کا نسخہ پرنٹ کریں' : 'Print This Prescription'}
+            </button>
+
+          </div>
+
+        </div>
+      `;
+    }).join('') :
+      `<p>${isUrdu ? 'ابھی کوئی وزٹ موجود نہیں' : 'No visits available yet'}</p>`
+    }
   `;
 }
 async function openPrint(id, visitId){

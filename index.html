@@ -310,15 +310,20 @@ function toggleLanguage() {
 
 function applyLanguage() {
   document.querySelectorAll('[data-en][data-ur]').forEach(el => {
-    el.textContent =
-      currentLanguage === 'en'
-        ? el.getAttribute('data-en')
-        : el.getAttribute('data-ur');
+    const english = el.getAttribute('data-en');
+    const urdu = el.getAttribute('data-ur');
+
+    el.textContent = currentLanguage === 'en' ? english : urdu;
+  });
+
+  document.querySelectorAll('[data-en-placeholder][data-ur-placeholder]').forEach(el => {
+    el.placeholder = currentLanguage === 'en'
+      ? el.getAttribute('data-en-placeholder')
+      : el.getAttribute('data-ur-placeholder');
   });
 }
 
-window.toggleLanguage = toggleLanguage;
-function openDB(){return new Promise((res,rej)=>{let r=indexedDB.open(DB,1);r.onupgradeneeded=()=>r.result.createObjectStore(STORE,{keyPath:'id'});r.onsuccess=()=>{db=r.result;res()};r.onerror=()=>rej(r.error)})}
+window.toggleLanguage = toggleLanguage;function openDB(){return new Promise((res,rej)=>{let r=indexedDB.open(DB,1);r.onupgradeneeded=()=>r.result.createObjectStore(STORE,{keyPath:'id'});r.onsuccess=()=>{db=r.result;res()};r.onerror=()=>rej(r.error)})}
 function all(){return new Promise(res=>{let r=db.transaction(STORE).objectStore(STORE).getAll();r.onsuccess=()=>res(r.result||[])})}
 function put(p){return new Promise(res=>{let r=db.transaction(STORE,'readwrite').objectStore(STORE).put(p);r.onsuccess=()=>res()})}
 

@@ -344,6 +344,7 @@ function toggleLanguage() {
     currentLanguage === 'en' ? 'اردو' : 'English';
 
   applyLanguage();
+  renderPatients();
 }
 
 function applyLanguage() {
@@ -580,6 +581,7 @@ if (ix >= 0) {
   show('search');
 };
   
+
 async function renderPatients(){
   let q=($('q')?.value||'').toLowerCase(),
   ps=await all();
@@ -588,6 +590,8 @@ async function renderPatients(){
     [p.serial,p.name,p.address,p.phone]
     .some(v=>String(v||'').toLowerCase().includes(q))
   ).sort((a,b)=>a.serial-b.serial);
+
+  const isUrdu = currentLanguage === 'ur';
 
   $('patientRows').innerHTML=ps.map(p=>`
     <tr>
@@ -598,13 +602,13 @@ async function renderPatients(){
       <td>${p.visits.length}</td>
       <td>
         <div class="actions">
-          <button onclick="viewPatient('${p.id}')">کھولیں</button>
-          <button class="secondary" onclick="editPatient('${p.id}')">نئی وزٹ / ایڈٹ</button>
+          <button onclick="viewPatient('${p.id}')">${isUrdu?'کھولیں':'Open'}</button>
+          <button class="secondary" onclick="editPatient('${p.id}')">${isUrdu?'نئی وزٹ / ایڈٹ':'New Visit / Edit'}</button>
           <button class="secondary" onclick="openWhatsApp('${encodeURIComponent(p.phone||'')}','${encodeURIComponent(p.name||'')}','${p.serial}')">WhatsApp</button>
         </div>
       </td>
     </tr>
-  `).join('')||'<tr><td colspan="6">کوئی مریض نہیں ملا</td></tr>';
+  `).join('') || `<tr><td colspan="6">${isUrdu?'کوئی مریض نہیں ملا':'No patients found'}</td></tr>`;
 }
 
 

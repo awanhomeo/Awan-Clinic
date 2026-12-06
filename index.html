@@ -836,9 +836,12 @@ function openFollowupWhatsApp(phone,name,serial,date){
 }
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 
+
 async function editPatient(id, visitId = null) {
   let p = (await all()).find(x => x.id === id);
   if (!p) return;
+
+  const isUrdu = currentLanguage === 'ur';
 
   show('form');
 
@@ -849,8 +852,12 @@ async function editPatient(id, visitId = null) {
   $('address').value = p.address;
   $('phone').value = p.phone || '';
 
-  $('serialLabel').textContent = 'سیریل نمبر: ' + p.serial;
-  $('formTitle').textContent = 'مریض کا ریکارڈ / وزٹ درج کریں';
+  $('serialLabel').textContent =
+    (isUrdu ? 'سیریل نمبر: ' : 'Serial No.: ') + p.serial;
+
+  $('formTitle').textContent = isUrdu
+    ? 'مریض کا ریکارڈ / وزٹ درج کریں'
+    : 'Patient Record / Add Visit';
 
   let v = visitId ? p.visits.find(x => x.id === visitId) : null;
 
@@ -867,7 +874,6 @@ async function editPatient(id, visitId = null) {
   $('medicines').innerHTML = '';
   (v?.medicines || [{}, {}, {}]).forEach(addMedicine);
 }
-
 async function viewPatient(id) {
   let p = (await all()).find(x => x.id === id);
   currentPrint = p;

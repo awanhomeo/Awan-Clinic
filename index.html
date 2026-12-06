@@ -862,77 +862,106 @@ async function openPrint(id, visitId){
   show('printEditor');
 }
   
-function printCurrent(){
-  if(!currentPrint || !currentPrintVisit) {
-    alert('مریض یا وزٹ کا ریکارڈ نہیں ملا');
+
+function printCurrent() {
+  if (!currentPrint || !currentPrintVisit) {
+    alert('Patient or visit record not found');
     return;
   }
 
-  let p = currentPrint;
-  let v = currentPrintVisit;
+  const p = currentPrint;
+  const v = currentPrintVisit;
 
-  let ad = esc($('printAdvice').value);
-  let diet = esc($('dietAdvice').value);
-  let head = esc($('printHeading').value);
+  const ad = esc($('printAdvice').value);
+  const diet = esc($('dietAdvice').value);
+  const head = esc($('printHeading').value);
 
-  let medicines = v.medicines.map(m =>
-    `<tr>
+  const medicines = (v.medicines || []).map(m => `
+    <tr>
       <td>${esc(m.name)}</td>
       <td>${esc(m.potency)}</td>
       <td>${esc(m.dose)}</td>
-    </tr>`
-  ).join('');
+    </tr>
+  `).join('');
 
-  let w = window.open('', '_blank');
+  const w = window.open('', '_blank');
+  if (!w) {
+    alert('Please allow pop-ups to print the prescription.');
+    return;
+  }
 
   w.document.write(`
-    <html dir="rtl">
-    <meta charset="utf-8">
-    <title>Prescription</title>
-    <style>
-      @page {
-        size: 175mm 230mm;
-        margin: 10mm;
-      }
-      body {
-        font-family: Arial;
-        color: #173b34;
-        font-size: 14px;
-      }
-      table {
-        width: 100%;
-        border-collapse: collapse;
-      }
-      td, th {
-        border: 1px solid #aaa;
-        padding: 7px;
-        text-align: right;
-      }
-    </style>
+    <!doctype html>
+    <html lang="en" dir="ltr">
+    <head>
+      <meta charset="utf-8">
+      <title>Patient Prescription</title>
+      <style>
+        @page {
+          size: 175mm 230mm;
+          margin: 10mm;
+        }
+        body {
+          font-family: Arial, sans-serif;
+          color: #173b34;
+          font-size: 14px;
+          direction: ltr;
+          text-align: left;
+        }
+        h2, h3, p {
+          text-align: left;
+        }
+        table {
+          width: 100%;
+          border-collapse: collapse;
+          direction: ltr;
+        }
+        th, td {
+          border: 1px solid #aaa;
+          padding: 8px;
+          text-align: left;
+        }
+        th {
+          background: #edf3f0;
+        }
+      </style>
+    </head>
+    <body>
+      <h2>${head}</h2>
+      <hr>
+      <h3>${esc(p.name)} · Patient No. ${esc(p.serial)}</h3>
+      <p>Age: ${esc(p.age)} | Gender: ${esc(p.gender)}</p>
+      <p>Phone: ${esc(p.phone || '')}</p>
+      <p>Address: ${esc(p.address)}</p>
+      <p>Visit Date: ${esc(v.date)}</p>
 
-    <h2>${esc(p.name)} · #${p.serial}</h2>
-    <p>عمر: ${esc(p.age)} | جنس: ${esc(p.gender)}</p>
-    <p>تاریخ: ${esc(v.date)}</p>
-    <h3>تشخیص / بیماری</h3>
-    <p>${esc(v.disease)}</p>
+      <h3>Diagnosis / Case Details</h3>
+      <p>${esc(v.disease)}</p>
 
-    <h3>ادویات</h3>
-    <table>
-      <tr><th>Medicine</th><th>Potency</th><th>Dosage</th></tr>
-      ${medicines}
-    </table>
+      <h3>Prescribed Medicines</h3>
+      <table>
+        <tr>
+          <th>Medicine</th>
+          <th>Potency</th>
+          <th>Dosage</th>
+        </tr>
+        ${medicines}
+      </table>
 
-    <h3>اضافی ہدایات</h3>
-    <p>${ad}</p>
-    <h3>غذا کی ہدایات</h3>
-    <p>${diet}</p>
-    <p>${esc(v.notes || '')}</p>
-    <hr>
-    <p>دستخط: __________________</p>
+      <h3>Additional Instructions</h3>
+      <p>${ad}</p>
 
-    <script>
-      window.onload = () => window.print();
-    <\/script>
+      <h3>Dietary Advice</h3>
+      <p>${diet}</p>
+
+      <p>${esc(v.notes || '')}</p>
+      <br>
+      <p>Doctor's Signature: __________________</p>
+
+      <script>
+        window.onload = () => window.print();
+      <\/script>
+    </body>
     </html>
   `);
 

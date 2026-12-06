@@ -348,6 +348,7 @@ const DB='awanClinicDB', STORE='patients';let db, currentPrint=null, pendingFile
 const $=id=>document.getElementById(id);
   let currentLanguage = 'en';
 
+
 function toggleLanguage() {
   currentLanguage = currentLanguage === 'en' ? 'ur' : 'en';
 
@@ -360,8 +361,11 @@ function toggleLanguage() {
 
   applyLanguage();
   renderPatients();
-}
 
+  if (!$('followups').classList.contains('hidden')) {
+    loadFollowups();
+  }
+}
 function applyLanguage() {
   document.querySelectorAll('[data-en][data-ur]').forEach(el => {
     const english = el.getAttribute('data-en');

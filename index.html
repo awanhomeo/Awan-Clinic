@@ -1295,6 +1295,23 @@ function printCurrent() {
         th {
           background: #edf3f0;
         }
+    /* Patient Search Table Alignment */
+
+#patientRows td:first-child,
+#patientRows th:first-child {
+  width: 55px;
+  min-width: 55px;
+  max-width: 55px;
+  text-align: center;
+  white-space: nowrap;
+}
+
+#patientRows td:nth-child(2),
+#patientRows th:nth-child(2) {
+  text-align: left;
+  padding-left: 12px;
+  min-width: 150px;
+}
       </style>
     </head>
     <body>

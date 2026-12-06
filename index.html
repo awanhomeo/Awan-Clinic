@@ -852,6 +852,7 @@ function getLocalToday(){
 
 
 
+
 async function loadFollowups() {
   const patients = await all();
   const today = getLocalToday();
@@ -912,6 +913,7 @@ async function loadFollowups() {
           <td>${displayDate}</td>
           <td>
             <div class="actions">
+
               <button class="secondary"
                 onclick="openFollowupWhatsApp(
                   '${encodeURIComponent(x.phone)}',
@@ -929,6 +931,12 @@ async function loadFollowups() {
                 )">
                 ${isUrdu ? 'فالو اَپ مکمل' : 'Mark Completed'}
               </button>
+
+              <button
+                onclick="viewPatient('${x.patientId}')">
+                ${isUrdu ? 'مریض کی ہسٹری' : 'Patient History'}
+              </button>
+
             </div>
           </td>
         </tr>

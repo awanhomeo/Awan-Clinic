@@ -458,6 +458,7 @@ function applyLanguage() {
     const urdu = el.getAttribute('data-ur');
 
     el.textContent = currentLanguage === 'en' ? english : urdu;
+    console.log('Language:', currentLanguage, 'Element:', el.textContent);
   });
 
   document.querySelectorAll('[data-en-placeholder][data-ur-placeholder]').forEach(el => {

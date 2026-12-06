@@ -495,6 +495,7 @@ function addMedicine(data = {}) {
   $('medicines').append(d);
 }
 
+
 function resetForm() {
   $('patientForm').reset();
   $('patientId').value = '';
@@ -504,8 +505,16 @@ function resetForm() {
   for (let i = 0; i < 3; i++) addMedicine();
 
   $('visitDate').value = new Date().toISOString().slice(0, 10);
-  $('formTitle').textContent = 'نیا مریض درج کریں';
-  $('serialLabel').textContent = 'نیا سیریل نمبر خودکار';
+
+  const isUrdu = currentLanguage === 'ur';
+
+  $('formTitle').textContent = isUrdu
+    ? 'نیا مریض درج کریں'
+    : 'Add New Patient';
+
+  $('serialLabel').textContent = isUrdu
+    ? 'نیا سیریل نمبر خودکار'
+    : 'New Serial Number (Automatic)';
 
   pendingFiles = {};
 

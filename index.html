@@ -464,7 +464,36 @@ function calculateBalance() {
   $('remainingBalance').value = Math.max(0, total - paid);
 }
 
-function addMedicine(data={}){let d=document.createElement('div');d.className='medicine';d.innerHTML='<input placeholder="دوا / Medicine" class="mname"><input placeholder="طاقت / Potency" class="mpotency"><input placeholder="خوراک / Dosage" class="mdose"><button type="button" class="secondary" onclick="this.parentElement.remove()">×</button>';d.querySelector('.mname').value=data.name||'';d.querySelector('.mpotency').value=data.potency||'';d.querySelector('.mdose').value=data.dose||'';$('medicines').append(d)}
+
+function addMedicine(data = {}) {
+  let d = document.createElement('div');
+  d.className = 'medicine';
+
+  const isUrdu = currentLanguage === 'ur';
+
+  d.innerHTML = `
+    <input
+      placeholder="${isUrdu ? 'دوا کا نام' : 'Medicine Name'}"
+      class="mname">
+
+    <input
+      placeholder="${isUrdu ? 'طاقت' : 'Potency'}"
+      class="mpotency">
+
+    <input
+      placeholder="${isUrdu ? 'خوراک' : 'Dosage'}"
+      class="mdose">
+
+    <button type="button" class="secondary"
+      onclick="this.parentElement.remove()">×</button>
+  `;
+
+  d.querySelector('.mname').value = data.name || '';
+  d.querySelector('.mpotency').value = data.potency || '';
+  d.querySelector('.mdose').value = data.dose || '';
+
+  $('medicines').append(d);
+}
 
 function resetForm() {
   $('patientForm').reset();

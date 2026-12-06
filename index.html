@@ -867,10 +867,86 @@ async function editPatient(id, visitId = null) {
   $('medicines').innerHTML = '';
   (v?.medicines || [{}, {}, {}]).forEach(addMedicine);
 }
-async function viewPatient(id){let p=(await all()).find(x=>x.id===id);currentPrint=p;show('detail');$('detail').innerHTML=`<div class="cardtitle"><h2>${esc(p.name)} <span class="pill">#${p.serial}</span></h2><div class="actions"><button onclick="editPatient('${id}')">نئی وزٹ</button><button class="gold" onclick="openPrint('${id}')">پرنٹ تیار کریں</button></div></div><p>عمر: ${esc(p.age)} · جنس: ${esc(p.gender)} · فون: ${esc(p.phone||'')}</p><p>ایڈریس: ${esc(p.address)}</p>${p.photo?`<img src="${p.photo.data}" style="max-width:130px;max-height:130px">`:''}<h3>میڈیکل رپورٹس</h3>${p.reports.map((r,i)=>`<a href="${r.data}" download="${esc(r.name)}">${esc(r.name)}</a><br>`).join('')}<h3>وزٹس / Visit History</h3>${p.visits.map(v=>`<div class="panel"><b>${esc(v.date)}</b><p>${esc(v.disease)}</p><p>${v.medicines.map(m=>esc([m.name,m.potency,m.dose].filter(Boolean).join(' — '))).join('<br>')}</p><p>${esc(v.notes||'')}</p><button class="secondary" onclick="editPatient('${id}','${v.id}')">اس وزٹ میں ترمیم</button><button class="gold" onclick="openPrint('${id}','${v.id}')">
-اس وزٹ کا نسخہ پرنٹ کریں
-</button>
-</div>`).join('')}`}
+
+async function viewPatient(id) {
+  let p = (await all()).find(x => x.id === id);
+  currentPrint = p;
+
+  const isUrdu = currentLanguage === 'ur';
+
+  show('detail');
+
+  $('detail').innerHTML = `
+    <div class="cardtitle">
+      <h2>
+        ${esc(p.name)}
+        <span class="pill">#${p.serial}</span>
+      </h2>
+
+      <div class="actions">
+        <button onclick="editPatient('${id}')">
+          ${isUrdu ? 'نئی وزٹ' : 'New Visit'}
+        </button>
+
+        <button class="gold" onclick="openPrint('${id}')">
+          ${isUrdu ? 'پرنٹ تیار کریں' : 'Prepare Prescription'}
+        </button>
+      </div>
+    </div>
+
+    <p>
+      ${isUrdu ? 'عمر' : 'Age'}: ${esc(p.age)}
+      · ${isUrdu ? 'جنس' : 'Gender'}: ${esc(p.gender)}
+      · ${isUrdu ? 'فون' : 'Phone'}: ${esc(p.phone || '')}
+    </p>
+
+    <p>
+      ${isUrdu ? 'ایڈریس' : 'Address'}: ${esc(p.address)}
+    </p>
+
+    ${p.photo ? `
+      <img src="${p.photo.data}"
+        style="max-width:130px;max-height:130px">
+    ` : ''}
+
+    <h3>${isUrdu ? 'میڈیکل رپورٹس' : 'Medical Reports'}</h3>
+
+    ${p.reports.map((r, i) => `
+      <a href="${r.data}" download="${esc(r.name)}">
+        ${esc(r.name)}
+      </a><br>
+    `).join('')}
+
+    <h3>${isUrdu ? 'وزٹس کی تاریخ' : 'Visit History'}</h3>
+
+    ${p.visits.map(v => `
+      <div class="panel">
+        <b>${esc(v.date)}</b>
+
+        <p>${esc(v.disease)}</p>
+
+        <p>
+          ${v.medicines.map(m =>
+            esc([m.name, m.potency, m.dose]
+              .filter(Boolean).join(' — '))
+          ).join('<br>')}
+        </p>
+
+        <p>${esc(v.notes || '')}</p>
+
+        <button class="secondary"
+          onclick="editPatient('${id}','${v.id}')">
+          ${isUrdu ? 'اس وزٹ میں ترمیم' : 'Edit This Visit'}
+        </button>
+
+        <button class="gold"
+          onclick="openPrint('${id}','${v.id}')">
+          ${isUrdu ? 'اس وزٹ کا نسخہ پرنٹ کریں' : 'Print This Prescription'}
+        </button>
+      </div>
+    `).join('')}
+  `;
+}
 async function openPrint(id, visitId){
   currentPrint = (await all()).find(p => p.id === id);
   if (!currentPrint) {

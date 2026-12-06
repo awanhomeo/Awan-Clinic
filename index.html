@@ -663,30 +663,31 @@ function getLocalToday(){
 }
 
 
+
 async function loadFollowups() {
   const patients = await all();
   const today = getLocalToday();
+  const isUrdu = currentLanguage === 'ur';
   let records = [];
 
   patients.forEach(p => {
     (p.visits || []).forEach(v => {
-    const rawDate = v.followup;
-let date = '';
+      const rawDate = v.followup;
+      let date = '';
 
-if (rawDate instanceof Date) {
-  date = rawDate.getFullYear() + '-' +
-    String(rawDate.getMonth() + 1).padStart(2, '0') + '-' +
-    String(rawDate.getDate()).padStart(2, '0');
-} else {
-  const value = String(rawDate || '').trim();
+      if (rawDate instanceof Date) {
+        date = rawDate.getFullYear() + '-' +
+          String(rawDate.getMonth() + 1).padStart(2, '0') + '-' +
+          String(rawDate.getDate()).padStart(2, '0');
+      } else {
+        const value = String(rawDate || '').trim();
 
-  if (/^\d{4}-\d{2}-\d{2}/.test(value)) {
-    date = value.substring(0, 10);
-  }
-}
+        if (/^\d{4}-\d{2}-\d{2}/.test(value)) {
+          date = value.substring(0, 10);
+        }
+      }
 
-if (!date) return;
-      // مکمل شدہ فالو اَپ فعال فہرست میں شامل نہیں ہوگا
+      if (!date) return;
       if (v.followupCompleted === true) return;
 
       records.push({
@@ -730,7 +731,7 @@ if (!date) return;
                   '${x.serial}',
                   '${x.date}'
                 )">
-                WhatsApp یاددہانی
+                ${isUrdu ? 'WhatsApp یاددہانی' : 'WhatsApp Reminder'}
               </button>
 
               <button class="gold"
@@ -738,7 +739,7 @@ if (!date) return;
                   '${x.patientId}',
                   '${x.visitId}'
                 )">
-                فالو اَپ مکمل
+                ${isUrdu ? 'فالو اَپ مکمل' : 'Mark Completed'}
               </button>
             </div>
           </td>
@@ -749,17 +750,23 @@ if (!date) return;
   }
 
   $('dueTodayRows').innerHTML =
-    renderRows(dueToday, 'آج کوئی فالو اَپ مریض نہیں');
+    renderRows(
+      dueToday,
+      isUrdu ? 'آج کوئی فالو اَپ مریض نہیں' : 'No follow-up patients due today'
+    );
 
   $('overdueRows').innerHTML =
-    renderRows(overdue, 'کوئی پرانا فالو اَپ مریض نہیں');
+    renderRows(
+      overdue,
+      isUrdu ? 'کوئی پرانا فالو اَپ مریض نہیں' : 'No overdue follow-ups'
+    );
 
   $('upcomingRows').innerHTML =
-    renderRows(upcoming, 'کوئی آنے والا فالو اَپ مریض نہیں');
+    renderRows(
+      upcoming,
+      isUrdu ? 'کوئی آنے والا فالو اَپ مریض نہیں' : 'No upcoming follow-ups'
+    );
 }
-
-
-// فالو اَپ مکمل نشان زد کرنے کا فنکشن
 async function markFollowupCompleted(patientId, visitId) {
   const patients = await all();
   const patient = patients.find(p => p.id === patientId);

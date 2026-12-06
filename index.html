@@ -219,72 +219,158 @@ table{width:100%;border-collapse:collapse}th,td{padding:10px;border-bottom:1px s
 
 </section>
 
+
 <section id="form" class="panel">
-<div class="cardtitle"><h2 id="formTitle">نیا مریض درج کریں</h2><span class="pill" id="serialLabel">نیا سیریل نمبر خودکار</span></div>
-<form id="patientForm">
-<input type="hidden" id="patientId"><input type="hidden" id="visitId">
-<div class="grid">
-<div><label>مریض کا نام * / Patient Name</label><input id="name" required></div>
-<div><label>عمر * / Age</label><input id="age" required type="number" min="0"></div>
-<div><label>جنس * / Gender</label><select id="gender" required><option value="">منتخب کریں</option><option>مرد / Male</option><option>عورت / Female</option><option>دیگر / Other</option></select></div>
-<div><label>فون نمبر / Phone</label><input id="phone" inputmode="tel"></div>
-<div class="full"><label>ایڈریس * / Address</label><textarea id="address" required></textarea></div>
-<div class="full"><label>بیماری کی تفصیل * / Case Details</label><textarea id="disease" required></textarea></div>
-<div><label>مریض کی تصویر (اختیاری)</label><input id="photo" type="file" accept="image/*"></div>
-<div><label>میڈیکل رپورٹس (PDF یا تصویر)</label><input id="reports" type="file" accept="image/*,.pdf" multiple></div>
-</div>
-<hr><div class="cardtitle"><h3>تجویز کردہ ادویات / Prescribed Medicines</h3><button type="button" class="secondary" onclick="addMedicine()">+ دوا شامل کریں</button></div>
-<div id="medicines"></div><p class="muted">ابتدائی طور پر تین ادویات کے خانے؛ ضرورت کے مطابق مزید شامل کیے جا سکتے ہیں۔</p>
-<div class="grid"><div><label>وزٹ کی تاریخ</label><input id="visitDate" type="date" required></div>
-  
-<div class="grid">
-  <div>
-    <label>کل فیس / Total Fee</label>
-    <input id="totalFee" type="number" min="0" value="0"
-      oninput="calculateBalance()">
+
+  <div class="cardtitle">
+    <h2 id="formTitle"
+      data-en="Add New Patient"
+      data-ur="نیا مریض درج کریں">
+      Add New Patient
+    </h2>
+
+    <span class="pill" id="serialLabel"
+      data-en="New Serial Number (Automatic)"
+      data-ur="نیا سیریل نمبر خودکار">
+      New Serial Number (Automatic)
+    </span>
   </div>
 
-  <div>
-    <label>وصول شدہ رقم / Paid Amount</label>
-    <input id="paidAmount" type="number" min="0" value="0"
-      oninput="calculateBalance()">
-  </div>
+  <form id="patientForm">
 
-  <div>
-    <label>بقایا رقم / Remaining Balance</label>
-    <input id="remainingBalance" type="number" readonly value="0">
-  </div>
-</div>
+    <input type="hidden" id="patientId">
+    <input type="hidden" id="visitId">
 
+    <div class="grid">
 
-<div>
-  <label data-en="Follow-up" data-ur="اگلی ملاقات">Follow-up</label>
-  <input id="followup" type="date">
-</div>
+      <div>
+        <label data-en="Patient Name *" data-ur="مریض کا نام *">Patient Name *</label>
+        <input id="name" required>
+      </div>
 
-<div class="full">
-  <label data-en="Visit Notes" data-ur="ڈاکٹر کے نوٹس">Visit Notes</label>
-  <textarea id="notes"></textarea>
-</div>
-</div>
+      <div>
+        <label data-en="Age *" data-ur="عمر *">Age *</label>
+        <input id="age" required type="number" min="0">
+      </div>
 
-<div class="actions" style="margin-top:15px">
-  <button type="submit" id="savePatientBtn"
-    data-en="Save Record" data-ur="ریکارڈ محفوظ کریں">
-    Save Record
-  </button>
+      <div>
+        <label data-en="Gender *" data-ur="جنس *">Gender *</label>
+        <select id="gender" required>
+          <option value="" data-en="Select" data-ur="منتخب کریں">Select</option>
+          <option value="Male" data-en="Male" data-ur="مرد">Male</option>
+          <option value="Female" data-en="Female" data-ur="عورت">Female</option>
+          <option value="Other" data-en="Other" data-ur="دیگر">Other</option>
+        </select>
+      </div>
 
-  <button type="submit" id="saveAndWhatsAppBtn" class="secondary"
-    data-en="Save & Open WhatsApp" data-ur="محفوظ کریں اور WhatsApp کھولیں">
-    Save & Open WhatsApp
-  </button>
+      <div>
+        <label data-en="Phone Number" data-ur="فون نمبر">Phone Number</label>
+        <input id="phone" inputmode="tel">
+      </div>
 
-  <button type="button" class="secondary" onclick="resetForm()"
-    data-en="New Form" data-ur="نیا فارم">
-    New Form
-  </button>
-</div>
-</form>
+      <div class="full">
+        <label data-en="Address *" data-ur="ایڈریس *">Address *</label>
+        <textarea id="address" required></textarea>
+      </div>
+
+      <div class="full">
+        <label data-en="Case Details *" data-ur="بیماری کی تفصیل *">Case Details *</label>
+        <textarea id="disease" required></textarea>
+      </div>
+
+      <div>
+        <label data-en="Patient Photo (Optional)" data-ur="مریض کی تصویر (اختیاری)">Patient Photo (Optional)</label>
+        <input id="photo" type="file" accept="image/*">
+      </div>
+
+      <div>
+        <label data-en="Medical Reports (PDF or Image)" data-ur="میڈیکل رپورٹس (PDF یا تصویر)">Medical Reports (PDF or Image)</label>
+        <input id="reports" type="file" accept="image/*,.pdf" multiple>
+      </div>
+
+    </div>
+
+    <hr>
+
+    <div class="cardtitle">
+      <h3 data-en="Prescribed Medicines" data-ur="تجویز کردہ ادویات">
+        Prescribed Medicines
+      </h3>
+
+      <button type="button" class="secondary"
+        onclick="addMedicine()"
+        data-en="+ Add Medicine"
+        data-ur="+ دوا شامل کریں">
+        + Add Medicine
+      </button>
+    </div>
+
+    <div id="medicines"></div>
+
+    <p class="muted"
+      data-en="Initially three medicine fields; more can be added as needed."
+      data-ur="ابتدائی طور پر تین ادویات کے خانے؛ ضرورت کے مطابق مزید شامل کیے جا سکتے ہیں۔">
+      Initially three medicine fields; more can be added as needed.
+    </p>
+
+    <div class="grid">
+
+      <div>
+        <label data-en="Visit Date" data-ur="وزٹ کی تاریخ">Visit Date</label>
+        <input id="visitDate" type="date" required>
+      </div>
+
+      <div>
+        <label data-en="Total Fee" data-ur="کل فیس">Total Fee</label>
+        <input id="totalFee" type="number" min="0" value="0"
+          oninput="calculateBalance()">
+      </div>
+
+      <div>
+        <label data-en="Paid Amount" data-ur="وصول شدہ رقم">Paid Amount</label>
+        <input id="paidAmount" type="number" min="0" value="0"
+          oninput="calculateBalance()">
+      </div>
+
+      <div>
+        <label data-en="Remaining Balance" data-ur="بقایا رقم">Remaining Balance</label>
+        <input id="remainingBalance" type="number" readonly value="0">
+      </div>
+
+      <div>
+        <label data-en="Follow-up" data-ur="اگلی ملاقات">Follow-up</label>
+        <input id="followup" type="date">
+      </div>
+
+      <div class="full">
+        <label data-en="Visit Notes" data-ur="ڈاکٹر کے نوٹس">Visit Notes</label>
+        <textarea id="notes"></textarea>
+      </div>
+
+    </div>
+
+    <div class="actions" style="margin-top:15px">
+
+      <button type="submit" id="savePatientBtn"
+        data-en="Save Record" data-ur="ریکارڈ محفوظ کریں">
+        Save Record
+      </button>
+
+      <button type="submit" id="saveAndWhatsAppBtn" class="secondary"
+        data-en="Save & Open WhatsApp"
+        data-ur="محفوظ کریں اور WhatsApp کھولیں">
+        Save & Open WhatsApp
+      </button>
+
+      <button type="button" class="secondary"
+        onclick="resetForm()"
+        data-en="New Form" data-ur="نیا فارم">
+        New Form
+      </button>
+
+    </div>
+
+  </form>
 </section>
 
 <section id="search" class="panel hidden">

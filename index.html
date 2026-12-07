@@ -722,7 +722,143 @@ function resetForm() {
 }
 async function fileData(file){return new Promise((resolve,reject)=>{let r=new FileReader();r.onload=()=>resolve({name:file.name,type:file.type,data:r.result});r.onerror=reject;r.readAsDataURL(file)})}
 
-$('patientForm').onsubmit=async e=>{
+function makeDateClamped(year, month, day) {
+  const first = new Date(year, month, 1);
+  const lastDay = new Date(
+    first.getFullYear(),
+    first.getMonth() + 1,
+    0
+  ).getDate();
+
+  return new Date(
+    first.getFullYear(),
+    first.getMonth(),
+    Math.min(day, lastDay)
+  );
+}
+
+function addMonthsClamped(date, months) {
+  const target = new Date(
+    date.getFullYear(),
+    date.getMonth() + months,
+    1
+  );
+
+  return makeDateClamped(
+    target.getFullYear(),
+    target.getMonth(),
+    date.getDate()
+  );
+}
+
+function calculateAgeFromDOB() {
+  const value = $('dob').value;
+  if (!value) return;
+
+  const [year, month, day] = value.split('-').map(Number);
+  const dob = new Date(year, month - 1, day);
+  const today = new Date();
+
+  today.setHours(0, 0, 0, 0);
+
+  if (dob > today) {
+    $('age').value = '';
+    alert('Date of Birth cannot be in the future.');
+    return;
+  }
+
+  let years = today.getFullYear() - dob.getFullYear();
+
+  let anniversary = makeDateClamped(
+    dob.getFullYear() + years,
+    dob.getMonth(),
+    dob.getDate()
+  );
+
+  if (anniversary > today) years--;
+
+  anniversary = makeDateClamped(
+    dob.getFullYear() + years,
+    dob.getMonth(),
+    dob.getDate()
+  );
+
+  let months =
+    (today.getFullYear() - anniversary.getFullYear()) * 12 +
+    today.getMonth() - anniversary.getMonth();
+
+  let monthDate = addMonthsClamped(anniversary, months);
+
+  if (monthDate > today) {
+    months--;
+    monthDate = addMonthsClamped(anniversary, months);
+  }
+
+  const days = Math.floor(
+    (today - monthDate) / 86400000
+  );
+
+  $('age').value =
+    `${years} years ${months} months ${days} days`;
+}
+
+function calculateDOBFromAge() {
+  const value = $('age').value.trim();
+  if (!value) return;
+
+  const parts = [...value.matchAll(
+    /(\d+)\s*(years?|yrs?|y|months?|mos?|m|days?|d)?/gi
+  )];
+
+  if (!parts.length) return;
+
+  let years = 0;
+  let months = 0;
+  let days = 0;
+  let bareNumberUsed = false;
+
+  parts.forEach(part => {
+    const number = Number(part[1]);
+    const unit = (part[2] || '').toLowerCase();
+
+    if (/^(y|yr|yrs|year|years)$/.test(unit)) {
+      years = number;
+    } else if (/^(m|mo|mos|month|months)$/.test(unit)) {
+      months = number;
+    } else if (/^(d|day|days)$/.test(unit)) {
+      days = number;
+    } else if (!bareNumberUsed) {
+      years = number;
+      bareNumberUsed = true;
+    }
+  });
+
+  if (
+    years < 0 || months < 0 || months > 11 ||
+    days < 0 || days > 31
+  ) return;
+
+  const today = new Date();
+  let dob = makeDateClamped(
+    today.getFullYear() - years,
+    today.getMonth(),
+    today.getDate()
+  );
+
+  dob = addMonthsClamped(dob, -months);
+  dob.setDate(dob.getDate() - days);
+
+  const y = dob.getFullYear();
+  const m = String(dob.getMonth() + 1).padStart(2, '0');
+  const d = String(dob.getDate()).padStart(2, '0');
+
+  $('dob').value = `${y}-${m}-${d}`;
+}
+
+$('dob').addEventListener('change', calculateAgeFromDOB);
+$('age').addEventListener('change', calculateDOBFromAge);
+$('age').addEventListener('blur', calculateDOBFromAge);
+  $('patientForm').onsubmit=async e=>{
   e.preventDefault();
 
   const wantsWhatsApp =

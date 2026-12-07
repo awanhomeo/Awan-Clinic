@@ -828,33 +828,46 @@ if (ix >= 0) {
 };
   
 
-async function renderPatients(){
-  let q=($('q')?.value||'').toLowerCase(),
-  ps=await all();
 
-  ps=ps.filter(p=>
-    [p.serial,p.name,p.address,p.phone]
-    .some(v=>String(v||'').toLowerCase().includes(q))
-  ).sort((a,b)=>a.serial-b.serial);
+async function renderPatients(){
+  let q = ($('q')?.value || '').toLowerCase();
+  let ps = await all();
+
+  ps = ps.filter(p =>
+    [p.serial, p.name, p.address, p.phone]
+      .some(v => String(v || '').toLowerCase().includes(q))
+  ).sort((a,b) => a.serial - b.serial);
 
   const isUrdu = currentLanguage === 'ur';
 
-  $('patientRows').innerHTML=ps.map(p=>`
+  $('patientRows').innerHTML = ps.map(p => `
     <tr>
-      <td>${p.serial}</td>
-      <td>${esc(p.name)}</td>
-      <td>${esc(p.age)}<br>${esc(p.gender)}</td>
-      <td>${esc(p.phone||'')}</td>
-      <td>${p.visits.length}</td>
-      <td>
-        <div class="actions">
-          <button onclick="viewPatient('${p.id}')">${isUrdu?'کھولیں':'Open'}</button>
-          <button class="secondary" onclick="editPatient('${p.id}')">${isUrdu?'نئی وزٹ / ایڈٹ':'New Visit / Edit'}</button>
-          <button class="secondary" onclick="openWhatsApp('${encodeURIComponent(p.phone||'')}','${encodeURIComponent(p.name||'')}','${p.serial}')">WhatsApp</button>
+      <td class="serial-cell">${p.serial}</td>
+      <td class="name-cell">${esc(p.name)}</td>
+      <td class="age-cell">${esc(p.age)}<br>${esc(p.gender)}</td>
+      <td>${esc(p.phone || '')}</td>
+      <td>${(p.visits || []).length}</td>
+      <td class="action-cell">
+        <div class="patient-actions">
+          <button onclick="viewPatient('${p.id}')">
+            ${isUrdu ? 'کھولیں' : 'Open'}
+          </button>
+          <button class="secondary" onclick="editPatient('${p.id}')">
+            ${isUrdu ? 'نئی وزٹ / ایڈٹ' : 'New Visit / Edit'}
+          </button>
+          <button class="secondary" onclick="openWhatsApp('${encodeURIComponent(p.phone || '')}','${encodeURIComponent(p.name || '')}','${p.serial}')">
+            WhatsApp
+          </button>
         </div>
       </td>
     </tr>
-  `).join('') || `<tr><td colspan="6">${isUrdu?'کوئی مریض نہیں ملا':'No patients found'}</td></tr>`;
+  `).join('') || `
+    <tr>
+      <td colspan="6">
+        ${isUrdu ? 'کوئی مریض نہیں ملا' : 'No patients found'}
+      </td>
+    </tr>
+  `;
 }
 
 
@@ -1384,7 +1397,49 @@ function printCurrent() {
 #patientSearchTable td:nth-child(3) {
   width: 100px;
 }
-</style>
+/* Patient Search Final Layout */
+
+#patientSearchTable {
+  width: 100%;
+  table-layout: auto;
+  border-collapse: collapse;
+  direction: ltr;
+}
+
+#patientSearchTable th,
+#patientSearchTable td {
+  padding: 9px 8px;
+  vertical-align: middle;
+}
+
+#patientSearchTable .serial-cell {
+  width: 55px;
+  min-width: 55px;
+  text-align: center;
+  white-space: nowrap;
+}
+
+#patientSearchTable .name-cell {
+  text-align: left !important;
+  min-width: 170px;
+  padding-left: 12px;
+}
+
+#patientSearchTable .age-cell {
+  min-width: 95px;
+}
+
+#patientSearchTable .patient-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+#patientSearchTable .patient-actions button {
+  white-space: nowrap;
+  margin: 2px;
+}</style>
     </head>
     <body>
       <h2>${head}</h2>

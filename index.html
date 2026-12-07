@@ -1106,6 +1106,7 @@ async function editPatient(id, visitId = null) {
   $('patientId').value = id;
   $('name').value = p.name;
   $('age').value = p.age;
+  $('dob').value = p.dob || '';
   $('gender').value = p.gender;
   $('address').value = p.address;
   $('phone').value = p.phone || '';

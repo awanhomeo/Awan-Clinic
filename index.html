@@ -1295,24 +1295,32 @@ function printCurrent() {
         th {
           background: #edf3f0;
         }
-    /* Patient Search Table Alignment */
+   /* Patient Search Table Alignment */
 
-#patientRows td:first-child,
-#patientRows th:first-child {
-  width: 55px;
-  min-width: 55px;
-  max-width: 55px;
+#patientSearchTable {
+  width: 100%;
+  table-layout: fixed;
+  direction: ltr;
+}
+
+#patientSearchTable th:nth-child(1),
+#patientSearchTable td:nth-child(1) {
+  width: 65px;
   text-align: center;
-  white-space: nowrap;
 }
 
-#patientRows td:nth-child(2),
-#patientRows th:nth-child(2) {
-  text-align: left;
+#patientSearchTable th:nth-child(2),
+#patientSearchTable td:nth-child(2) {
+  width: 180px;
+  text-align: left !important;
   padding-left: 12px;
-  min-width: 150px;
 }
-      </style>
+
+#patientSearchTable th:nth-child(3),
+#patientSearchTable td:nth-child(3) {
+  width: 100px;
+}
+</style>
     </head>
     <body>
       <h2>${head}</h2>

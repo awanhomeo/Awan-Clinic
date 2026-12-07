@@ -1299,10 +1299,31 @@ function printCurrent() {
 
 #patientSearchTable {
   width: 100%;
-  table-layout: fixed;
+  table-layout: auto;
   direction: ltr;
+  border-collapse: collapse;
 }
 
+#patientSearchTable th,
+#patientSearchTable td {
+  text-align: left;
+  vertical-align: middle;
+  padding: 8px 6px;
+}
+
+#patientSearchTable th:first-child,
+#patientSearchTable td:first-child {
+  width: 55px;
+  white-space: nowrap;
+  text-align: center;
+}
+
+#patientSearchTable th:nth-child(2),
+#patientSearchTable td:nth-child(2) {
+  text-align: left;
+  white-space: normal;
+  min-width: 150px;
+}
 #patientSearchTable th:nth-child(1),
 #patientSearchTable td:nth-child(1) {
   width: 65px;

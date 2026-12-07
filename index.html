@@ -296,20 +296,25 @@ table{width:100%;border-collapse:collapse}th,td{padding:10px;border-bottom:1px s
       </div>
 
       <div>
-        <label data-en="Age *" data-ur="عمر *">Age *</label>
-        <input id="age" required type="number" min="0">
-      </div>
+       <div>
+  <label data-en="Age *" data-ur="عمر *">Age *</label>
+  <input id="age" required type="text" placeholder="e.g. 26 years">
+</div>
 
-      <div>
-        <label data-en="Gender *" data-ur="جنس *">Gender *</label>
-        <select id="gender" required>
-          <option value="" data-en="Select" data-ur="منتخب کریں">Select</option>
-          <option value="Male" data-en="Male" data-ur="مرد">Male</option>
-          <option value="Female" data-en="Female" data-ur="عورت">Female</option>
-          <option value="Other" data-en="Other" data-ur="دیگر">Other</option>
-        </select>
-      </div>
+<div>
+  <label data-en="Date of Birth" data-ur="تاریخ پیدائش">Date of Birth</label>
+  <input id="dob" type="date">
+</div>
 
+<div>
+  <label data-en="Gender *" data-ur="جنس *">Gender *</label>
+  <select id="gender" required>
+    <option value="" data-en="Select" data-ur="منتخب کریں">Select</option>
+    <option value="Male" data-en="Male" data-ur="مرد">Male</option>
+    <option value="Female" data-en="Female" data-ur="عورت">Female</option>
+    <option value="Other" data-en="Other" data-ur="دیگر">Other</option>
+  </select>
+</div>
       <div>
         <label data-en="Phone Number" data-ur="فون نمبر">Phone Number</label>
         <input id="phone" inputmode="tel">

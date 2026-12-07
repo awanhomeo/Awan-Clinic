@@ -17,7 +17,50 @@ button.secondary{background:#e4ece8;color:#173b34}button.gold{background:var(--g
 label{display:block;font-weight:600;font-size:14px;margin-bottom:5px}input,select,textarea{width:100%;padding:11px;border:1px solid #cbd8d2;border-radius:8px;font:inherit;background:white}
 textarea{min-height:85px;resize:vertical}.full{grid-column:1/-1}.muted{color:#63756e;font-size:13px}
 table{width:100%;border-collapse:collapse}th,td{padding:10px;border-bottom:1px solid var(--line);text-align:right;vertical-align:top}th{background:#edf3f0}
-.tablewrap{overflow:auto}.hidden{display:none!important}.actions{display:flex;gap:6px;flex-wrap:wrap}.medicine{display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:8px;margin:8px 0}
+.tablewrap {
+  overflow-x: auto;
+  width: 100%;
+}
+
+#patientSearchTable {
+  width: 100%;
+  table-layout: auto;
+  border-collapse: collapse;
+  direction: ltr;
+}
+
+#patientSearchTable th,
+#patientSearchTable td {
+  padding: 9px 8px;
+  vertical-align: middle;
+}
+
+#patientSearchTable th:first-child,
+#patientSearchTable td:first-child {
+  width: 55px;
+  text-align: center;
+  white-space: nowrap;
+}
+
+#patientSearchTable th:nth-child(2),
+#patientSearchTable td:nth-child(2) {
+  min-width: 170px;
+  text-align: left !important;
+}
+
+#patientSearchTable .actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: nowrap;
+  align-items: center;
+}
+
+#patientSearchTable .actions button {
+  white-space: nowrap;
+}
+
+.hidden{display:none!important}
+.actions{display:flex;gap:8px;flex-wrap:wrap}.medicine{display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:8px;margin:8px 0}
 .cardtitle{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
 #status{font-size:13px;color:#e8d9b5}.pill{background:#e8f1ec;padding:4px 8px;border-radius:20px;font-size:12px}
 @media(max-width:600px){header h1{font-size:19px}.medicine{grid-template-columns:1fr}.panel{padding:13px}}

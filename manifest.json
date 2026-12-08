@@ -1,6 +1,7 @@
 {
   "name": "Awan Homeopathic Clinic Patient Manager",
   "short_name": "Awan Clinic",
+  "id": "/Awan-Clinic/index.html",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",

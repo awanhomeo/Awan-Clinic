@@ -9,7 +9,7 @@ const FILES = [
 
 self.addEventListener('install', event => {
   event.waitUntil(
-    caches.open(CACHE).then(cache => cache.addAll(FILES))
+    caches.open(CACHE_NAME).then(cache => cache.addAll(FILES))
   );
   self.skipWaiting();
 });
@@ -19,7 +19,7 @@ self.addEventListener('activate', event => {
     caches.keys().then(keys =>
       Promise.all(
         keys
-          .filter(key => key.startsWith('awan-clinic-') && key !== CACHE)
+          .filter(key => key.startsWith('awan-clinic-') && key !== CACHE_NAME)
           .map(key => caches.delete(key))
       )
     )

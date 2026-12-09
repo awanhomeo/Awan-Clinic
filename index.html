@@ -1370,10 +1370,14 @@ async function viewPatient(id) {
     String(b.date || '').localeCompare(String(a.date || ''))
   );
 
-  const reports = p.reports || [];
+ const reports = p.reports || [];
 
-  show('detail');
+const totalOutstanding = visits.reduce(
+  (sum, v) => sum + (Number(v.remainingBalance) || 0),
+  0
+);
 
+show('detail');
   $('detail').innerHTML = `
     <div class="cardtitle">
       <h2>

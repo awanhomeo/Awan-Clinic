@@ -1979,7 +1979,9 @@ for (const cv of (cloud.visits || [])) {
     historyMap.set(key, payment);
   });
 
-  cv.paymentHistory = Array.from(historyMap.values());
+  const mergedHistory = Array.from(historyMap.values());
+
+  cv.paymentHistory = mergedHistory;
     const localVisitTime = Number(visits[index].updatedAt) || 0;
     const cloudVisitTime = Number(cv.updatedAt) || 0;
 

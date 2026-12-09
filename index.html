@@ -1500,6 +1500,21 @@ show('detail');
             </p>
           ` : ''}
 
+                    ${(v.paymentHistory || []).length ? `
+            <div style="margin:10px 0;padding:10px;background:#f1f5f9;border-radius:8px;">
+              <b>${isUrdu ? 'ادائیگیوں کی تاریخ' : 'Payment History'}:</b>
+
+              ${(v.paymentHistory || []).map(payment => `
+                <p style="margin:6px 0;">
+                  ${isUrdu ? 'تاریخ' : 'Date'}:
+                  ${esc(payment.date || '')}
+                  ·
+                  ${isUrdu ? 'رقم' : 'Amount'}:
+                  Rs. ${esc(payment.amount || 0)}
+                </p>
+              `).join('')}
+            </div>
+          ` : ''}
           ${v.notes ? `
             <p>
               <b>${isUrdu ? 'نوٹس' : 'Notes'}:</b><br>

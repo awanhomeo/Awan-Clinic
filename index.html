@@ -1501,6 +1501,82 @@ async function viewPatient(id) {
     }
   `;
 }
+  async function collectPatientPayment(patientId) {
+  const patients = await all();
+  const patient = patients.find(p => p.id === patientId);
+
+  if (!patient) {
+    alert('مریض کا ریکارڈ نہیں ملا۔');
+    return;
+  }
+
+  const totalBalance = (patient.visits || []).reduce(
+    (sum, visit) => sum + (Number(visit.remainingBalance) || 0),
+    0
+  );
+
+  if (totalBalance <= 0) {
+    alert('اس مریض کا کوئی بقایا نہیں ہے۔');
+    return;
+  }
+
+  const amount = Number(
+    prompt('کل بقایا: ' + totalBalance + '\nوصول شدہ رقم درج کریں:')
+  );
+
+  if (!Number.isFinite(amount) || amount <= 0) {
+    alert('درست رقم درج کریں۔');
+    return;
+  }
+
+  if (amount > totalBalance) {
+    alert('وصول شدہ رقم کل بقایا سے زیادہ نہیں ہو سکتی۔');
+    return;
+  }
+
+  let remainingPayment = amount;
+
+  const visits = [...(patient.visits || [])].sort(
+    (a, b) => String(a.date || '').localeCompare(String(b.date || ''))
+  );
+
+  for (const visit of visits) {
+    if (remainingPayment <= 0) break;
+
+    const balance = Number(visit.remainingBalance) || 0;
+    if (balance <= 0) continue;
+
+    const received = Math.min(balance, remainingPayment);
+
+    visit.paidAmount =
+      (Number(visit.paidAmount) || 0) + received;
+
+    visit.remainingBalance = balance - received;
+
+    if (!Array.isArray(visit.paymentHistory)) {
+      visit.paymentHistory = [];
+    }
+
+    visit.paymentHistory.push({
+      id: crypto.randomUUID(),
+      date: new Date().toISOString(),
+      amount: received
+    });
+
+    visit.updatedAt = Date.now();
+    remainingPayment -= received;
+  }
+
+  patient.visits = visits;
+  patient.updatedAt = Date.now();
+  patient.syncStatus = 'pending';
+
+  await put(patient);
+
+  alert('ادائیگی کامیابی سے محفوظ ہو گئی۔');
+
+  await viewPatient(patientId);
+}
 async function openPrint(id, visitId){
   currentPrint = (await all()).find(p => p.id === id);
   if (!currentPrint) {

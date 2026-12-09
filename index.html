@@ -1407,6 +1407,29 @@ show('detail');
     <p>
       ${isUrdu ? 'ایڈریس' : 'Address'}: ${esc(p.address)}
     </p>
+        <div class="panel" style="border:2px solid #dc2626;margin:15px 0;">
+
+      <h3 style="color:#dc2626;">
+        ${isUrdu ? 'کل بقایا رقم' : 'Total Outstanding'}
+      </h3>
+
+      <h2 style="color:#dc2626;">
+        Rs. ${totalOutstanding.toLocaleString()}
+      </h2>
+
+      ${totalOutstanding > 0 ? `
+        <button
+          style="background:#dc2626;color:white;"
+          onclick="collectPatientPayment('${id}')">
+          ${isUrdu ? 'ادائیگی وصول کریں' : 'Collect Payment'}
+        </button>
+      ` : `
+        <p style="color:green;">
+          ${isUrdu ? 'کوئی بقایا رقم نہیں' : 'No Outstanding Balance'}
+        </p>
+      `}
+
+    </div>
 
     ${p.photo ? `
       <img src="${p.photo.data}"

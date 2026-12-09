@@ -1954,11 +1954,16 @@ for (const cv of (cloud.visits || [])) {
   const index = visits.findIndex(v => v.id === cv.id);
 
   if (index === -1) {
-   cv.totalFee = Number(cv.totalFee) || 0;
-cv.paidAmount = Number(cv.paidAmount) || 0;
-cv.remainingBalance = Number(cv.remainingBalance) || 0;
-    visits.push(cv);
-  } else {
+  cv.totalFee = Number(cv.totalFee) || 0;
+  cv.paidAmount = Number(cv.paidAmount) || 0;
+  cv.remainingBalance = Number(cv.remainingBalance) || 0;
+
+  cv.paymentHistory = Array.isArray(cv.paymentHistory)
+    ? cv.paymentHistory
+    : [];
+
+  visits.push(cv);
+} else {
     const localVisitTime = Number(visits[index].updatedAt) || 0;
     const cloudVisitTime = Number(cv.updatedAt) || 0;
 

@@ -1964,6 +1964,22 @@ for (const cv of (cloud.visits || [])) {
 
   visits.push(cv);
 } else {
+      const localHistory = Array.isArray(visits[index].paymentHistory)
+    ? visits[index].paymentHistory
+    : [];
+
+  const cloudHistory = Array.isArray(cv.paymentHistory)
+    ? cv.paymentHistory
+    : [];
+
+  const historyMap = new Map();
+
+  [...localHistory, ...cloudHistory].forEach(payment => {
+    const key = payment.id || JSON.stringify(payment);
+    historyMap.set(key, payment);
+  });
+
+  cv.paymentHistory = Array.from(historyMap.values());
     const localVisitTime = Number(visits[index].updatedAt) || 0;
     const cloudVisitTime = Number(cv.updatedAt) || 0;
 

@@ -971,7 +971,25 @@ $('age').addEventListener('blur', calculateDOBFromAge);
 let ix = visits.findIndex(v => v.id === visitId);
 
 if (ix >= 0) {
+
+  // پرانی Payment History محفوظ رکھیں
+  visit.paymentHistory = Array.isArray(visits[ix].paymentHistory)
+    ? visits[ix].paymentHistory
+    : [];
+
   if (visits[ix].followup === visit.followup) {
+    visit.followupCompleted = visits[ix].followupCompleted === true;
+  } else {
+    visit.followupCompleted = false;
+  }
+
+  visits[ix] = visit;
+
+} else {
+  visit.paymentHistory = [];
+  visit.followupCompleted = false;
+  visits.push(visit);
+}
     visit.followupCompleted = visits[ix].followupCompleted === true;
   } else {
     visit.followupCompleted = false;

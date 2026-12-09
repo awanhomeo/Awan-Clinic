@@ -1818,8 +1818,9 @@ followup: v.followup,
 followupCompleted: v.followupCompleted === true,
 notes: v.notes,
 totalFee: v.totalFee || 0,
-paidAmount: v.paidAmount || 0,
-remainingBalance: v.remainingBalance || 0,
+paidAmount: v.paidAmount || 0,remainingBalance: v.remainingBalance || 0,
+paymentHistory: Array.isArray(v.paymentHistory)
+  ? v.paymentHistory : [],
 updatedAt: v.updatedAt || 0
       }))
     }));

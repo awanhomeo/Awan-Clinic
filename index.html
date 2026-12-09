@@ -2082,8 +2082,11 @@ for (const cv of (cloud.visits || [])) {
 
   visits.push(cv);
 } else {
-      const localHistory = Array.isArray(visits[index].paymentHistory)
-    ? visits[index].paymentHistory
+
+  const localVisit = visits[index];
+
+  const localHistory = Array.isArray(localVisit.paymentHistory)
+    ? localVisit.paymentHistory
     : [];
 
   const cloudHistory = Array.isArray(cv.paymentHistory)
@@ -2099,35 +2102,42 @@ for (const cv of (cloud.visits || [])) {
 
   const mergedHistory = Array.from(historyMap.values());
 
+  const historyChanged =
+    JSON.stringify(localHistory) !== JSON.stringify(mergedHistory) ||
+    JSON.stringify(cloudHistory) !== JSON.stringify(mergedHistory);
+
+  localVisit.paymentHistory = mergedHistory;
   cv.paymentHistory = mergedHistory;
-    const localVisitTime = Number(visits[index].updatedAt) || 0;
-    const cloudVisitTime = Number(cv.updatedAt) || 0;
+
+  const localVisitTime = Number(localVisit.updatedAt) || 0;
+  const cloudVisitTime = Number(cv.updatedAt) || 0;
 
   if (localVisitTime > cloudVisitTime) {
-  localVisitIsNewer = true;
+    localVisitIsNewer = true;
 
-} else if (cloudVisitTime > localVisitTime) {
-  cv.totalFee = Number(cv.totalFee) || 0;
-  cv.paidAmount = Number(cv.paidAmount) || 0;
-  cv.remainingBalance = Number(cv.remainingBalance) || 0;
-  visits[index] = cv;
-}
+  } else if (cloudVisitTime > localVisitTime) {
+    cv.totalFee = Number(cv.totalFee) || 0;
+    cv.paidAmount = Number(cv.paidAmount) || 0;
+    cv.remainingBalance = Number(cv.remainingBalance) || 0;
 
-// اگر موبائل میں Follow-up خالی ہے
-// تو Cloud سے تاریخ حاصل کریں
-const localVisit = visits[index];
+    visits[index] = cv;
+  }
 
-if (
-  !String(localVisit.followup || '').trim() &&
-  String(cv.followup || '').trim()
-) {
-  localVisit.followup = cv.followup;
-  localVisit.followupCompleted =
-    cv.followupCompleted === true;
-}
+  if (historyChanged) {
+    localVisitIsNewer = true;
+  }
+
+  const currentVisit = visits[index];
+
+  if (
+    !String(currentVisit.followup || '').trim() &&
+    String(cv.followup || '').trim()
+  ) {
+    currentVisit.followup = cv.followup;
+    currentVisit.followupCompleted =
+      cv.followupCompleted === true;
   }
 }
-
 merged.visits = visits;
 
 merged.syncStatus =

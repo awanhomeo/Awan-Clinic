@@ -984,18 +984,6 @@ if (ix >= 0) {
   }
 
   visits[ix] = visit;
-
-} else {
-  visit.paymentHistory = [];
-  visit.followupCompleted = false;
-  visits.push(visit);
-}
-    visit.followupCompleted = visits[ix].followupCompleted === true;
-  } else {
-    visit.followupCompleted = false;
-  }
-
-  visits[ix] = visit;
 } else {
   visit.followupCompleted = false;
   visits.push(visit);

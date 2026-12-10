@@ -607,11 +607,15 @@ window.toggleLanguage = toggleLanguage;function openDB(){return new Promise((res
 function all(){return new Promise(res=>{let r=db.transaction(STORE).objectStore(STORE).getAll();r.onsuccess=()=>res(r.result||[])})}
 function put(p){return new Promise(res=>{let r=db.transaction(STORE,'readwrite').objectStore(STORE).put(p);r.onsuccess=()=>res()})}
 
+
 function show(id) {
  ['form','search','settings','detail','printEditor','dashboard','followups']
     .forEach(x => $(x).classList.toggle('hidden', x !== id));
 
-  if (id === 'search') renderPatients();
+  if (id === 'search') {
+    renderPatients();
+    $('q').focus();
+  }
 
   if (id === 'dashboard') loadDashboard();
   if (id === 'followups') loadFollowups();

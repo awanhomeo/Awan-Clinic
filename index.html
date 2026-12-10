@@ -611,10 +611,12 @@ function put(p){return new Promise(res=>{let r=db.transaction(STORE,'readwrite')
 function show(id) {
  ['form','search','settings','detail','printEditor','dashboard','followups']
     .forEach(x => $(x).classList.toggle('hidden', x !== id));
-  if (id === 'form') {
-  setTimeout(() => {
-    $('name').focus();
-  }, 300);
+ if (id === 'form') {
+  const nameBox = $('name');
+  if (nameBox) {
+    nameBox.focus();
+    nameBox.click();
+  }
 }
 
  if (id === 'search') {

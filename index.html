@@ -612,11 +612,17 @@ function show(id) {
  ['form','search','settings','detail','printEditor','dashboard','followups']
     .forEach(x => $(x).classList.toggle('hidden', x !== id));
 
-  if (id === 'search') {
-    renderPatients();
-    $('q').focus();
-  }
+ if (id === 'search') {
+  renderPatients();
 
+  setTimeout(() => {
+    const searchBox = $('q');
+    if (searchBox) {
+      searchBox.focus();
+      searchBox.click();
+    }
+  }, 300);
+}
   if (id === 'dashboard') loadDashboard();
   if (id === 'followups') loadFollowups();
 }

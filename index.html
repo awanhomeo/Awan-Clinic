@@ -314,7 +314,9 @@ table{width:100%;border-collapse:collapse}th,td{padding:10px;border-bottom:1px s
 
       <div>
         <label data-en="Patient Name *" data-ur="مریض کا نام *">Patient Name *</label>
-        <input id="name" required>
+       <input id="name" required
+       onfocus="this.select()"
+       autocomplete="name">
       </div>
 
 

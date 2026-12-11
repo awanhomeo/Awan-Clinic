@@ -1024,6 +1024,7 @@ if (ix >= 0) {
   };
 
   await put(p);
+  scheduleAutoSync();
 
   // WhatsApp صرف Save & WhatsApp والے بٹن سے کھلے گا
   if(wantsWhatsApp){
@@ -1280,6 +1281,7 @@ async function markFollowupCompleted(patientId, visitId) {
   patient.syncStatus = 'pending';
 
   await put(patient);
+  scheduleAutoSync();
 
   alert('فالو اَپ مکمل ہوگیا۔');
   await loadFollowups();
@@ -1620,6 +1622,7 @@ show('detail');
   patient.syncStatus = 'pending';
 
   await put(patient);
+  scheduleAutoSync();
 
   alert('ادائیگی کامیابی سے محفوظ ہو گئی۔');
 
@@ -1829,12 +1832,35 @@ function printCurrent() {
   w.document.close();
 }
 async function exportBackup(){let data=await all(),blob=new Blob([JSON.stringify({clinic:'Awan Homeopathic Clinic',exportedAt:new Date().toISOString(),patients:data})],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='Awan_Clinic_Backup.json';a.click();URL.revokeObjectURL(a.href)}
-async function importBackup(e){let f=e.target.files[0];if(!f)return;let j=JSON.parse(await f.text());for(let p of j.patients||[])await put(p);alert('بیک اپ بحال ہوگیا');}
+async function importBackup(e){let f=e.target.files[0];if(!f)return;let j=JSON.parse(await f.text());for(let p of j.patients||[])await put(p);scheduleAutoSync();alert('بیک اپ بحال ہوگیا');}
 let googleAccessToken = null;
 let syncInProgress = false;
   let autoSyncInProgress = false;
 const GOOGLE_CLIENT_ID = '605119911294-n2vsqmhp1sd4vu9aj3p6sfkcblp3ju5h.apps.googleusercontent.com';
 const GOOGLE_DEPLOYMENT_ID = 'AKfycbyItyHRIFtblTRmjq3Ic8koGhKP6vN_lHs0xY4jRealqXMDadBGAPOPlef7oiduGnvi';
+function trySilentGoogleReconnect(attempt = 0) {
+  if (localStorage.getItem('awanGoogleConnected') !== 'yes') return;
+  if (!window.google || !google.accounts?.oauth2) {
+    if (attempt < 10) setTimeout(() => trySilentGoogleReconnect(attempt + 1), 500);
+    return;
+  }
+  const tokenClient = google.accounts.oauth2.initTokenClient({
+    client_id: GOOGLE_CLIENT_ID,
+    scope: 'https://www.googleapis.com/auth/spreadsheets',
+    callback: async (response) => {
+      if (response.error || !response.access_token) {
+        $('syncLog').textContent = 'Google دوبارہ منسلک کرنے کے لیے Connect Google Account دبائیں۔';
+        return;
+      }
+      googleAccessToken = response.access_token;
+      const connected = await testCloudConnection();
+      if (connected) await autoSync();
+    }
+  });
+  // Silent only: never store access tokens in browser storage and never request consent here.
+  tokenClient.requestAccessToken({ prompt: 'none' });
+}
+
 function connectGoogle() {
   if (!window.google || !google.accounts?.oauth2) {
     alert('Google سروس لوڈ نہیں ہوئی۔ صفحہ دوبارہ کھولیں۔');
@@ -1851,7 +1877,9 @@ function connectGoogle() {
       }
 
       googleAccessToken = response.access_token;
-      await testCloudConnection();
+      localStorage.setItem('awanGoogleConnected', 'yes');
+      const connected = await testCloudConnection();
+      if (connected) await autoSync();
     }
   });
 
@@ -1906,9 +1934,11 @@ async function testCloudConnection() {
       patients.length +
       '، PWA وزٹس: ' +
      totalVisits;
+    return true;
 
   } catch (error) {
     $('syncLog').textContent = 'کنکشن ناکام: ' + error.message;
+    return false;
   }
 }
   async function syncToGoogleCloud() {
@@ -2271,6 +2301,20 @@ updatedAt: v.updatedAt || 0
   function saveEndpoint(){localStorage.setItem('awanEndpoint',$('endpoint').value.trim());alert('URL محفوظ ہوگیا')}
 async function syncNow(){let url=localStorage.getItem('awanEndpoint');if(!url){alert('پہلے Apps Script URL درج کریں');return}let patients=await all();$('syncLog').textContent='سنک جاری ہے...';try{let r=await fetch(url,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'sync',patients})});let j=await r.json();$('syncLog').textContent=j.message||'سنک مکمل';$('status').textContent='آخری سنک: '+new Date().toLocaleString()}catch(e){$('syncLog').textContent='سنک نہ ہوسکا؛ ڈیٹا اس ڈیوائس پر محفوظ ہے۔ '+e.message}}
 
+let autoSyncTimer = null;
+function scheduleAutoSync() {
+  if (!navigator.onLine) {
+    $('syncLog').textContent = 'انٹرنیٹ دستیاب نہیں؛ ریکارڈ اس ڈیوائس پر محفوظ ہے۔';
+    return;
+  }
+  if (!googleAccessToken) {
+    $('syncLog').textContent = 'ریکارڈ محفوظ ہے۔ Cloud Sync کے لیے Google اکاؤنٹ منسلک کریں۔';
+    return;
+  }
+  clearTimeout(autoSyncTimer);
+  autoSyncTimer = setTimeout(() => autoSync(), 1200);
+}
+
 async function autoSync() {
   if (
     !navigator.onLine ||
@@ -2288,10 +2332,12 @@ async function autoSync() {
     const uploaded = await syncToGoogleCloud();
 
     if (!uploaded) {
+      trySilentGoogleReconnect();
       return;
     }
 
-    await syncFromGoogleCloud();
+    const downloaded = await syncFromGoogleCloud();
+    if (!downloaded) trySilentGoogleReconnect();
 
   } catch (error) {
     $('syncLog').textContent =
@@ -2310,6 +2356,7 @@ async function autoSync() {
       localStorage.getItem('awanEndpoint') || '';
 
     resetForm();
+    setTimeout(() => trySilentGoogleReconnect(), 1200);
 
     console.log('Awan Clinic App initialized successfully');
 
@@ -2324,10 +2371,24 @@ async function autoSync() {
   }
 })();
   
-// Automatic Cloud Sync - Every 2 Minutes
+// Re-sync after network recovery or when the app becomes active again.
+window.addEventListener('online', () => {
+  $('syncLog').textContent = 'انٹرنیٹ واپس آگیا؛ Cloud Sync شروع ہو رہا ہے...';
+  scheduleAutoSync();
+});
+window.addEventListener('offline', () => {
+  $('syncLog').textContent = 'انٹرنیٹ بند ہے؛ ریکارڈ اس ڈیوائس پر محفوظ رہیں گے۔';
+});
+window.addEventListener('focus', scheduleAutoSync);
+window.addEventListener('pageshow', scheduleAutoSync);
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'visible') scheduleAutoSync();
+});
+
+// While the page is open and active, retry every two minutes.
 setInterval(() => {
-  if (navigator.onLine && googleAccessToken) {
-    autoSync();
+  if (navigator.onLine && document.visibilityState === 'visible') {
+    scheduleAutoSync();
   }
 }, 2 * 60 * 1000);
 

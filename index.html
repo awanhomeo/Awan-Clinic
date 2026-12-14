@@ -1463,6 +1463,9 @@ show('detail');
     ${visits.length ? visits.map((v, index) => {
 
       const medicines = v.medicines || [];
+      const followupDate = v.followup
+  ? String(v.followup).slice(0, 10).split('-').reverse().join('/')
+  : '';
 
       const totalFee = v.totalFee ?? v.charges;
       const paidAmount = v.paidAmount ?? v.paid;
@@ -1479,6 +1482,12 @@ show('detail');
             ${isUrdu ? 'تاریخ' : 'Date'}:
             ${esc(v.date || '')}
           </b>
+          ${followupDate ? `
+  <p>
+    <b>${isUrdu ? 'اگلی ملاقات' : 'Follow-up Date'}:</b>
+    ${esc(followupDate)}
+  </p>
+` : ''}
 
           <p>
             <b>${isUrdu ? 'بیماری' : 'Case Details'}:</b><br>

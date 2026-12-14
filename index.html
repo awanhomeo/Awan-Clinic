@@ -1064,6 +1064,7 @@ if (ix >= 0) {
   
 
 
+
 async function renderPatients(){
   let q = ($('q')?.value || '').toLowerCase();
   let ps = await all();
@@ -1085,7 +1086,7 @@ async function renderPatients(){
       <td class="action-cell">
         <div class="patient-actions">
           <button onclick="viewPatient('${p.id}')">
-            ${isUrdu ? 'کھولیں' : 'Open'}
+            ${isUrdu ? 'ہسٹری' : 'History'}
           </button>
           <button class="secondary" onclick="editPatient('${p.id}')">
             ${isUrdu ? 'نئی وزٹ / ایڈٹ' : 'New Visit / Edit'}

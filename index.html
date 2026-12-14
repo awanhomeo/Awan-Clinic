@@ -2158,11 +2158,10 @@ for (const cv of (cloud.visits || [])) {
   const localVisitTime = Number(localVisit.updatedAt) || 0;
   const cloudVisitTime = Number(cv.updatedAt) || 0;
 
-  if (localVisitTime > cloudVisitTime) {
-    localVisitIsNewer = true;
-
-  } else if (cloudVisitTime > localVisitTime) {
-    cv.totalFee = Number(cv.totalFee) || 0;
+ if (localVisitTime > cloudVisitTime) {
+  localVisitIsNewer = true;
+} else if (cloudVisitTime >= localVisitTime) {
+   cv.totalFee = Number(cv.totalFee) || 0;
     cv.paidAmount = Number(cv.paidAmount) || 0;
     cv.remainingBalance = Number(cv.remainingBalance) || 0;
 

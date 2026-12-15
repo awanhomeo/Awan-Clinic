@@ -94,6 +94,38 @@ table{width:100%;border-collapse:collapse}th,td{padding:10px;border-bottom:1px s
   font-size: 28px;
   margin: 0;
 }
+
+/* Smart Auto-Suggestions */
+.smart-suggest-host { position: relative; }
+.smart-suggestions {
+  position: absolute;
+  top: calc(100% + 3px);
+  left: 0;
+  right: 0;
+  z-index: 9999;
+  max-height: 220px;
+  overflow-y: auto;
+  background: #fff;
+  border: 1px solid #b9cbc3;
+  border-radius: 8px;
+  box-shadow: 0 5px 16px #173b3422;
+  text-align: left;
+}
+.smart-suggestion-item {
+  display: block;
+  width: 100%;
+  border: 0;
+  border-radius: 0;
+  padding: 10px 12px;
+  background: #fff;
+  color: #173b34;
+  text-align: left;
+  cursor: pointer;
+  white-space: normal;
+}
+.smart-suggestion-item + .smart-suggestion-item { border-top: 1px solid #edf2ef; }
+.smart-suggestion-item:hover, .smart-suggestion-item:focus { background: #eaf2ee; }
+
 </style>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 </head>
@@ -609,6 +641,111 @@ function all(){return new Promise(res=>{let r=db.transaction(STORE).objectStore(
 function put(p){return new Promise(res=>{let r=db.transaction(STORE,'readwrite').objectStore(STORE).put(p);r.onsuccess=()=>res()})}
 
 
+// Smart suggestions are built from records already saved in this device's database.
+const smartSuggestionData = {
+  name: [], age: [], phone: [], address: [], disease: [], notes: [],
+  mname: [], mpotency: [], mdose: []
+};
+
+function addUniqueSuggestion(list, value) {
+  const text = String(value ?? '').trim();
+  if (text && !list.some(x => x.toLowerCase() === text.toLowerCase())) {
+    list.push(text);
+  }
+}
+
+function formatDiseaseList(value) {
+  return String(value || '').split(',').map(part => part.trim()).filter(Boolean)
+    .map(part => part.split(/\s+/).map(word => {
+      if (/^[A-Z0-9-]{2,5}$/.test(word)) return word;
+      return word.charAt(0).toUpperCase() + word.slice(1).toLowerCase();
+    }).join(' ')).join(', ');
+}
+
+async function refreshSmartSuggestions() {
+  const patients = await all();
+  Object.keys(smartSuggestionData).forEach(key => smartSuggestionData[key] = []);
+
+  patients.forEach(patient => {
+    addUniqueSuggestion(smartSuggestionData.name, patient.name);
+    addUniqueSuggestion(smartSuggestionData.age, patient.age);
+    addUniqueSuggestion(smartSuggestionData.phone, patient.phone);
+    addUniqueSuggestion(smartSuggestionData.address, patient.address);
+
+    (patient.visits || []).forEach(visit => {
+      addUniqueSuggestion(smartSuggestionData.disease, formatDiseaseList(visit.disease));
+      addUniqueSuggestion(smartSuggestionData.notes, visit.notes);
+      (visit.medicines || []).forEach(medicine => {
+        addUniqueSuggestion(smartSuggestionData.mname, medicine.name);
+        addUniqueSuggestion(smartSuggestionData.mpotency, medicine.potency);
+        addUniqueSuggestion(smartSuggestionData.mdose, medicine.dose);
+      });
+    });
+  });
+}
+
+function smartSuggestionKey(field) {
+  if (field.id && smartSuggestionData[field.id]) return field.id;
+  for (const key of ['mname', 'mpotency', 'mdose']) {
+    if (field.classList && field.classList.contains(key)) return key;
+  }
+  return null;
+}
+
+function closeSmartSuggestions(except = null) {
+  document.querySelectorAll('.smart-suggestions').forEach(box => {
+    if (box !== except) box.remove();
+  });
+}
+
+async function showSmartSuggestions(field) {
+  const key = smartSuggestionKey(field);
+  if (!key || !field.isConnected) return;
+  await refreshSmartSuggestions();
+
+  const host = field.closest('.medicine') || field.parentElement;
+  if (!host) return;
+  closeSmartSuggestions();
+  host.classList.add('smart-suggest-host');
+
+  const query = String(field.value || '').trim().toLowerCase();
+  const matches = smartSuggestionData[key]
+    .filter(value => !query || value.toLowerCase().includes(query))
+    .slice(0, 8);
+  if (!matches.length) return;
+
+  const menu = document.createElement('div');
+  menu.className = 'smart-suggestions';
+  matches.forEach(value => {
+    const option = document.createElement('button');
+    option.type = 'button';
+    option.className = 'smart-suggestion-item';
+    option.textContent = value;
+    option.addEventListener('mousedown', event => event.preventDefault());
+    option.addEventListener('click', () => {
+      field.value = key === 'disease' ? formatDiseaseList(value) : value;
+      menu.remove();
+    });
+    menu.appendChild(option);
+  });
+  host.appendChild(menu);
+}
+
+// Delegated events also cover medicine rows added later with the Add Medicine button.
+const patientFormForSuggestions = document.getElementById('patientForm');
+if (patientFormForSuggestions) {
+  patientFormForSuggestions.addEventListener('focusin', event => {
+    if (smartSuggestionKey(event.target)) showSmartSuggestions(event.target);
+  });
+  patientFormForSuggestions.addEventListener('input', event => {
+    if (smartSuggestionKey(event.target)) showSmartSuggestions(event.target);
+  });
+  patientFormForSuggestions.addEventListener('focusout', () => {
+    setTimeout(() => closeSmartSuggestions(), 180);
+  });
+}
+
+
 function show(id) {
  ['form','search','settings','detail','printEditor','dashboard','followups']
     .forEach(x => $(x).classList.toggle('hidden', x !== id));
@@ -975,7 +1112,7 @@ $('age').addEventListener('blur', calculateDOBFromAge);
   let visit={
     id:visitId,
     date:$('visitDate').value,
-    disease:$('disease').value,
+    disease:formatDiseaseList($('disease').value),
     medicines:meds,
     followup:$('followup').value,
     notes:$('notes').value,
@@ -1024,6 +1161,7 @@ if (ix >= 0) {
   };
 
   await put(p);
+  await refreshSmartSuggestions();
   scheduleAutoSync();
 
   // WhatsApp صرف Save & WhatsApp والے بٹن سے کھلے گا
@@ -1846,7 +1984,7 @@ function printCurrent() {
   w.document.close();
 }
 async function exportBackup(){let data=await all(),blob=new Blob([JSON.stringify({clinic:'Awan Homeopathic Clinic',exportedAt:new Date().toISOString(),patients:data})],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='Awan_Clinic_Backup.json';a.click();URL.revokeObjectURL(a.href)}
-async function importBackup(e){let f=e.target.files[0];if(!f)return;let j=JSON.parse(await f.text());for(let p of j.patients||[])await put(p);scheduleAutoSync();alert('بیک اپ بحال ہوگیا');}
+async function importBackup(e){let f=e.target.files[0];if(!f)return;let j=JSON.parse(await f.text());for(let p of j.patients||[])await put(p);await refreshSmartSuggestions();scheduleAutoSync();alert('بیک اپ بحال ہوگیا');}
 let googleAccessToken = null;
 let syncInProgress = false;
   let autoSyncInProgress = false;
@@ -2362,6 +2500,7 @@ async function autoSync() {
 (async function () {
   try {
     await openDB();
+    await refreshSmartSuggestions();
 
     $('endpoint').value =
       localStorage.getItem('awanEndpoint') || '';

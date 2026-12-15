@@ -1368,9 +1368,8 @@ async function editPatient(id, visitId = null) {
 
   $('visitId').value = v?.id || '';
   $('disease').value = v?.disease || '';
-  $('visitDate').value = v?.date || new Date().toISOString().slice(0, 10);
-  $('followup').value = v?.followup || '';
-  $('notes').value = v?.notes || '';
+  $('visitDate').value = toDateInputValue(v?.date) || new Date().toISOString().slice(0, 10);
+$('followup').value = toDateInputValue(v?.followup);  $('notes').value = v?.notes || '';
 
   $('totalFee').value = v?.totalFee || 0;
   $('paidAmount').value = v?.paidAmount || 0;

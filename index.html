@@ -683,7 +683,7 @@ async function refreshSmartSuggestions() {
     (patient.visits || []).forEach(visit => {
       // ہر الگ لائن یا پرانے comma-separated اندراج کو الگ suggestion بنائیں
       String(visit.disease || '').split(/[\n,]+/).forEach(item => {
-        const diseaseItem = formatDiseaseList(item);
+        const diseaseItem = item.trim();
         addUniqueSuggestion(smartSuggestionData.disease, diseaseItem);
       });
       addUniqueSuggestion(smartSuggestionData.notes, visit.notes);

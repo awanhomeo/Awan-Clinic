@@ -655,11 +655,13 @@ function addUniqueSuggestion(list, value) {
 }
 
 function formatDiseaseList(value) {
-  return String(value || '').split(',').map(part => part.trim()).filter(Boolean)
-    .map(part => part.split(/\s+/).map(word => {
+  // ہر بیماری/علامت الگ لائن میں محفوظ کریں۔
+  // پرانے comma-separated ریکارڈ بھی درست طور پر پڑھیں۔
+  return String(value || '').split(/[\\n,]+/).map(part => part.trim()).filter(Boolean)
+    .map(part => part.split(/\\s+/).map(word => {
       if (/^[A-Z0-9-]{2,5}$/.test(word)) return word;
       return word.charAt(0).toUpperCase() + word.slice(1).toLowerCase();
-    }).join(' ')).join(', ');
+    }).join(' ')).join('\\n');
 }
 
 async function refreshSmartSuggestions() {
@@ -673,8 +675,8 @@ async function refreshSmartSuggestions() {
     addUniqueSuggestion(smartSuggestionData.address, patient.address);
 
     (patient.visits || []).forEach(visit => {
-      // ہر comma-separated بیماری/علامت کو الگ suggestion بنائیں
-      String(visit.disease || '').split(',').forEach(item => {
+      // ہر الگ لائن یا پرانے comma-separated اندراج کو الگ suggestion بنائیں
+      String(visit.disease || '').split(/[\\n,]+/).forEach(item => {
         const diseaseItem = formatDiseaseList(item);
         addUniqueSuggestion(smartSuggestionData.disease, diseaseItem);
       });
@@ -714,12 +716,12 @@ async function showSmartSuggestions(field) {
 
   const fieldValue = String(field.value || '');
 
-  // Disease field میں صرف آخری comma کے بعد والا لفظ تلاش کریں،
-  // جبکہ پہلے سے لکھی ہوئی علامات کو برقرار رکھیں۔
-  const lastComma = key === 'disease' ? fieldValue.lastIndexOf(',') : -1;
-  const prefix = lastComma >= 0 ? fieldValue.slice(0, lastComma + 1) : '';
-  const currentPart = lastComma >= 0
-    ? fieldValue.slice(lastComma + 1).trim()
+  // Disease field میں صرف موجودہ (آخری) لائن کے لیے تجاویز دکھائیں،
+  // جبکہ اوپر لکھی ہوئی بیماریوں کی لائنیں برقرار رکھیں۔
+  const lastLineBreak = key === 'disease' ? fieldValue.lastIndexOf('\\n') : -1;
+  const prefix = lastLineBreak >= 0 ? fieldValue.slice(0, lastLineBreak + 1) : '';
+  const currentPart = lastLineBreak >= 0
+    ? fieldValue.slice(lastLineBreak + 1).trim()
     : fieldValue.trim();
   const query = currentPart.toLowerCase();
 
@@ -740,7 +742,7 @@ async function showSmartSuggestions(field) {
       if (key === 'disease') {
         const selectedDisease = formatDiseaseList(value);
         field.value = prefix
-          ? prefix + ' ' + selectedDisease
+          ? prefix + selectedDisease
           : selectedDisease;
       } else {
         field.value = value;
@@ -1512,7 +1514,7 @@ async function editPatient(id, visitId = null) {
   let v = visitId ? p.visits.find(x => x.id === visitId) : null;
 
   $('visitId').value = v?.id || '';
-  $('disease').value = v?.disease || '';
+  $('disease').value = formatDiseaseList(v?.disease || '');
   $('visitDate').value = toDateInputValue(v?.date) || new Date().toISOString().slice(0, 10);
 $('followup').value = toDateInputValue(v?.followup);  $('notes').value = v?.notes || '';
 
@@ -1652,7 +1654,7 @@ show('detail');
   </p>
 ` : ''}
 
-          <p>
+          <p style="white-space:pre-line">
             <b>${isUrdu ? 'بیماری' : 'Case Details'}:</b><br>
             ${esc(v.disease || '')}
           </p>
@@ -1973,7 +1975,7 @@ function printCurrent() {
       <p>Visit Date: ${esc(v.date)}</p>
 
       <h3>Diagnosis / Case Details</h3>
-      <p>${esc(v.disease)}</p>
+      <p style="white-space:pre-line">${esc(v.disease)}</p>
 
       <h3>Prescribed Medicines</h3>
       <table>

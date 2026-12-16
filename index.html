@@ -657,11 +657,11 @@ function addUniqueSuggestion(list, value) {
 function formatDiseaseList(value) {
   // ہر بیماری/علامت الگ لائن میں محفوظ کریں۔
   // پرانے comma-separated ریکارڈ بھی درست طور پر پڑھیں۔
-  return String(value || '').split(/[\\n,]+/).map(part => part.trim()).filter(Boolean)
-    .map(part => part.split(/\\s+/).map(word => {
+  return String(value || '').split(/[\n,]+/).map(part => part.trim()).filter(Boolean)
+    .map(part => part.split(/\s+/).map(word => {
       if (/^[A-Z0-9-]{2,5}$/.test(word)) return word;
       return word.charAt(0).toUpperCase() + word.slice(1).toLowerCase();
-    }).join(' ')).join('\\n');
+    }).join(' ')).join('\n');
 }
 
 async function refreshSmartSuggestions() {
@@ -676,7 +676,7 @@ async function refreshSmartSuggestions() {
 
     (patient.visits || []).forEach(visit => {
       // ہر الگ لائن یا پرانے comma-separated اندراج کو الگ suggestion بنائیں
-      String(visit.disease || '').split(/[\\n,]+/).forEach(item => {
+      String(visit.disease || '').split(/[\n,]+/).forEach(item => {
         const diseaseItem = formatDiseaseList(item);
         addUniqueSuggestion(smartSuggestionData.disease, diseaseItem);
       });
@@ -718,7 +718,7 @@ async function showSmartSuggestions(field) {
 
   // Disease field میں صرف موجودہ (آخری) لائن کے لیے تجاویز دکھائیں،
   // جبکہ اوپر لکھی ہوئی بیماریوں کی لائنیں برقرار رکھیں۔
-  const lastLineBreak = key === 'disease' ? fieldValue.lastIndexOf('\\n') : -1;
+  const lastLineBreak = key === 'disease' ? fieldValue.lastIndexOf('\n') : -1;
   const prefix = lastLineBreak >= 0 ? fieldValue.slice(0, lastLineBreak + 1) : '';
   const currentPart = lastLineBreak >= 0
     ? fieldValue.slice(lastLineBreak + 1).trim()
@@ -732,23 +732,31 @@ async function showSmartSuggestions(field) {
 
   const menu = document.createElement('div');
   menu.className = 'smart-suggestions';
+  menu.setAttribute('role', 'listbox');
+  menu._activeIndex = -1;
+
+  const selectSuggestion = value => {
+    if (key === 'disease') {
+      const selectedDisease = formatDiseaseList(value);
+      field.value = prefix ? prefix + selectedDisease : selectedDisease;
+    } else {
+      field.value = value;
+    }
+    menu.remove();
+    field.focus();
+    const end = field.value.length;
+    field.setSelectionRange(end, end);
+    field.dispatchEvent(new Event('input', { bubbles: true }));
+  };
+
   matches.forEach(value => {
     const option = document.createElement('button');
     option.type = 'button';
     option.className = 'smart-suggestion-item';
     option.textContent = value;
+    option.setAttribute('role', 'option');
     option.addEventListener('mousedown', event => event.preventDefault());
-    option.addEventListener('click', () => {
-      if (key === 'disease') {
-        const selectedDisease = formatDiseaseList(value);
-        field.value = prefix
-          ? prefix + selectedDisease
-          : selectedDisease;
-      } else {
-        field.value = value;
-      }
-      menu.remove();
-    });
+    option.addEventListener('click', () => selectSuggestion(value));
     menu.appendChild(option);
   });
   host.appendChild(menu);
@@ -762,6 +770,31 @@ if (patientFormForSuggestions) {
   });
   patientFormForSuggestions.addEventListener('input', event => {
     if (smartSuggestionKey(event.target)) showSmartSuggestions(event.target);
+  });
+  patientFormForSuggestions.addEventListener('keydown', event => {
+    const field = event.target;
+    if (!smartSuggestionKey(field)) return;
+    const host = field.closest('.medicine') || field.parentElement;
+    const menu = host?.querySelector('.smart-suggestions');
+    if (!menu) return;
+    const options = Array.from(menu.querySelectorAll('.smart-suggestion-item'));
+    if (!options.length) return;
+
+    if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+      event.preventDefault();
+      const direction = event.key === 'ArrowDown' ? 1 : -1;
+      menu._activeIndex = (menu._activeIndex + direction + options.length) % options.length;
+      options.forEach((option, index) => {
+        option.classList.toggle('active', index === menu._activeIndex);
+        option.setAttribute('aria-selected', index === menu._activeIndex ? 'true' : 'false');
+      });
+    } else if (event.key === 'Enter' && menu._activeIndex >= 0) {
+      event.preventDefault();
+      options[menu._activeIndex].click();
+    } else if (event.key === 'Escape') {
+      event.preventDefault();
+      closeSmartSuggestions();
+    }
   });
   patientFormForSuggestions.addEventListener('focusout', () => {
     setTimeout(() => closeSmartSuggestions(), 180);

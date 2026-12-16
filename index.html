@@ -673,7 +673,11 @@ async function refreshSmartSuggestions() {
     addUniqueSuggestion(smartSuggestionData.address, patient.address);
 
     (patient.visits || []).forEach(visit => {
-      addUniqueSuggestion(smartSuggestionData.disease, formatDiseaseList(visit.disease));
+      // ہر comma-separated بیماری/علامت کو الگ suggestion بنائیں
+      String(visit.disease || '').split(',').forEach(item => {
+        const diseaseItem = formatDiseaseList(item);
+        addUniqueSuggestion(smartSuggestionData.disease, diseaseItem);
+      });
       addUniqueSuggestion(smartSuggestionData.notes, visit.notes);
       (visit.medicines || []).forEach(medicine => {
         addUniqueSuggestion(smartSuggestionData.mname, medicine.name);
@@ -708,7 +712,17 @@ async function showSmartSuggestions(field) {
   closeSmartSuggestions();
   host.classList.add('smart-suggest-host');
 
-  const query = String(field.value || '').trim().toLowerCase();
+  const fieldValue = String(field.value || '');
+
+  // Disease field میں صرف آخری comma کے بعد والا لفظ تلاش کریں،
+  // جبکہ پہلے سے لکھی ہوئی علامات کو برقرار رکھیں۔
+  const lastComma = key === 'disease' ? fieldValue.lastIndexOf(',') : -1;
+  const prefix = lastComma >= 0 ? fieldValue.slice(0, lastComma + 1) : '';
+  const currentPart = lastComma >= 0
+    ? fieldValue.slice(lastComma + 1).trim()
+    : fieldValue.trim();
+  const query = currentPart.toLowerCase();
+
   const matches = smartSuggestionData[key]
     .filter(value => !query || value.toLowerCase().includes(query))
     .slice(0, 8);
@@ -723,7 +737,14 @@ async function showSmartSuggestions(field) {
     option.textContent = value;
     option.addEventListener('mousedown', event => event.preventDefault());
     option.addEventListener('click', () => {
-      field.value = key === 'disease' ? formatDiseaseList(value) : value;
+      if (key === 'disease') {
+        const selectedDisease = formatDiseaseList(value);
+        field.value = prefix
+          ? prefix + ' ' + selectedDisease
+          : selectedDisease;
+      } else {
+        field.value = value;
+      }
       menu.remove();
     });
     menu.appendChild(option);

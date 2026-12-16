@@ -124,7 +124,13 @@ table{width:100%;border-collapse:collapse}th,td{padding:10px;border-bottom:1px s
   white-space: normal;
 }
 .smart-suggestion-item + .smart-suggestion-item { border-top: 1px solid #edf2ef; }
-.smart-suggestion-item:hover, .smart-suggestion-item:focus { background: #eaf2ee; }
+.smart-suggestion-item:hover, .smart-suggestion-item:focus {
+ background: #eaf2ee;
+}
+  .smart-suggestion-item.active {
+  background: #d5e8df;
+  outline: 2px solid #155e50;
+}
 
 </style>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
@@ -703,31 +709,34 @@ function closeSmartSuggestions(except = null) {
     if (box !== except) box.remove();
   });
 }
-
-async function showSmartSuggestions(field) {
+ 
+function showSmartSuggestions(field) {
   const key = smartSuggestionKey(field);
   if (!key || !field.isConnected) return;
-  await refreshSmartSuggestions();
 
   const host = field.closest('.medicine') || field.parentElement;
   if (!host) return;
+
   closeSmartSuggestions();
   host.classList.add('smart-suggest-host');
 
   const fieldValue = String(field.value || '');
+  const lastLineBreak = key === 'disease'
+    ? fieldValue.lastIndexOf('\n') : -1;
 
-  // Disease field میں صرف موجودہ (آخری) لائن کے لیے تجاویز دکھائیں،
-  // جبکہ اوپر لکھی ہوئی بیماریوں کی لائنیں برقرار رکھیں۔
-  const lastLineBreak = key === 'disease' ? fieldValue.lastIndexOf('\n') : -1;
-  const prefix = lastLineBreak >= 0 ? fieldValue.slice(0, lastLineBreak + 1) : '';
+  const prefix = lastLineBreak >= 0
+    ? fieldValue.slice(0, lastLineBreak + 1) : '';
+
   const currentPart = lastLineBreak >= 0
     ? fieldValue.slice(lastLineBreak + 1).trim()
     : fieldValue.trim();
+
   const query = currentPart.toLowerCase();
 
   const matches = smartSuggestionData[key]
     .filter(value => !query || value.toLowerCase().includes(query))
     .slice(0, 8);
+
   if (!matches.length) return;
 
   const menu = document.createElement('div');
@@ -736,16 +745,16 @@ async function showSmartSuggestions(field) {
   menu._activeIndex = -1;
 
   const selectSuggestion = value => {
-    if (key === 'disease') {
-      const selectedDisease = formatDiseaseList(value);
-      field.value = prefix ? prefix + selectedDisease : selectedDisease;
-    } else {
-      field.value = value;
-    }
+    field.value = key === 'disease'
+      ? prefix + formatDiseaseList(value)
+      : value;
+
     menu.remove();
     field.focus();
+
     const end = field.value.length;
     field.setSelectionRange(end, end);
+
     field.dispatchEvent(new Event('input', { bubbles: true }));
   };
 
@@ -755,49 +764,71 @@ async function showSmartSuggestions(field) {
     option.className = 'smart-suggestion-item';
     option.textContent = value;
     option.setAttribute('role', 'option');
-    option.addEventListener('mousedown', event => event.preventDefault());
+
+    option.addEventListener('mousedown', e => e.preventDefault());
     option.addEventListener('click', () => selectSuggestion(value));
+
     menu.appendChild(option);
   });
+
   host.appendChild(menu);
 }
 
-// Delegated events also cover medicine rows added later with the Add Medicine button.
 const patientFormForSuggestions = document.getElementById('patientForm');
+
 if (patientFormForSuggestions) {
   patientFormForSuggestions.addEventListener('focusin', event => {
-    if (smartSuggestionKey(event.target)) showSmartSuggestions(event.target);
+    if (smartSuggestionKey(event.target)) {
+      showSmartSuggestions(event.target);
+    }
   });
+
   patientFormForSuggestions.addEventListener('input', event => {
-    if (smartSuggestionKey(event.target)) showSmartSuggestions(event.target);
+    if (smartSuggestionKey(event.target)) {
+      showSmartSuggestions(event.target);
+    }
   });
+
   patientFormForSuggestions.addEventListener('keydown', event => {
     const field = event.target;
     if (!smartSuggestionKey(field)) return;
+
     const host = field.closest('.medicine') || field.parentElement;
     const menu = host?.querySelector('.smart-suggestions');
     if (!menu) return;
-    const options = Array.from(menu.querySelectorAll('.smart-suggestion-item'));
+
+    const options = [...menu.querySelectorAll('.smart-suggestion-item')];
     if (!options.length) return;
 
     if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
       event.preventDefault();
+      event.stopPropagation();
+
       const direction = event.key === 'ArrowDown' ? 1 : -1;
-      menu._activeIndex = (menu._activeIndex + direction + options.length) % options.length;
+
+      menu._activeIndex =
+        (menu._activeIndex + direction + options.length) % options.length;
+
       options.forEach((option, index) => {
-        option.classList.toggle('active', index === menu._activeIndex);
-        option.setAttribute('aria-selected', index === menu._activeIndex ? 'true' : 'false');
+        const active = index === menu._activeIndex;
+        option.classList.toggle('active', active);
+        option.setAttribute('aria-selected', String(active));
       });
+
     } else if (event.key === 'Enter' && menu._activeIndex >= 0) {
       event.preventDefault();
+      event.stopPropagation();
       options[menu._activeIndex].click();
+
     } else if (event.key === 'Escape') {
       event.preventDefault();
+      event.stopPropagation();
       closeSmartSuggestions();
     }
-  });
+  }, true);
+
   patientFormForSuggestions.addEventListener('focusout', () => {
-    setTimeout(() => closeSmartSuggestions(), 180);
+    setTimeout(() => closeSmartSuggestions(), 250);
   });
 }
 

@@ -2272,39 +2272,29 @@ return false;
     syncInProgress = false;
   }
 }  
-  async function deletePatientFromGoogleCloud(patientId) {
-  if (!googleAccessToken) {
-    throw new Error('پہلے Google اکاؤنٹ منسلک کریں۔');
+
+async function deletePatientFromGoogleCloud(patientId) {
+  const url = localStorage.getItem('awanEndpoint');
+
+  if (!url) {
+    throw new Error('Google Apps Script Web App URL محفوظ نہیں ہے۔');
   }
 
-  const response = await fetch(
-    'https://script.googleapis.com/v1/scripts/' +
-    encodeURIComponent(GOOGLE_DEPLOYMENT_ID) + ':run',
-    {
-      method: 'POST',
-      headers: {
-        'Authorization': 'Bearer ' + googleAccessToken,
-        'Content-Type': 'application/json'
-      },
-      body: JSON.stringify({
-        function: 'deletePwaPatient',
-        parameters: [patientId]
-      })
-    }
-  );
+  const response = await fetch(url, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'text/plain;charset=utf-8'
+    },
+    body: JSON.stringify({
+      action: 'delete',
+      patientId: patientId
+    })
+  });
 
   const data = await response.json();
 
-  if (!response.ok || data.error) {
-    throw new Error(
-      data.error?.message || 'Cloud سے حذف نہیں ہو سکا۔'
-    );
-  }
-
-  const result = data.response?.result;
-
-  if (!result?.ok) {
-    throw new Error('Google Cloud نے حذف کی تصدیق نہیں کی۔');
+  if (!response.ok || !data.ok || !data.result?.ok) {
+    throw new Error(data.message || 'Cloud سے حذف نہیں ہو سکا۔');
   }
 
   return true;

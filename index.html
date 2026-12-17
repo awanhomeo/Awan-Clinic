@@ -646,7 +646,14 @@ window.toggleLanguage = toggleLanguage;function openDB(){return new Promise((res
 function all(){return new Promise(res=>{let r=db.transaction(STORE).objectStore(STORE).getAll();r.onsuccess=()=>res(r.result||[])})}
 function put(p){return new Promise(res=>{let r=db.transaction(STORE,'readwrite').objectStore(STORE).put(p);r.onsuccess=()=>res()})}
 
-
+function del(id) {
+  return new Promise((res, rej) => {
+    let r = db.transaction(STORE, 'readwrite')
+      .objectStore(STORE).delete(id);
+    r.onsuccess = () => res();
+    r.onerror = () => rej(r.error);
+  });
+}
 // Smart suggestions are built from records already saved in this device's database.
 const smartSuggestionData = {
   name: [], age: [], phone: [], address: [], disease: [], notes: [],
@@ -1319,6 +1326,11 @@ async function renderPatients(){
           <button class="secondary" onclick="openWhatsApp('${encodeURIComponent(p.phone || '')}','${encodeURIComponent(p.name || '')}','${p.serial}')">
             WhatsApp
           </button>
+          <button
+  style="background:#dc2626;color:white;"
+  onclick="deletePatient('${p.id}')">
+  ${isUrdu ? 'حذف کریں' : 'Delete'}
+</button>
         </div>
       </td>
     </tr>
@@ -2260,6 +2272,78 @@ return false;
     syncInProgress = false;
   }
 }  
+  async function deletePatientFromGoogleCloud(patientId) {
+  if (!googleAccessToken) {
+    throw new Error('پہلے Google اکاؤنٹ منسلک کریں۔');
+  }
+
+  const response = await fetch(
+    'https://script.googleapis.com/v1/scripts/' +
+    encodeURIComponent(GOOGLE_DEPLOYMENT_ID) + ':run',
+    {
+      method: 'POST',
+      headers: {
+        'Authorization': 'Bearer ' + googleAccessToken,
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({
+        function: 'deletePwaPatient',
+        parameters: [patientId]
+      })
+    }
+  );
+
+  const data = await response.json();
+
+  if (!response.ok || data.error) {
+    throw new Error(
+      data.error?.message || 'Cloud سے حذف نہیں ہو سکا۔'
+    );
+  }
+
+  const result = data.response?.result;
+
+  if (!result?.ok) {
+    throw new Error('Google Cloud نے حذف کی تصدیق نہیں کی۔');
+  }
+
+  return true;
+}
+  async function deletePatient(patientId) {
+  const isUrdu = currentLanguage === 'ur';
+
+  const confirmed = confirm(
+    isUrdu
+      ? 'کیا آپ واقعی اس مریض کو مستقل حذف کرنا چاہتے ہیں؟ اس کی تمام وزٹس بھی حذف ہو جائیں گی۔'
+      : 'Permanently delete this patient and all visits?'
+  );
+
+  if (!confirmed) return;
+
+  try {
+    if (!googleAccessToken) {
+      throw new Error('پہلے Google اکاؤنٹ منسلک کریں۔');
+    }
+
+    if (syncInProgress) {
+      throw new Error('Sync جاری ہے، مکمل ہونے کا انتظار کریں۔');
+    }
+
+    await deletePatientFromGoogleCloud(patientId);
+    await del(patientId);
+
+    await renderPatients();
+
+    alert(
+      isUrdu
+        ? 'مریض اور اس کی تمام وزٹس مستقل حذف ہو گئی ہیں۔'
+        : 'Patient and all visits deleted permanently.'
+    );
+
+  } catch (error) {
+    alert('حذف نہیں ہو سکا: ' + error.message);
+  }
+}
   async function syncFromGoogleCloud() {
   if (!googleAccessToken) {
     alert('پہلے Google اکاؤنٹ منسلک کریں۔');
@@ -2306,9 +2390,22 @@ return false;
     let updated = 0;
 
     const localPatients = await all();
+const deletedIds = new Set(
+  (result.deletedPatientIds || []).map(String)
+);
 
+// اس ڈیوائس سے حذف شدہ مریضوں کے ریکارڈ ختم کریں۔
+for (const p of localPatients) {
+  if (deletedIds.has(String(p.id))) {
+    await del(p.id);
+  }
+}
+
+const activeLocalPatients = localPatients.filter(
+  p => !deletedIds.has(String(p.id))
+);
     for (const cloud of result.patients) {
-      const old = localPatients.find(p => p.id === cloud.id);
+      const old = activeLocalPatients.find(p => p.id === cloud.id);
 
       if (!old) {
         await put({

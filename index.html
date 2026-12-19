@@ -2714,7 +2714,8 @@ setInterval(() => {
     scheduleAutoSync();
   }
 }, 2 * 60 * 1000);
-function formatDate(date) {
+
+  function formatDate(date) {
   if (!date) return '';
 
   const value = String(date).substring(0, 10);

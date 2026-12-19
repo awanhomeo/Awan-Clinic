@@ -2048,8 +2048,7 @@ function printCurrent() {
       <p>Age: ${esc(p.age)} | Gender: ${esc(p.gender)}</p>
       <p>Phone: ${esc(p.phone || '')}</p>
       <p>Address: ${esc(p.address)}</p>
-      <p>Visit Date: ${esc(v.date)}</p>
-
+      <p>Visit Date: <span dir="ltr" style="direction:ltr; unicode-bidi:embed;">${esc(formatDate(v.date))}</span></p>
       <h3>Diagnosis / Case Details</h3>
       <p style="white-space:pre-line">${esc(v.disease)}</p>
 
@@ -2719,3 +2718,13 @@ setInterval(() => {
 </script>
 </body>
 </html>
+function formatDate(date) {
+  const d = new Date(date);
+  if (isNaN(d)) return date;
+
+  const day = String(d.getDate()).padStart(2, '0');
+  const month = String(d.getMonth() + 1).padStart(2, '0');
+  const year = d.getFullYear();
+
+  return `${day}-${month}-${year}`;
+}

@@ -1172,6 +1172,7 @@ $('dob').addEventListener('change', calculateAgeFromDOB);
 $('age').addEventListener('change', calculateDOBFromAge);
 $('age').addEventListener('blur', calculateDOBFromAge);
   $('patientForm').onsubmit=async e=>{
+    alert('Button ID: ' + e.submitter?.id);
   e.preventDefault();
 
   const wantsWhatsApp =

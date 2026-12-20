@@ -1172,7 +1172,6 @@ $('dob').addEventListener('change', calculateAgeFromDOB);
 $('age').addEventListener('change', calculateDOBFromAge);
 $('age').addEventListener('blur', calculateDOBFromAge);
   $('patientForm').onsubmit=async e=>{
-    alert('Button ID: ' + e.submitter?.id);
   e.preventDefault();
 
   const wantsWhatsApp =
@@ -1266,25 +1265,27 @@ if (ix >= 0) {
       alert('ریکارڈ محفوظ ہوگیا، لیکن براؤزر نے WhatsApp ونڈو روک دی۔');
     } else {
       let phone=String(p.phone||'').replace(/\D/g,'');
-if(!phone.startsWith('92')||phone.length!==12){
-  waWindow.close();
-  alert('مریض کا درست پاکستانی موبائل نمبر درج کریں۔');
-} else {
-const message =
-  `السلام علیکم ${p.name}
 
-٭اعوان ہومیو پیتھک کلینک٭ پر اعتماد کا شکریہ۔
+      if(phone.startsWith('0')){
+        phone='92'+phone.substring(1);
+      }
 
-آپ کا پیشنٹ رجسٹریشن نمبر ${p.serial} ہے۔
+      if(!phone.startsWith('92')||phone.length!==12){
+        waWindow.close();
+        alert('مریض کا درست پاکستانی موبائل نمبر درج کریں۔');
+      } else {
+        const message=
+          `السلام علیکم ${name}
+٭اعوان ہومیو پیتھک کلینک٭ پر اعتماد کا شکریہ
+آپ کا پیشنٹ رجسٹریشن نمبر ${serial} ہے
+آئندہ رابطے کے لیے یہ نمبر محفوظ رکھیں شکریہ
+ہم آپ کو بہتر خدمات کی فراہمی کیلئے کوشاں
+اور آپ کی جلد صحت یابی کیلئے دعا گو ہیں `;
 
-آئندہ رابطے کے لیے یہ نمبر محفوظ رکھیں۔ شکریہ۔
 
-ہم آپ کو بہتر خدمات کی فراہمی کے لیے کوشاں ہیں
-اور آپ کی جلد صحت یابی کے لیے دعا گو ہیں۔`;
-
-waWindow.location.href =
-  'https://wa.me/' + phone + '?text=' + encodeURIComponent(message);   
-}
+        waWindow.location.href=
+          'https://wa.me/'+phone+'?text='+encodeURIComponent(message);
+      }
     }
   }
 
@@ -1357,17 +1358,13 @@ function openWhatsApp(phone,name,serial){
 
   name=decodeURIComponent(name);
 
- const message =
-  `السلام علیکم ${p.name}
-
-٭اعوان ہومیو پیتھک کلینک٭ پر اعتماد کا شکریہ۔
-
-آپ کا پیشنٹ رجسٹریشن نمبر ${p.serial} ہے۔
-
-آئندہ رابطے کے لیے یہ نمبر محفوظ رکھیں۔ شکریہ۔
-
-ہم آپ کو بہتر خدمات کی فراہمی کے لیے کوشاں ہیں
-اور آپ کی جلد صحت یابی کے لیے دعا گو ہیں۔`;
+  const message=
+    `السلام علیکم ${name}!
+اعوان ہومیو پیتھک کلینک پر اعتماد کرنے کا شکریہ۔
+آپ کا پیشنٹ رجسٹریشن نمبر ${serial} ہے۔
+آئندہ رابطے کے لیے یہ نمبر محفوظ رکھیں۔
+شکریہ
+اعوان ہومیو پیتھک کلینک`;
 
   window.open(
     'https://wa.me/'+phone+'?text='+encodeURIComponent(message),

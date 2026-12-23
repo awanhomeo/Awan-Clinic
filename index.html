@@ -1407,10 +1407,23 @@ async function loadFollowups() {
 
   records.sort((a, b) => a.date.localeCompare(b.date));
 
-  const dueToday = records.filter(x => x.date === today);
-  const overdue = records.filter(x => x.date < today);
-  const upcoming = records.filter(x => x.date > today);
+ const dueToday = records.filter(x => x.date === today);
 
+const overdue = records.filter(x => x.date < today);
+
+const todayDate = new Date(today + 'T00:00:00');
+const fiveDaysLater = new Date(todayDate);
+fiveDaysLater.setDate(fiveDaysLater.getDate() + 5);
+
+const endDate = [
+  fiveDaysLater.getFullYear(),
+  String(fiveDaysLater.getMonth() + 1).padStart(2, '0'),
+  String(fiveDaysLater.getDate()).padStart(2, '0')
+].join('-');
+
+const upcoming = records.filter(
+  x => x.date > today && x.date <= endDate
+);
   $('dueTodayCount').textContent = dueToday.length;
   $('overdueCount').textContent = overdue.length;
   $('upcomingCount').textContent = upcoming.length;

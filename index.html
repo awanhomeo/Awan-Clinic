@@ -1250,6 +1250,7 @@ if (ix >= 0) {
     photo,
     reports,
     visits,
+   createdAt: old?.createdAt || Date.now(),
     updatedAt:Date.now(),
     syncStatus:'pending'
   };

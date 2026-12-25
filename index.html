@@ -1298,14 +1298,46 @@ if (ix >= 0) {
 
 
 
+
 async function renderPatients(){
-  let q = ($('q')?.value || '').toLowerCase();
+  let q = ($('q')?.value || '').trim().toLowerCase();
   let ps = await all();
 
-  ps = ps.filter(p =>
-    [p.serial, p.name, p.address, p.phone]
-      .some(v => String(v || '').toLowerCase().includes(q))
-  ).sort((a,b) => a.serial - b.serial);
+  if (q) {
+    // سرچ کرنے پر تمام پرانے اور نئے مریض
+    ps = ps.filter(p =>
+      [p.serial, p.name, p.address, p.phone]
+        .some(v => String(v || '').toLowerCase().includes(q))
+    );
+  } else {
+    // سرچ خالی ہو تو صرف آج کے مریض
+    const now = new Date();
+    const today = [
+      now.getFullYear(),
+      String(now.getMonth() + 1).padStart(2, '0'),
+      String(now.getDate()).padStart(2, '0')
+    ].join('-');
+
+    ps = ps.filter(p => {
+      if (!p.createdAt) return false;
+
+      const d = new Date(Number(p.createdAt));
+      if (isNaN(d.getTime())) return false;
+
+      const patientDate = [
+        d.getFullYear(),
+        String(d.getMonth() + 1).padStart(2, '0'),
+        String(d.getDate()).padStart(2, '0')
+      ].join('-');
+
+      return patientDate === today;
+    });
+  }
+
+  // تازہ ترین مریض سب سے اوپر
+  ps.sort((a, b) =>
+    Number(b.createdAt || 0) - Number(a.createdAt || 0)
+  );
 
   const isUrdu = currentLanguage === 'ur';
 
@@ -1328,10 +1360,10 @@ async function renderPatients(){
             WhatsApp
           </button>
           <button
-  style="background:#dc2626;color:white;"
-  onclick="deletePatient('${p.id}')">
-  ${isUrdu ? 'حذف کریں' : 'Delete'}
-</button>
+            style="background:#dc2626;color:white;"
+            onclick="deletePatient('${p.id}')">
+            ${isUrdu ? 'حذف کریں' : 'Delete'}
+          </button>
         </div>
       </td>
     </tr>

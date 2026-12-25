@@ -657,7 +657,7 @@ function del(id) {
 // Smart suggestions are built from records already saved in this device's database.
 const smartSuggestionData = {
   name: [], age: [], phone: [], address: [], disease: [], notes: [],
-  mname: [], mpotency: [], mdose: []
+  mname: [], mquantity: [], mdose: []
 };
 
 function addUniqueSuggestion(list, value) {
@@ -696,7 +696,7 @@ async function refreshSmartSuggestions() {
       addUniqueSuggestion(smartSuggestionData.notes, visit.notes);
       (visit.medicines || []).forEach(medicine => {
         addUniqueSuggestion(smartSuggestionData.mname, medicine.name);
-        addUniqueSuggestion(smartSuggestionData.mpotency, medicine.potency);
+        addUniqueSuggestion(smartSuggestionData.mquantity, medicine.quantity);
         addUniqueSuggestion(smartSuggestionData.mdose, medicine.dose);
       });
     });
@@ -705,7 +705,7 @@ async function refreshSmartSuggestions() {
 
 function smartSuggestionKey(field) {
   if (field.id && smartSuggestionData[field.id]) return field.id;
-  for (const key of ['mname', 'mpotency', 'mdose']) {
+  for (const key of ['mname', 'mquantity', 'mdose']) {
     if (field.classList && field.classList.contains(key)) return key;
   }
   return null;
@@ -988,8 +988,8 @@ function addMedicine(data = {}) {
       class="mname">
 
     <input
-      placeholder="${isUrdu ? 'طاقت' : 'Potency'}"
-      class="mpotency">
+      placeholder="${isUrdu ? 'مقدار' : 'quantity'}"
+      class="mquantity">
 
     <input
       placeholder="${isUrdu ? 'خوراک' : 'Dosage'}"
@@ -1000,7 +1000,7 @@ function addMedicine(data = {}) {
   `;
 
   d.querySelector('.mname').value = data.name || '';
-  d.querySelector('.mpotency').value = data.potency || '';
+  d.querySelector('.mquantity').value = data.quantity || '';
   d.querySelector('.mdose').value = data.dose || '';
 
   $('medicines').append(d);
@@ -1190,10 +1190,10 @@ $('age').addEventListener('blur', calculateDOBFromAge);
   let meds=[...document.querySelectorAll('.medicine')]
     .map(d=>({
       name:d.querySelector('.mname').value,
-      potency:d.querySelector('.mpotency').value,
+      quantity:d.querySelector('.mquantity').value,
       dose:d.querySelector('.mdose').value
     }))
-    .filter(m=>m.name||m.potency||m.dose);
+    .filter(m=>m.name||m.quantity||m.dose);
 
   let photo=$('photo').files[0]
     ? await fileData($('photo').files[0])
@@ -1785,7 +1785,7 @@ show('detail');
             <b>${isUrdu ? 'ادویات' : 'Medicines'}:</b><br>
 
             ${medicines.length ? medicines.map(m =>
-              esc([m.name, m.potency, m.dose]
+              esc([m.name, m.quantity, m.dose]
                 .filter(Boolean).join(' — '))
             ).join('<br>') :
               (isUrdu ? 'کوئی دوا درج نہیں' : 'No medicines recorded')
@@ -1959,7 +1959,7 @@ function printCurrent() {
   const medicines = (v.medicines || []).map(m => `
     <tr>
       <td>${esc(m.name)}</td>
-      <td>${esc(m.potency)}</td>
+      <td>${esc(m.quantity)}</td>
       <td>${esc(m.dose)}</td>
     </tr>
   `).join('');
@@ -2102,7 +2102,7 @@ function printCurrent() {
       <table>
         <tr>
           <th>Medicine</th>
-          <th>Potency</th>
+          <th>quantity</th>
           <th>Dosage</th>
         </tr>
         ${medicines}

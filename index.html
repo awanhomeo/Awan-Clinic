@@ -443,6 +443,14 @@ table{width:100%;border-collapse:collapse}th,td{padding:10px;border-bottom:1px s
         <label data-en="Visit Date" data-ur="وزٹ کی تاریخ">Visit Date</label>
         <input id="visitDate" type="date" required>
       </div>
+      <div>
+  <label data-en="Checked By" data-ur="معائنہ کرنے والے ڈاکٹر">Checked By</label>
+  <select id="doctorName" required>
+    <option value="">Select Doctor</option>
+    <option value="Dr. Muhammad Aslam Faheem">Dr. Muhammad Aslam Faheem</option>
+    <option value="Dr. Haleema Aslam">Dr. Haleema Aslam</option>
+  </select>
+</div>
 
       <div>
         <label data-en="Total Fee" data-ur="کل فیس">Total Fee</label>
@@ -1212,9 +1220,10 @@ $('age').addEventListener('blur', calculateDOBFromAge);
   for(let f of $('reports').files)
     reports.push(await fileData(f));
 
-  let visit={
+ let visit={
     id:visitId,
     date:$('visitDate').value,
+    doctorName: $('doctorName').value,
     disease:formatDiseaseList($('disease').value),
     medicines:meds,
     followup:$('followup').value,
@@ -1778,6 +1787,10 @@ show('detail');
             ${isUrdu ? 'تاریخ' : 'Date'}:
             ${esc(v.date || '')}
           </b>
+          <p>
+  <b>${isUrdu ? 'معائنہ کرنے والے ڈاکٹر' : 'Checked By'}:</b>
+  ${esc(v.doctorName || (isUrdu ? 'درج نہیں' : 'Not recorded'))}
+</p>
           ${followupDate ? `
   <p>
     <b>${isUrdu ? 'اگلی ملاقات' : 'Follow-up Date'}:</b>

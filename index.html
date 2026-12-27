@@ -2117,6 +2117,7 @@ function printCurrent() {
       <p>Phone: ${esc(p.phone || '')}</p>
       <p>Address: ${esc(p.address)}</p>
       <p>Visit Date: <span dir="ltr" style="direction:ltr; unicode-bidi:embed;">${esc(formatDate(v.date))}</span></p>
+     <p>Checked By: ${esc(v.doctorName || 'Not recorded')}</p>
       <h3>Diagnosis / Case Details</h3>
       <p style="white-space:pre-line">${esc(v.disease)}</p>
 

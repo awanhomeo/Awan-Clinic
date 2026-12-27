@@ -21,14 +21,18 @@ table{width:100%;border-collapse:collapse}th,td{padding:10px;border-bottom:1px s
   overflow-x: auto;
   width: 100%;
 }
- /* Follow-up Patient Lists - Right Alignment */
-#dueTodayRows td,
-#overdueRows td,
-#upcomingRows td {
-  text-align: right !important;
-  direction: rtl;
+/* Follow-up Tables Right Alignment */
+#followups .tablewrap table {
+  direction: rtl !important;
+  width: 100%;
 }
 
+#followups .tablewrap th,
+#followups .tablewrap td {
+  text-align: right !important;
+  direction: rtl !important;
+}
+  
 #patientSearchTable {
   width: 100%;
   table-layout: auto;

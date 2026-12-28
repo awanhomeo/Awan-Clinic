@@ -444,6 +444,20 @@ table{width:100%;border-collapse:collapse}th,td{padding:10px;border-bottom:1px s
         <input id="visitDate" type="date" required>
       </div>
       <div>
+  <label data-en="Checked By" data-ur="معائنہ کرنے والے ڈاکٹر">
+    Checked By
+  </label>
+  <select id="doctorName" required>
+    <option value="">Select Doctor</option>
+    <option value="Dr. Muhammad Aslam Faheem">
+      Dr. Muhammad Aslam Faheem
+    </option>
+    <option value="Dr. Haleema Aslam">
+      Dr. Haleema Aslam
+    </option>
+  </select>
+</div>
+      <div>
   <label data-en="Checked By" data-ur="معائنہ کرنے والے ڈاکٹر">Checked By</label>
   <select id="doctorName" required>
     <option value="">Select Doctor</option>
@@ -1219,11 +1233,11 @@ $('age').addEventListener('blur', calculateDOBFromAge);
   let reports=old?.reports||[];
   for(let f of $('reports').files)
     reports.push(await fileData(f));
-alert("Selected Doctor: " + $('doctorName').value);
-let visit = {
-  id: visitId,
-  date: $('visitDate').value,
-  doctorName: $('doctorName').value.trim(),
+let visit={
+    id:visitId,
+    date:$('visitDate').value,
+    doctorName:$('doctorName').value,
+    disease:$('disease').value,  doctorName: $('doctorName').value.trim(),
   disease: formatDiseaseList($('disease').value),
   medicines: meds,
   followup: $('followup').value,

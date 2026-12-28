@@ -1220,21 +1220,21 @@ $('age').addEventListener('blur', calculateDOBFromAge);
   for(let f of $('reports').files)
     reports.push(await fileData(f));
 alert("Selected Doctor: " + $('doctorName').value);
- let visit={
-alert("Doctor selected: " + $('doctorName').value);
-   id:visitId,
-    date:$('visitDate').value,
-    doctorName: $('doctorName').value,
-    disease:formatDiseaseList($('disease').value),
-    medicines:meds,
-    followup:$('followup').value,
-    notes:$('notes').value,
-    totalFee:Number($('totalFee').value)||0,
-    paidAmount:Number($('paidAmount').value)||0,
-    remainingBalance:Number($('remainingBalance').value)||0,
-    updatedAt:Date.now()
-  };
+let visit = {
+  id: visitId,
+  date: $('visitDate').value,
+  doctorName: $('doctorName').value.trim(),
+  disease: formatDiseaseList($('disease').value),
+  medicines: meds,
+  followup: $('followup').value,
+  notes: $('notes').value,
+  totalFee: Number($('totalFee').value) || 0,
+  paidAmount: Number($('paidAmount').value) || 0,
+  remainingBalance: Number($('remainingBalance').value) || 0,
+  updatedAt: Date.now()
+};
 
+console.log("VISIT BEFORE SAVE:", JSON.stringify(visit));
  let visits = old?.visits || [];
 let ix = visits.findIndex(v => v.id === visitId);
 
@@ -1655,6 +1655,7 @@ async function editPatient(id, visitId = null) {
   let v = visitId ? p.visits.find(x => x.id === visitId) : null;
 
   $('visitId').value = v?.id || '';
+  $('doctorName').value = v?.doctorName || '';
   $('disease').value = formatDiseaseList(v?.disease || '');
   $('visitDate').value = toDateInputValue(v?.date) || new Date().toISOString().slice(0, 10);
 $('followup').value = toDateInputValue(v?.followup);  $('notes').value = v?.notes || '';
@@ -2550,12 +2551,16 @@ for (const cv of (cloud.visits || [])) {
  if (localVisitTime > cloudVisitTime) {
   localVisitIsNewer = true;
 } else if (cloudVisitTime >= localVisitTime) {
-   cv.totalFee = Number(cv.totalFee) || 0;
-    cv.paidAmount = Number(cv.paidAmount) || 0;
-    cv.remainingBalance = Number(cv.remainingBalance) || 0;
 
-    visits[index] = cv;
-  }
+   cv.doctorName =
+     cv.doctorName || localVisit.doctorName || '';
+
+   cv.totalFee = Number(cv.totalFee) || 0;
+   cv.paidAmount = Number(cv.paidAmount) || 0;
+   cv.remainingBalance = Number(cv.remainingBalance) || 0;
+
+   visits[index] = cv;
+ }
 
   if (historyChanged) {
     localVisitIsNewer = true;

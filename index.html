@@ -1219,7 +1219,7 @@ $('age').addEventListener('blur', calculateDOBFromAge);
   let reports=old?.reports||[];
   for(let f of $('reports').files)
     reports.push(await fileData(f));
-
+alert("Selected Doctor: " + $('doctorName').value);
  let visit={
     id:visitId,
     date:$('visitDate').value,

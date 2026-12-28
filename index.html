@@ -1221,7 +1221,8 @@ $('age').addEventListener('blur', calculateDOBFromAge);
     reports.push(await fileData(f));
 alert("Selected Doctor: " + $('doctorName').value);
  let visit={
-    id:visitId,
+alert("Doctor selected: " + $('doctorName').value);
+   id:visitId,
     date:$('visitDate').value,
     doctorName: $('doctorName').value,
     disease:formatDiseaseList($('disease').value),

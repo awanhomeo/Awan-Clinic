@@ -2271,7 +2271,10 @@ async function testCloudConnection() {
 
   try {
     const localPatients = await all();
-
+console.log("LOCAL VISITS:", JSON.stringify(localPatients.map(p => ({
+  name: p.name,
+  visits: p.visits
+}))));
     const patients = localPatients.map(p => ({
       id: p.id,
       serial: p.serial,

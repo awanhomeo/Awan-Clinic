@@ -1234,6 +1234,7 @@ $('age').addEventListener('blur', calculateDOBFromAge);
   for(let f of $('reports').files)
     reports.push(await fileData(f));
 
+
 let visit = {
   id: visitId,
   date: $('visitDate').value,
@@ -1252,8 +1253,6 @@ let visit = {
 
   updatedAt: Date.now()
 };
-
-console.log("VISIT BEFORE SAVE:", JSON.stringify(visit));
 
 console.log("VISIT BEFORE SAVE:", JSON.stringify(visit));
  let visits = old?.visits || [];

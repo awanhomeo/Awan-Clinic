@@ -1233,20 +1233,27 @@ $('age').addEventListener('blur', calculateDOBFromAge);
   let reports=old?.reports||[];
   for(let f of $('reports').files)
     reports.push(await fileData(f));
-let visit={
-    id:visitId,
-    date:$('visitDate').value,
-    doctorName:$('doctorName').value,
-    disease:$('disease').value,  doctorName: $('doctorName').value.trim(),
+
+let visit = {
+  id: visitId,
+  date: $('visitDate').value,
+
+  // منتخب ڈاکٹر کا نام
+  doctorName: String($('doctorName').value || '').trim(),
+
   disease: formatDiseaseList($('disease').value),
   medicines: meds,
   followup: $('followup').value,
   notes: $('notes').value,
+
   totalFee: Number($('totalFee').value) || 0,
   paidAmount: Number($('paidAmount').value) || 0,
   remainingBalance: Number($('remainingBalance').value) || 0,
+
   updatedAt: Date.now()
 };
+
+console.log("VISIT BEFORE SAVE:", JSON.stringify(visit));
 
 console.log("VISIT BEFORE SAVE:", JSON.stringify(visit));
  let visits = old?.visits || [];

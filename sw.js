@@ -1,4 +1,4 @@
-const CACHE_NAME = 'awan-clinic-v20';
+const CACHE_NAME = 'awan-clinic-v21';
 const FILES = [
   './',
   './index.html',

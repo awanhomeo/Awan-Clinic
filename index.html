@@ -177,6 +177,14 @@ table{width:100%;border-collapse:collapse}th,td{padding:10px;border-bottom:1px s
 <!-- Dashboard -->
 <section id="dashboard" class="panel">
   <h2 data-en="Dashboard" data-ur="ڈیش بورڈ">Dashboard</h2>
+  <button
+  class="secondary"
+  type="button"
+  onclick="toggleFinancialDetails()"
+  data-en="Show / Hide Financial Details"
+  data-ur="مالی تفصیلات دکھائیں / چھپائیں">
+  Show / Hide Financial Details
+</button>
 
   <div class="dashboard-grid">
 
@@ -200,26 +208,31 @@ table{width:100%;border-collapse:collapse}th,td{padding:10px;border-bottom:1px s
       <h2 id="todayVisits">0</h2>
     </div>
 
-    <div class="dashboard-card">
-      <h3 data-en="Today's Collection" data-ur="آج کی وصولی">Today's Collection</h3>
-      <h2 id="todayIncome">0</h2>
-    </div>
+    <div id="financialDetails"
+     class="dashboard-grid"
+     style="display:none; grid-column:1/-1;">
 
-    <div class="dashboard-card">
-      <h3 data-en="Monthly Collection" data-ur="ماہانہ وصولی">Monthly Collection</h3>
-      <h2 id="monthlyIncome">0</h2>
-    </div>
+  <div class="dashboard-card">
+    <h3 data-en="Today's Collection" data-ur="آج کی وصولی">Today's Collection</h3>
+    <h2 id="todayIncome">0</h2>
+  </div>
 
-    <div class="dashboard-card">
-      <h3 data-en="Total Received" data-ur="کل وصول شدہ رقم">Total Received</h3>
-      <h2 id="totalReceived">0</h2>
-    </div>
+  <div class="dashboard-card">
+    <h3 data-en="Monthly Collection" data-ur="ماہانہ وصولی">Monthly Collection</h3>
+    <h2 id="monthlyIncome">0</h2>
+  </div>
 
-    <div class="dashboard-card">
-      <h3 data-en="Total Outstanding" data-ur="کل بقایا رقم">Total Outstanding</h3>
-      <h2 id="totalOutstanding">0</h2>
-    </div>
+  <div class="dashboard-card">
+    <h3 data-en="Total Received" data-ur="کل وصول شدہ رقم">Total Received</h3>
+    <h2 id="totalReceived">0</h2>
+  </div>
 
+  <div class="dashboard-card">
+    <h3 data-en="Total Outstanding" data-ur="کل بقایا رقم">Total Outstanding</h3>
+    <h2 id="totalOutstanding">0</h2>
+  </div>
+
+</div>
   </div>
   
 <h3 data-en="Patients with Outstanding Balance"
@@ -2814,7 +2827,14 @@ setInterval(() => {
 
   return value;
 }
+function toggleFinancialDetails() {
+  const box = document.getElementById('financialDetails');
 
+  if (!box) return;
+
+  box.style.display =
+    box.style.display === 'none' ? 'grid' : 'none';
+}
 </script>
 </body>
 </html>

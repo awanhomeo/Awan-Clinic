@@ -1726,10 +1726,10 @@ show('detail');
           ${isUrdu ? 'نئی وزٹ' : 'New Visit'}
         </button>
 
-        <button class="gold" onclick="openPrint('${id}')">
-          ${isUrdu ? 'پرنٹ تیار کریں' : 'Prepare Prescription'}
-        </button>
-      </div>
+       <button class="gold"
+  onclick="openPrint('${id}','${visits[0]?.id || ''}')">
+  ${isUrdu ? 'پرنٹ تیار کریں' : 'Prepare Prescription'}
+</button>      </div>
     </div>
 
     <h3>${isUrdu ? 'مریض کی تفصیلات' : 'Patient Information'}</h3>

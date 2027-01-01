@@ -545,116 +545,45 @@ hr {
   }
 }
 </style>
-        @page {
-          size: 175mm 230mm;
-          margin: 10mm;
-        }
-        body {
-          font-family: Arial, sans-serif;
-          color: #173b34;
-          font-size: 14px;
-          direction: ltr;
-          text-align: left;
-        }
-        h2, h3, p {
-          text-align: left;
-        }
-        table {
-          width: 100%;
-          border-collapse: collapse;
-          direction: ltr;
-        }
-        th, td {
-          border: 1px solid #aaa;
-          padding: 8px;
-          text-align: left;
-        }
-        th {
-          background: #edf3f0;
-        }
-   /* Patient Search Table Alignment */
-
-#patientSearchTable {
-  width: 100%;
-  table-layout: auto;
-  direction: ltr;
-  border-collapse: collapse;
-}
-
-#patientSearchTable th,
-#patientSearchTable td {
-  text-align: left;
-  vertical-align: middle;
-  padding: 8px 6px;
-}
-
-#patientSearchTable th:nth-child(2),
-#patientSearchTable td:nth-child(2) {
-  text-align: left;
-  white-space: normal;
-  min-width: 150px;
-}
-#patientSearchTable th:nth-child(1),
-#patientSearchTable td:nth-child(1) {
-  width: 65px;
-  text-align: center;
-}
-
-#patientSearchTable th:nth-child(2),
-#patientSearchTable td:nth-child(2) {
-  width: 180px;
-  text-align: left !important;
-  padding-left: 12px;
-}
-
-#patientSearchTable th:nth-child(3),
-#patientSearchTable td:nth-child(3) {
-  width: 100px;
-}
-/* Patient Search Final Layout */
-
-#patientSearchTable {
-  width: 100%;
-  table-layout: auto;
-  border-collapse: collapse;
-  direction: ltr;
-}
-
-#patientSearchTable th,
-#patientSearchTable td {
-  padding: 9px 8px;
-  vertical-align: middle;
-}
-
-#patientSearchTable .serial-cell {
-  width: 55px;
-  min-width: 55px;
-  text-align: center;
-  white-space: nowrap;
-}
-
-#patientSearchTable .name-cell {
-  text-align: left !important;
-  min-width: 170px;
-  padding-left: 12px;
-}
-
-#patientSearchTable .age-cell {
-  min-width: 95px;
-}
-
-#patientSearchTable .patient-actions {
-  display: flex;
-  gap: 8px;
-  flex-wrap: wrap;
-  align-items: center;
-}
-
-#patientSearchTable .patient-actions button {
-  white-space: nowrap;
-  margin: 2px;
-}</style>
     </head>
+    <body>
+      <h2>${head}</h2>
+      <hr>
+      <h3>${esc(p.name)} · Patient No. ${esc(p.serial)}</h3>
+      <p>Age: ${esc(p.age)} | Gender: ${esc(p.gender)}</p>
+      <p>Phone: ${esc(p.phone || '')}</p>
+      <p>Address: ${esc(p.address)}</p>
+      <p>Visit Date: <span dir="ltr" style="direction:ltr; unicode-bidi:embed;">${esc(formatDate(v.date))}</span></p>
+      <p>Checked By: ${esc(v.doctorName || 'Not recorded')}</p>
+      <h3>Diagnosis / Case Details</h3>
+      <p style="white-space:pre-line">${esc(v.disease)}</p>
+
+      <h3>Prescribed Medicines</h3>
+      <table>
+        <tr>
+          <th>Medicine</th>
+          <th>Quantity</th>
+          <th>Dosage</th>
+        </tr>
+        ${medicines}
+      </table>
+
+      <h3>Additional Instructions</h3>
+      <p>${ad}</p>
+
+      <h3>Dietary Advice</h3>
+      <p>${diet}</p>
+
+      <p>${esc(v.notes || '')}</p>
+      <br>
+      <p>Doctor's Signature: __________________</p>
+
+      <script>
+        window.onload = () => window.print();
+      <\/script>
+    </body>
+    </html>
+  `);    </head>
     <body>
       <h2>${head}</h2>
       <hr>

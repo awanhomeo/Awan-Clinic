@@ -2832,9 +2832,11 @@ function toggleFinancialDetails() {
 
   if (!box) return;
 
-  box.style.display =
-    box.style.display === 'none' ? 'grid' : 'none';
+  const isHidden = getComputedStyle(box).display === 'none';
+
+  box.style.display = isHidden ? 'grid' : 'none';
 }
-</script>
+
+window.toggleFinancialDetails = toggleFinancialDetails;</script>
 </body>
 </html>

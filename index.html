@@ -4,236 +4,23 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#123b35"><link rel="manifest" href="manifest.json">
 <title>اعوان ہومیوپیتھک کلینک | Patient Manager</title>
-
 <style>
-:root {
-  --green: #123b35;
-  --green-light: #155e50;
-  --gold: #c59b4b;
-  --bg: #f2f6f4;
-  --line: #dce5e1;
-  --text: #172b27;
-  --muted: #63756e;
-  --white: #ffffff;
-  --shadow: 0 5px 18px rgba(18, 59, 53, 0.07);
-}
-
-* {
-  box-sizing: border-box;
-}
-
-html {
-  scroll-behavior: smooth;
-}
-
-body {
-  margin: 0;
-  background: var(--bg);
-  font-family: Arial, "Noto Nastaliq Urdu", sans-serif;
-  color: var(--text);
-  line-height: 1.6;
-}
-
-/* Header */
-header {
-  background: linear-gradient(135deg, #123b35, #1c5b4e);
-  color: white;
-  padding: 20px 5%;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 14px;
-  flex-wrap: wrap;
-  box-shadow: 0 4px 14px rgba(0,0,0,0.12);
-}
-
-header h1 {
-  margin: 0;
-  font-size: 25px;
-  letter-spacing: 0.4px;
-}
-
-header small {
-  color: #e6d5ae;
-  font-size: 13px;
-}
-
-#status {
-  font-size: 13px;
-  color: #f4e4bd;
-}
-
-/* Main Layout */
-main {
-  width: 100%;
-  max-width: 1250px;
-  margin: 24px auto;
-  padding: 0 18px;
-}
-
-/* Navigation */
-.tabs {
-  display: flex;
-  gap: 9px;
-  flex-wrap: wrap;
-  margin-bottom: 18px;
-  padding: 12px;
-  background: white;
-  border: 1px solid var(--line);
-  border-radius: 14px;
-  box-shadow: var(--shadow);
-}
-
-/* Buttons */
-button,
-.btn {
-  border: 0;
-  border-radius: 9px;
-  padding: 11px 16px;
-  background: var(--green);
-  color: white;
-  cursor: pointer;
-  font-size: 14px;
-  font-weight: 600;
-  font-family: inherit;
-  transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
-}
-
-button:hover,
-.btn:hover {
-  background: #1b594d;
-  box-shadow: 0 3px 9px rgba(18,59,53,0.15);
-  transform: translateY(-1px);
-}
-
-button.secondary {
-  background: #e7efeb;
-  color: #173b34;
-}
-
-button.secondary:hover {
-  background: #d5e5dd;
-}
-
-button.gold {
-  background: var(--gold);
-  color: #172b27;
-}
-
-button.gold:hover {
-  background: #d3ad69;
-}
-
-/* Panels */
-.panel {
-  background: var(--white);
-  border: 1px solid var(--line);
-  border-radius: 16px;
-  padding: 22px;
-  margin-bottom: 18px;
-  box-shadow: var(--shadow);
-}
-
-.panel h2 {
-  margin-top: 0;
-  color: var(--green);
-  font-size: 22px;
-}
-
-.panel h3 {
-  color: var(--green);
-}
-
-/* Form Grid */
-.grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 16px;
-}
-
-.full {
-  grid-column: 1 / -1;
-}
-
-label {
-  display: block;
-  font-weight: 600;
-  font-size: 14px;
-  margin-bottom: 6px;
-  color: #29463e;
-}
-
-input,
-select,
-textarea {
-  width: 100%;
-  padding: 12px 13px;
-  border: 1px solid #cbd8d2;
-  border-radius: 9px;
-  font: inherit;
-  font-size: 14px;
-  background: white;
-  color: var(--text);
-  outline: none;
-  transition: border 0.2s, box-shadow 0.2s;
-}
-
-input:focus,
-select:focus,
-textarea:focus {
-  border-color: var(--green-light);
-  box-shadow: 0 0 0 3px rgba(21,94,80,0.10);
-}
-
-textarea {
-  min-height: 90px;
-  resize: vertical;
-}
-
-input[type="file"] {
-  padding: 9px;
-}
-
-input[type="date"] {
-  direction: ltr;
-  text-align: left;
-}
-
-/* Tables */
+:root{--green:#123b35;--gold:#c59b4b;--bg:#f3f6f5;--line:#dce5e1}*{box-sizing:border-box}
+body{margin:0;background:var(--bg);font-family:Arial,"Noto Nastaliq Urdu",sans-serif;color:#172b27}
+header{background:var(--green);color:white;padding:18px 5%;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+header h1{margin:0;font-size:23px}header small{color:#e6d5ae}
+main{max-width:1200px;margin:20px auto;padding:0 14px}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:15px}
+button,.btn{border:0;border-radius:8px;padding:10px 15px;background:var(--green);color:white;cursor:pointer;font-size:14px}
+button.secondary{background:#e4ece8;color:#173b34}button.gold{background:var(--gold);color:#172b27}
+.panel{background:white;border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:16px;box-shadow:0 3px 12px #173b3409}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+label{display:block;font-weight:600;font-size:14px;margin-bottom:5px}input,select,textarea{width:100%;padding:11px;border:1px solid #cbd8d2;border-radius:8px;font:inherit;background:white}
+textarea{min-height:85px;resize:vertical}.full{grid-column:1/-1}.muted{color:#63756e;font-size:13px}
+table{width:100%;border-collapse:collapse}th,td{padding:10px;border-bottom:1px solid var(--line);text-align:right;vertical-align:top}th{background:#edf3f0}
 .tablewrap {
   overflow-x: auto;
   width: 100%;
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  margin: 12px 0 18px;
 }
-
-table {
-  width: 100%;
-  border-collapse: collapse;
-  background: white;
-}
-
-th,
-td {
-  padding: 12px 10px;
-  border-bottom: 1px solid var(--line);
-  text-align: right;
-  vertical-align: middle;
-  font-size: 14px;
-}
-
-th {
-  background: #edf3f0;
-  color: var(--green);
-  font-weight: 700;
-  white-space: nowrap;
-}
-
-tbody tr:hover {
-  background: #f7faf8;
-}
-
 /* Follow-up Tables - English Alignment */
 #followups .tablewrap table {
   direction: ltr !important;
@@ -243,9 +30,7 @@ tbody tr:hover {
 #followups .tablewrap td {
   direction: ltr !important;
   text-align: left !important;
-}
-
-/* Patient Search Table */
+}  
 #patientSearchTable {
   width: 100%;
   table-layout: auto;
@@ -255,7 +40,7 @@ tbody tr:hover {
 
 #patientSearchTable th,
 #patientSearchTable td {
-  padding: 10px 8px;
+  padding: 9px 8px;
   vertical-align: middle;
 }
 
@@ -278,103 +63,49 @@ tbody tr:hover {
 
 #patientSearchTable .actions {
   display: flex;
-  gap: 7px;
+  gap: 8px;
   flex-wrap: nowrap;
   align-items: center;
 }
 
 #patientSearchTable .actions button {
   white-space: nowrap;
-  font-size: 12px;
-  padding: 8px 10px;
 }
 
-/* General Elements */
-.hidden {
-  display: none !important;
-}
-
-.actions {
-  display: flex;
-  gap: 9px;
-  flex-wrap: wrap;
-  align-items: center;
-}
-
-.medicine {
-  display: grid;
-  grid-template-columns: 1fr 1fr 1fr auto;
-  gap: 9px;
-  margin: 10px 0;
-  padding: 12px;
-  background: #f7faf8;
-  border: 1px solid var(--line);
-  border-radius: 10px;
-}
-
-.cardtitle {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 12px;
-  flex-wrap: wrap;
-  margin-bottom: 15px;
-}
-
-.muted {
-  color: var(--muted);
-  font-size: 13px;
-}
-
-.pill {
-  display: inline-block;
-  background: #e8f1ec;
-  color: var(--green);
-  padding: 5px 10px;
-  border-radius: 20px;
-  font-size: 12px;
-  font-weight: 600;
-}
-
-/* Dashboard Cards */
+.hidden{display:none!important}
+.actions{display:flex;gap:8px;flex-wrap:wrap}.medicine{display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:8px;margin:8px 0}
+.cardtitle{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+#status{font-size:13px;color:#e8d9b5}.pill{background:#e8f1ec;padding:4px 8px;border-radius:20px;font-size:12px}
+@media(max-width:600px){header h1{font-size:19px}.medicine{grid-template-columns:1fr}.panel{padding:13px}}
+@media print{header,.tabs,.no-print{display:none!important}body{background:white}.panel{border:0;box-shadow:none}main{max-width:none;margin:0;padding:0}}
 .dashboard-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 14px;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
   margin-top: 20px;
 }
 
 .dashboard-card {
-  background: linear-gradient(135deg, #155e50, #1b7562);
+  background: #155e50;
   color: white;
-  padding: 20px 14px;
-  border-radius: 14px;
+  padding: 18px;
+  border-radius: 12px;
   text-align: center;
-  box-shadow: 0 4px 12px rgba(0,0,0,0.10);
-  transition: transform 0.2s;
-}
-
-.dashboard-card:hover {
-  transform: translateY(-2px);
+  box-shadow: 0 3px 8px rgba(0,0,0,0.12);
 }
 
 .dashboard-card h3 {
-  color: white;
-  font-size: 15px;
-  margin: 4px 0 12px;
+  font-size: 16px;
+  margin: 5px 0 12px;
 }
 
 .dashboard-card h2 {
-  color: #ffffff;
-  font-size: 29px;
+  font-size: 28px;
   margin: 0;
 }
 
 /* Smart Auto-Suggestions */
-.smart-suggest-host {
-  position: relative;
-}
-
+.smart-suggest-host { position: relative; }
 .smart-suggestions {
   position: absolute;
   top: calc(100% + 3px);
@@ -385,11 +116,10 @@ tbody tr:hover {
   overflow-y: auto;
   background: #fff;
   border: 1px solid #b9cbc3;
-  border-radius: 9px;
+  border-radius: 8px;
   box-shadow: 0 5px 16px #173b3422;
   text-align: left;
 }
-
 .smart-suggestion-item {
   display: block;
   width: 100%;
@@ -402,188 +132,2005 @@ tbody tr:hover {
   cursor: pointer;
   white-space: normal;
 }
-
-.smart-suggestion-item + .smart-suggestion-item {
-  border-top: 1px solid #edf2ef;
+.smart-suggestion-item + .smart-suggestion-item { border-top: 1px solid #edf2ef; }
+.smart-suggestion-item:hover, .smart-suggestion-item:focus {
+ background: #eaf2ee;
 }
-
-.smart-suggestion-item:hover,
-.smart-suggestion-item:focus {
-  background: #eaf2ee;
-}
-
-.smart-suggestion-item.active {
+  .smart-suggestion-item.active {
   background: #d5e8df;
   outline: 2px solid #155e50;
 }
 
-/* Horizontal Rules */
-hr {
-  border: 0;
-  border-top: 1px solid var(--line);
-  margin: 22px 0;
-}
-
-/* Mobile Responsive */
-@media (max-width: 700px) {
-  header {
-    padding: 16px;
-  }
-
-  header h1 {
-    font-size: 20px;
-  }
-
-  main {
-    margin: 14px auto;
-    padding: 0 10px;
-  }
-
-  .tabs {
-    gap: 7px;
-    padding: 9px;
-  }
-
-  .tabs button {
-    flex: 1 1 auto;
-    padding: 10px 11px;
-    font-size: 13px;
-  }
-
-  .panel {
-    padding: 15px;
-    border-radius: 12px;
-  }
-
-  .grid {
-    grid-template-columns: 1fr;
-    gap: 13px;
-  }
-
-  .medicine {
-    grid-template-columns: 1fr;
-  }
-
-  .dashboard-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 9px;
-  }
-
-  .dashboard-card {
-    padding: 15px 8px;
-  }
-
-  .dashboard-card h3 {
-    font-size: 13px;
-  }
-
-  .dashboard-card h2 {
-    font-size: 23px;
-  }
-
-  .actions button {
-    flex: 1 1 auto;
-  }
-
-  .cardtitle {
-    align-items: stretch;
-  }
-
-  .cardtitle input {
-    max-width: 100% !important;
-  }
-
-  th,
-  td {
-    padding: 9px 7px;
-    font-size: 13px;
-  }
-}
-
-/* Small Phones */
-@media (max-width: 380px) {
-  header h1 {
-    font-size: 17px;
-  }
-
-  .dashboard-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .panel {
-    padding: 12px;
-  }
-
-  button,
-  .btn {
-    padding: 9px 11px;
-    font-size: 13px;
-  }
-}
-
-/* Print */
-@media print {
-  header,
-  .tabs,
-  .no-print {
-    display: none !important;
-  }
-
-  body {
-    background: white;
-  }
-
-  .panel {
-    border: 0;
-    box-shadow: none;
-  }
-
-  main {
-    max-width: none;
-    margin: 0;
-    padding: 0;
-  }
-}
 </style>
-    </head>
-    <body>
-      <h2>${head}</h2>
-      <hr>
-      <h3>${esc(p.name)} · Patient No. ${esc(p.serial)}</h3>
-      <p>Age: ${esc(p.age)} | Gender: ${esc(p.gender)}</p>
-      <p>Phone: ${esc(p.phone || '')}</p>
-      <p>Address: ${esc(p.address)}</p>
-      <p>Visit Date: <span dir="ltr" style="direction:ltr; unicode-bidi:embed;">${esc(formatDate(v.date))}</span></p>
-      <p>Checked By: ${esc(v.doctorName || 'Not recorded')}</p>
-      <h3>Diagnosis / Case Details</h3>
-      <p style="white-space:pre-line">${esc(v.disease)}</p>
+<script src="https://accounts.google.com/gsi/client" async defer></script>
+</head>
+<body>
+<header>
+  <div>
+    <h1>AWAN HOMOEOPATHIC CLINIC</h1>
+    <small>اعوان ہومیوپیتھک کلینک · Patient Management System</small>
+  </div>
+  <div style="display:flex;align-items:center;gap:10px;">
+    <button id="languageToggle" onclick="toggleLanguage()">اردو</button>
+    <div id="status">Offline Data Saved</div>
+  </div>
+</header>
+<main>
 
-      <h3>Prescribed Medicines</h3>
-      <table>
+<div class="tabs no-print">
+  <button class="gold" onclick="show('dashboard')"
+  data-en="⌂ Home" data-ur="⌂ ہوم">⌂ Home</button>
+ <button onclick="show('form'); document.getElementById('name').focus();"
+    data-en="New Patient" data-ur="نیا مریض">New Patient</button>
+  <button class="secondary" onclick="show('search')"
+    data-en="Search Patients" data-ur="مریض تلاش کریں">Search Patients</button>
+
+  <button class="secondary" onclick="show('settings')"
+    data-en="Sync & Settings" data-ur="سنک اور سیٹنگز">Sync & Settings</button>
+
+  <button class="secondary" onclick="show('dashboard')"
+    data-en="Dashboard" data-ur="ڈیش بورڈ">Dashboard</button>
+
+  <button class="secondary" onclick="show('followups')"
+    data-en="Follow-up Patients" data-ur="فالو اَپ مریض">Follow-up Patients</button>
+</div>
+<!-- Dashboard -->
+<section id="dashboard" class="panel">
+  <h2 data-en="Dashboard" data-ur="ڈیش بورڈ">Dashboard</h2>
+  <button
+  class="secondary"
+  type="button"
+  onclick="toggleFinancialDetails()"
+  data-en="Show / Hide Financial Details"
+  data-ur="مالی تفصیلات دکھائیں / چھپائیں">
+  Show / Hide Financial Details
+</button>
+
+  <div class="dashboard-grid">
+
+    <div class="dashboard-card">
+      <h3 data-en="Total Patients" data-ur="کل مریض">Total Patients</h3>
+      <h2 id="totalPatients">0</h2>
+    </div>
+
+    <div class="dashboard-card">
+      <h3 data-en="Today's Patients" data-ur="آج کے مریض">Today's Patients</h3>
+      <h2 id="todayPatients">0</h2>
+    </div>
+
+    <div class="dashboard-card">
+      <h3 data-en="Total Visits" data-ur="کل وزٹس">Total Visits</h3>
+      <h2 id="totalVisits">0</h2>
+    </div>
+
+    <div class="dashboard-card">
+      <h3 data-en="Today's Visits" data-ur="آج کی وزٹس">Today's Visits</h3>
+      <h2 id="todayVisits">0</h2>
+    </div>
+
+    <div id="financialDetails"
+     class="dashboard-grid"
+     style="display:none; grid-column:1/-1;">
+
+  <div class="dashboard-card">
+    <h3 data-en="Today's Collection" data-ur="آج کی وصولی">Today's Collection</h3>
+    <h2 id="todayIncome">0</h2>
+  </div>
+
+  <div class="dashboard-card">
+    <h3 data-en="Monthly Collection" data-ur="ماہانہ وصولی">Monthly Collection</h3>
+    <h2 id="monthlyIncome">0</h2>
+  </div>
+
+  <div class="dashboard-card">
+    <h3 data-en="Total Received" data-ur="کل وصول شدہ رقم">Total Received</h3>
+    <h2 id="totalReceived">0</h2>
+  </div>
+
+  <div class="dashboard-card">
+    <h3 data-en="Total Outstanding" data-ur="کل بقایا رقم">Total Outstanding</h3>
+    <h2 id="totalOutstanding">0</h2>
+  </div>
+
+
+  
+<h3 data-en="Patients with Outstanding Balance"
+    data-ur="بقایا رقم والے مریض">
+  Patients with Outstanding Balance
+</h3>
+
+<div class="tablewrap">
+  <table>
+    <thead>
+      <tr>
+        <th>سیریل نمبر</th>
+        <th>مریض کا نام</th>
+        <th>فون نمبر</th>
+        <th>بقایا رقم</th>
+        <th>تفصیل</th>
+      </tr>
+    </thead>
+    <tbody id="outstandingPatientRows">
+      <tr><td colspan="5">Loading...</td></tr>
+    </tbody>
+  </table>
+</div>
+    </div>
+  </div>
+</section>
+
+ 
+<section id="followups" class="panel hidden">
+
+  <h2 data-en="Follow-up Patients" data-ur="فالو اَپ مریض">
+    Follow-up Patients
+  </h2>
+
+  <div class="dashboard-grid">
+
+    <div class="dashboard-card">
+      <h3 data-en="Due Today" data-ur="آج کے فالو اَپ">Due Today</h3>
+      <h2 id="dueTodayCount">0</h2>
+    </div>
+
+    <div class="dashboard-card">
+      <h3 data-en="Overdue" data-ur="گزشتہ تاریخ والے">Overdue</h3>
+      <h2 id="overdueCount">0</h2>
+    </div>
+
+    <div class="dashboard-card">
+      <h3 data-en="Upcoming" data-ur="آنے والے فالو اَپ">Upcoming</h3>
+      <h2 id="upcomingCount">0</h2>
+    </div>
+
+  </div>
+
+  <h3 data-en="Due Today" data-ur="آج کے فالو اَپ">Due Today</h3>
+  <div class="tablewrap">
+    <table>
+      <thead>
         <tr>
-          <th>Medicine</th>
-          <th>Quantity</th>
-          <th>Dosage</th>
+          <th data-en="Serial No." data-ur="نمبر">Serial No.</th>
+          <th data-en="Patient Name" data-ur="مریض کا نام">Patient Name</th>
+          <th data-en="Mobile" data-ur="موبائل">Mobile</th>
+          <th data-en="Follow-up Date" data-ur="فالو اَپ تاریخ">Follow-up Date</th>
+          <th data-en="Actions" data-ur="عمل">Actions</th>
         </tr>
-        ${medicines}
-      </table>
+      </thead>
+      <tbody id="dueTodayRows">
+        <tr><td colspan="5">Loading...</td></tr>
+      </tbody>
+    </table>
+  </div>
 
-      <h3>Additional Instructions</h3>
-      <p>${ad}</p>
+  <h3 data-en="Overdue Follow-ups" data-ur="گزرے ہوئے فالو اَپ">Overdue Follow-ups</h3>
+  <div class="tablewrap">
+    <table>
+      <thead>
+        <tr>
+          <th data-en="Serial No." data-ur="نمبر">Serial No.</th>
+          <th data-en="Patient Name" data-ur="مریض کا نام">Patient Name</th>
+          <th data-en="Mobile" data-ur="موبائل">Mobile</th>
+          <th data-en="Follow-up Date" data-ur="فالو اَپ تاریخ">Follow-up Date</th>
+          <th data-en="Actions" data-ur="عمل">Actions</th>
+        </tr>
+      </thead>
+      <tbody id="overdueRows">
+        <tr><td colspan="5">Loading...</td></tr>
+      </tbody>
+    </table>
+  </div>
 
-      <h3>Dietary Advice</h3>
-      <p>${diet}</p>
+  <h3 data-en="Upcoming Follow-ups" data-ur="آنے والے فالو اَپ">Upcoming Follow-ups</h3>
+  <div class="tablewrap">
+    <table>
+      <thead>
+        <tr>
+          <th data-en="Serial No." data-ur="نمبر">Serial No.</th>
+          <th data-en="Patient Name" data-ur="مریض کا نام">Patient Name</th>
+          <th data-en="Mobile" data-ur="موبائل">Mobile</th>
+          <th data-en="Follow-up Date" data-ur="فالو اَپ تاریخ">Follow-up Date</th>
+          <th data-en="Actions" data-ur="عمل">Actions</th>
+        </tr>
+      </thead>
+      <tbody id="upcomingRows">
+        <tr><td colspan="5">Loading...</td></tr>
+      </tbody>
+    </table>
+  </div>
 
-      <p>${esc(v.notes || '')}</p>
-      <br>
-      <p>Doctor's Signature: __________________</p>
+  <button class="secondary"
+    onclick="show('search')"
+    data-en="Back to Patient List"
+    data-ur="واپس مریضوں کی فہرست">
+    Back to Patient List
+  </button>
 
-      <script>
-        window.onload = () => window.print();
-      <\/script>
-    </body>
-    </html>
-  `);    </head>
+</section>
+
+
+<section id="form" class="panel">
+
+  <div class="cardtitle">
+    <h2 id="formTitle"
+      data-en="Add New Patient"
+      data-ur="نیا مریض درج کریں">
+      Add New Patient
+    </h2>
+
+    <span class="pill" id="serialLabel"
+      data-en="New Serial Number (Automatic)"
+      data-ur="نیا سیریل نمبر خودکار">
+      New Serial Number (Automatic)
+    </span>
+  </div>
+
+  <form id="patientForm">
+
+    <input type="hidden" id="patientId">
+    <input type="hidden" id="visitId">
+
+    <div class="grid">
+
+      <div>
+        <label data-en="Patient Name *" data-ur="مریض کا نام *">Patient Name *</label>
+       <input id="name" required
+       onfocus="this.select()"
+       autocomplete="name">
+      </div>
+
+
+      <div>
+        <label data-en="Age *" data-ur="عمر *">Age *</label>
+        <input id="age" required type="text" placeholder="e.g. 26 years">
+      </div>
+
+
+<div>
+  <label data-en="Date of Birth" data-ur="تاریخ پیدائش">Date of Birth</label>
+  <input id="dob" type="date">
+</div>
+
+<div>
+  <label data-en="Gender *" data-ur="جنس *">Gender *</label>
+  <select id="gender" required>
+    <option value="" data-en="Select" data-ur="منتخب کریں">Select</option>
+    <option value="Male" data-en="Male" data-ur="مرد">Male</option>
+    <option value="Female" data-en="Female" data-ur="عورت">Female</option>
+    <option value="Other" data-en="Other" data-ur="دیگر">Other</option>
+  </select>
+</div>
+        <div>
+        <label data-en="Phone Number" data-ur="فون نمبر">Phone Number</label>
+        <input id="phone" inputmode="tel">
+      </div>
+
+      <div class="full">
+        <label data-en="Address *" data-ur="ایڈریس *">Address *</label>
+        <textarea id="address" required></textarea>
+      </div>
+
+      <div class="full">
+        <label data-en="Case Details *" data-ur="بیماری کی تفصیل *">Case Details *</label>
+        <textarea id="disease" required></textarea>
+      </div>
+
+      <div>
+        <label data-en="Patient Photo (Optional)" data-ur="مریض کی تصویر (اختیاری)">Patient Photo (Optional)</label>
+        <input id="photo" type="file" accept="image/*">
+      </div>
+
+      <div>
+        <label data-en="Medical Reports (PDF or Image)" data-ur="میڈیکل رپورٹس (PDF یا تصویر)">Medical Reports (PDF or Image)</label>
+        <input id="reports" type="file" accept="image/*,.pdf" multiple>
+      </div>
+
+    </div>
+
+    <hr>
+
+    <div class="cardtitle">
+      <h3 data-en="Prescribed Medicines" data-ur="تجویز کردہ ادویات">
+        Prescribed Medicines
+      </h3>
+
+      <button type="button" class="secondary"
+        onclick="addMedicine()"
+        data-en="+ Add Medicine"
+        data-ur="+ دوا شامل کریں">
+        + Add Medicine
+      </button>
+    </div>
+
+    <div id="medicines"></div>
+
+    <p class="muted"
+      data-en="Initially three medicine fields; more can be added as needed."
+      data-ur="ابتدائی طور پر تین ادویات کے خانے؛ ضرورت کے مطابق مزید شامل کیے جا سکتے ہیں۔">
+      Initially three medicine fields; more can be added as needed.
+    </p>
+
+    <div class="grid">
+
+      <div>
+        <label data-en="Visit Date" data-ur="وزٹ کی تاریخ">Visit Date</label>
+        <input id="visitDate" type="date" required>
+      </div>
+  
+      <div>
+  <label data-en="Checked By" data-ur="معائنہ کرنے والے ڈاکٹر">Checked By</label>
+  <select id="doctorName" required>
+    <option value="">Select Doctor</option>
+    <option value="Dr. Muhammad Aslam Faheem">Dr. Muhammad Aslam Faheem</option>
+    <option value="Dr. Haleema Aslam">Dr. Haleema Aslam</option>
+  </select>
+</div>
+
+      <div>
+        <label data-en="Total Fee" data-ur="کل فیس">Total Fee</label>
+        <input id="totalFee" type="number" min="0" value="0"
+          oninput="calculateBalance()">
+      </div>
+
+      <div>
+        <label data-en="Paid Amount" data-ur="وصول شدہ رقم">Paid Amount</label>
+        <input id="paidAmount" type="number" min="0" value="0"
+          oninput="calculateBalance()">
+      </div>
+
+      <div>
+        <label data-en="Remaining Balance" data-ur="بقایا رقم">Remaining Balance</label>
+        <input id="remainingBalance" type="number" readonly value="0">
+      </div>
+
+      <div>
+        <label data-en="Follow-up" data-ur="اگلی ملاقات">Follow-up</label>
+        <input id="followup" type="date">
+      </div>
+
+      <div class="full">
+        <label data-en="Visit Notes" data-ur="ڈاکٹر کے نوٹس">Visit Notes</label>
+        <textarea id="notes"></textarea>
+      </div>
+
+    </div>
+
+    <div class="actions" style="margin-top:15px">
+
+      <button type="submit" id="savePatientBtn"
+        data-en="Save Record" data-ur="ریکارڈ محفوظ کریں">
+        Save Record
+      </button>
+
+      <button type="submit" id="saveAndWhatsAppBtn" class="secondary"
+        data-en="Save & Open WhatsApp"
+        data-ur="محفوظ کریں اور WhatsApp کھولیں">
+        Save & Open WhatsApp
+      </button>
+
+      <button type="button" class="secondary"
+        onclick="resetForm()"
+        data-en="New Form" data-ur="نیا فارم">
+        New Form
+      </button>
+
+    </div>
+
+  </form>
+</section>
+
+<section id="search" class="panel hidden">
+  <div class="cardtitle">
+    <h2 data-en="Patient Search" data-ur="مریض تلاش کریں">Patient Search</h2>
+  <input style="max-width:360px" id="q"
+  data-en-placeholder="Serial No., Name, Address or Phone Number..."
+  data-ur-placeholder="سیریل نمبر، نام، ایڈریس یا فون نمبر..."
+  placeholder="Serial No., Name, Address or Phone Number..."
+  oninput="renderPatients()">  </div>
+
+  <div class="tablewrap">
+   <table id="patientSearchTable">
+      <thead>
+        <tr>
+          <th data-en="Serial No." data-ur="سیریل">Serial No.</th>
+          <th data-en="Name" data-ur="نام">Name</th>
+          <th data-en="Age / Gender" data-ur="عمر / جنس">Age / Gender</th>
+          <th data-en="Phone" data-ur="فون">Phone</th>
+          <th data-en="Visits" data-ur="وزٹس">Visits</th>
+          <th data-en="Actions" data-ur="عمل">Actions</th>
+        </tr>
+      </thead>
+      <tbody id="patientRows"></tbody>
+    </table>
+  </div>
+</section>
+
+<section id="settings" class="panel hidden">
+
+  <h2 data-en="Sync, Backup & Settings"
+      data-ur="سنک، بیک اپ اور سیٹنگز">
+    Sync, Backup & Settings
+  </h2>
+
+  <p data-en="This app first saves records on this device. Enter the Google Apps Script Web App URL for synchronization."
+     data-ur="یہ ایپ پہلے آپ کے اسی ڈیوائس پر ریکارڈ محفوظ کرتی ہے۔ سنک کے لیے Google Apps Script ویب ایپ کا URL درج کریں۔">
+    This app first saves records on this device. Enter the Google Apps Script Web App URL for synchronization.
+  </p>
+
+  <label data-en="Google Apps Script Web App URL"
+         data-ur="Google Apps Script Web App URL">
+    Google Apps Script Web App URL
+  </label>
+
+  <input id="endpoint"
+         placeholder="https://script.google.com/macros/s/.../exec">
+
+  <div class="actions" style="margin:12px 0">
+
+    <button onclick="saveEndpoint()"
+      data-en="Save URL"
+      data-ur="URL محفوظ کریں">
+      Save URL
+    </button>
+
+    <button class="gold" onclick="syncNow()"
+      data-en="Sync Now"
+      data-ur="ابھی سنک کریں">
+      Sync Now
+    </button>
+
+    <button class="secondary" onclick="exportBackup()"
+      data-en="Download JSON Backup"
+      data-ur="JSON بیک اپ ڈاؤن لوڈ">
+      Download JSON Backup
+    </button>
+
+    <label class="btn secondary"
+      data-en="Restore Backup"
+      data-ur="بیک اپ بحال کریں">
+      Restore Backup
+      <input type="file" accept=".json,application/json"
+             onchange="importBackup(event)" hidden>
+    </label>
+
+  </div>
+
+  <p class="muted"
+     data-en="Important: Automatic cloud sync requires Apps Script code installation and Web App deployment. Local data remains in your browser's site storage; save JSON backups regularly."
+     data-ur="اہم: خودکار کلاؤڈ سنک کے لیے Apps Script کوڈ انسٹال اور ویب ایپ Deploy کرنا ضروری ہے۔ مقامی ڈیٹا براؤزر کے ڈیٹا/سائٹ اسٹوریج میں رہتا ہے؛ وقتاً فوقتاً JSON بیک اپ بھی محفوظ کریں۔">
+    Important: Automatic cloud sync requires Apps Script code installation and Web App deployment. Local data remains in your browser's site storage; save JSON backups regularly.
+  </p>
+
+  <div id="syncLog" class="muted"></div>
+
+  <div class="actions" style="margin-top:12px">
+
+    <button onclick="connectGoogle()"
+      data-en="Connect Google Account"
+      data-ur="Google اکاؤنٹ منسلک کریں">
+      Connect Google Account
+    </button>
+
+    <button class="gold" onclick="syncToGoogleCloud()"
+      data-en="Sync Records to Google Cloud"
+      data-ur="Google Cloud میں ریکارڈ سنک کریں">
+      Sync Records to Google Cloud
+    </button>
+
+    <button class="secondary" onclick="syncFromGoogleCloud()"
+      data-en="Restore Records from Cloud"
+      data-ur="Cloud سے ریکارڈ حاصل کریں">
+      Restore Records from Cloud
+    </button>
+
+  </div>
+
+</section>
+  <section id="detail" class="panel hidden"></section>
+<section id="printEditor" class="panel hidden">
+<h2>پرنٹ ہدایات میں ترمیم</h2><label>اضافی ہدایات / Advice</label><textarea id="printAdvice">ڈاکٹر کی ہدایات کے مطابق ادویات استعمال کریں۔</textarea>
+<label>کھانے پینے کی ہدایات / Diet Advice</label><textarea id="dietAdvice">متوازن غذا استعمال کریں اور مناسب مقدار میں پانی پئیں۔</textarea>
+<label>پرنٹ ہیڈر / Clinic Heading</label><input id="printHeading" value="اعوان ہومیوپیتھک کلینک | AWAN HOMOEOPATHIC CLINIC">
+<button onclick="printCurrent()">پرنٹ / Save as PDF</button>
+</section>
+</main>
+<script>
+const DB='awanClinicDB', STORE='patients';let db, currentPrint=null, pendingFiles={};
+const $=id=>document.getElementById(id);
+  let currentLanguage = 'en';
+
+
+function toggleLanguage() {
+  currentLanguage = currentLanguage === 'en' ? 'ur' : 'en';
+
+  document.documentElement.lang = currentLanguage;
+  document.documentElement.dir =
+    currentLanguage === 'ur' ? 'rtl' : 'ltr';
+
+  $('languageToggle').textContent =
+    currentLanguage === 'en' ? 'اردو' : 'English';
+
+  applyLanguage();
+  renderPatients();
+
+  if (!$('followups').classList.contains('hidden')) {
+    loadFollowups();
+  }
+}
+function applyLanguage() {
+  document.querySelectorAll('[data-en][data-ur]').forEach(el => {
+    const english = el.getAttribute('data-en');
+    const urdu = el.getAttribute('data-ur');
+
+    el.textContent = currentLanguage === 'en' ? english : urdu;
+    console.log('Language:', currentLanguage, 'Element:', el.textContent);
+  });
+
+  document.querySelectorAll('[data-en-placeholder][data-ur-placeholder]').forEach(el => {
+    el.placeholder = currentLanguage === 'en'
+      ? el.getAttribute('data-en-placeholder')
+      : el.getAttribute('data-ur-placeholder');
+  });
+}
+
+window.toggleLanguage = toggleLanguage;function openDB(){return new Promise((res,rej)=>{let r=indexedDB.open(DB,1);r.onupgradeneeded=()=>r.result.createObjectStore(STORE,{keyPath:'id'});r.onsuccess=()=>{db=r.result;res()};r.onerror=()=>rej(r.error)})}
+function all(){return new Promise(res=>{let r=db.transaction(STORE).objectStore(STORE).getAll();r.onsuccess=()=>res(r.result||[])})}
+function put(p){return new Promise(res=>{let r=db.transaction(STORE,'readwrite').objectStore(STORE).put(p);r.onsuccess=()=>res()})}
+
+function del(id) {
+  return new Promise((res, rej) => {
+    let r = db.transaction(STORE, 'readwrite')
+      .objectStore(STORE).delete(id);
+    r.onsuccess = () => res();
+    r.onerror = () => rej(r.error);
+  });
+}
+// Smart suggestions are built from records already saved in this device's database.
+const smartSuggestionData = {
+  name: [], age: [], phone: [], address: [], disease: [], notes: [],
+  mname: [], mQuantity: [], mdose: []
+};
+
+function addUniqueSuggestion(list, value) {
+  const text = String(value ?? '').trim();
+  if (text && !list.some(x => x.toLowerCase() === text.toLowerCase())) {
+    list.push(text);
+  }
+}
+
+function formatDiseaseList(value) {
+  // ہر بیماری/علامت الگ لائن میں محفوظ کریں۔
+  // پرانے comma-separated ریکارڈ بھی درست طور پر پڑھیں۔
+  return String(value || '').split(/[\n,]+/).map(part => part.trim()).filter(Boolean)
+    .map(part => part.split(/\s+/).map(word => {
+      if (/^[A-Z0-9-]{2,5}$/.test(word)) return word;
+      return word.charAt(0).toUpperCase() + word.slice(1).toLowerCase();
+    }).join(' ')).join('\n');
+}
+
+async function refreshSmartSuggestions() {
+  const patients = await all();
+  Object.keys(smartSuggestionData).forEach(key => smartSuggestionData[key] = []);
+
+  patients.forEach(patient => {
+    addUniqueSuggestion(smartSuggestionData.name, patient.name);
+    addUniqueSuggestion(smartSuggestionData.age, patient.age);
+    addUniqueSuggestion(smartSuggestionData.phone, patient.phone);
+    addUniqueSuggestion(smartSuggestionData.address, patient.address);
+
+    (patient.visits || []).forEach(visit => {
+      // ہر الگ لائن یا پرانے comma-separated اندراج کو الگ suggestion بنائیں
+      String(visit.disease || '').split(/[\n,]+/).forEach(item => {
+        const diseaseItem = item.trim();
+        addUniqueSuggestion(smartSuggestionData.disease, diseaseItem);
+      });
+      addUniqueSuggestion(smartSuggestionData.notes, visit.notes);
+      (visit.medicines || []).forEach(medicine => {
+        addUniqueSuggestion(smartSuggestionData.mname, medicine.name);
+        addUniqueSuggestion(smartSuggestionData.mQuantity, medicine.Quantity);
+        addUniqueSuggestion(smartSuggestionData.mdose, medicine.dose);
+      });
+    });
+  });
+}
+
+function smartSuggestionKey(field) {
+  if (field.id && smartSuggestionData[field.id]) return field.id;
+  for (const key of ['mname', 'mQuantity', 'mdose']) {
+    if (field.classList && field.classList.contains(key)) return key;
+  }
+  return null;
+}
+
+function closeSmartSuggestions(except = null) {
+  document.querySelectorAll('.smart-suggestions').forEach(box => {
+    if (box !== except) box.remove();
+  });
+}
+ 
+function showSmartSuggestions(field) {
+  const key = smartSuggestionKey(field);
+  if (!key || !field.isConnected) return;
+
+  const host = field.closest('.medicine') || field.parentElement;
+  if (!host) return;
+
+  closeSmartSuggestions();
+  host.classList.add('smart-suggest-host');
+
+  const fieldValue = String(field.value || '');
+  const lastLineBreak = key === 'disease'
+    ? fieldValue.lastIndexOf('\n') : -1;
+
+  const prefix = lastLineBreak >= 0
+    ? fieldValue.slice(0, lastLineBreak + 1) : '';
+
+  const currentPart = lastLineBreak >= 0
+    ? fieldValue.slice(lastLineBreak + 1).trim()
+    : fieldValue.trim();
+
+  const query = currentPart.toLowerCase();
+
+  const matches = smartSuggestionData[key]
+    .filter(value => !query || value.toLowerCase().includes(query))
+    .slice(0, 8);
+
+  if (!matches.length) return;
+
+  const menu = document.createElement('div');
+  menu.className = 'smart-suggestions';
+  menu.setAttribute('role', 'listbox');
+  menu._activeIndex = -1;
+
+  const selectSuggestion = value => {
+    field.value = key === 'disease'
+      ? prefix + formatDiseaseList(value)
+      : value;
+
+    menu.remove();
+    field.focus();
+
+    const end = field.value.length;
+    field.setSelectionRange(end, end);
+
+    field.dispatchEvent(new Event('input', { bubbles: true }));
+  };
+
+  matches.forEach(value => {
+    const option = document.createElement('button');
+    option.type = 'button';
+    option.className = 'smart-suggestion-item';
+    option.textContent = value;
+    option.setAttribute('role', 'option');
+
+    option.addEventListener('mousedown', e => e.preventDefault());
+    option.addEventListener('click', () => selectSuggestion(value));
+
+    menu.appendChild(option);
+  });
+
+  host.appendChild(menu);
+}
+
+const patientFormForSuggestions = document.getElementById('patientForm');
+
+if (patientFormForSuggestions) {
+  patientFormForSuggestions.addEventListener('focusin', event => {
+    if (smartSuggestionKey(event.target)) {
+      showSmartSuggestions(event.target);
+    }
+  });
+
+  patientFormForSuggestions.addEventListener('input', event => {
+    if (smartSuggestionKey(event.target)) {
+      showSmartSuggestions(event.target);
+    }
+  });
+
+  patientFormForSuggestions.addEventListener('keydown', event => {
+    const field = event.target;
+    if (!smartSuggestionKey(field)) return;
+
+    const host = field.closest('.medicine') || field.parentElement;
+    const menu = host?.querySelector('.smart-suggestions');
+    if (!menu) return;
+
+    const options = [...menu.querySelectorAll('.smart-suggestion-item')];
+    if (!options.length) return;
+
+    if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+      event.preventDefault();
+      event.stopPropagation();
+
+      const direction = event.key === 'ArrowDown' ? 1 : -1;
+
+      menu._activeIndex =
+        (menu._activeIndex + direction + options.length) % options.length;
+
+      options.forEach((option, index) => {
+        const active = index === menu._activeIndex;
+        option.classList.toggle('active', active);
+        option.setAttribute('aria-selected', String(active));
+      });
+
+    } else if (event.key === 'Enter' && menu._activeIndex >= 0) {
+      event.preventDefault();
+      event.stopPropagation();
+      options[menu._activeIndex].click();
+
+    } else if (event.key === 'Escape') {
+      event.preventDefault();
+      event.stopPropagation();
+      closeSmartSuggestions();
+    }
+  }, true);
+
+  patientFormForSuggestions.addEventListener('focusout', () => {
+    setTimeout(() => closeSmartSuggestions(), 250);
+  });
+}
+
+
+function show(id) {
+ ['form','search','settings','detail','printEditor','dashboard','followups']
+    .forEach(x => $(x).classList.toggle('hidden', x !== id));
+ if (id === 'form') {
+  const nameBox = $('name');
+  if (nameBox) {
+    nameBox.focus();
+    nameBox.click();
+  }
+}
+
+ if (id === 'search') {
+  renderPatients();
+
+  setTimeout(() => {
+    const searchBox = $('q');
+    if (searchBox) {
+      searchBox.focus();
+      searchBox.click();
+    }
+  }, 300);
+}
+  if (id === 'dashboard') loadDashboard();
+  if (id === 'followups') loadFollowups();
+}
+window.show = show;
+  
+
+async function loadDashboard() {
+  const patients = await all();
+
+  const now = new Date();
+  const today = now.toLocaleDateString('en-CA');
+  const currentMonth = today.slice(0, 7);
+
+  let totalVisits = 0;
+  let todayPatients = 0;
+  let todayVisits = 0;
+
+  let todayIncome = 0;
+  let monthlyIncome = 0;
+  let totalReceived = 0;
+  let totalOutstanding = 0;
+
+  patients.forEach(patient => {
+    const visits = patient.visits || [];
+
+    totalVisits += visits.length;
+
+    const patientVisitedToday = visits.some(visit => {
+      if (!visit.date) return false;
+      return new Date(visit.date).toLocaleDateString('en-CA') === today;
+    });
+
+    if (patientVisitedToday) todayPatients++;
+
+    visits.forEach(visit => {
+      if (visit.date) {
+        const visitDate = new Date(visit.date)
+          .toLocaleDateString('en-CA');
+
+        if (visitDate === today) todayVisits++;
+
+        if (visitDate.slice(0, 7) === currentMonth) {
+          monthlyIncome += Number(visit.paidAmount) || 0;
+        }
+
+        if (visitDate === today) {
+          todayIncome += Number(visit.paidAmount) || 0;
+        }
+      }
+
+      totalReceived += Number(visit.paidAmount) || 0;
+      totalOutstanding += Number(visit.remainingBalance) || 0;
+    });
+  });
+
+  $('totalPatients').textContent = patients.length;
+  $('todayPatients').textContent = todayPatients;
+  $('totalVisits').textContent = totalVisits;
+  $('todayVisits').textContent = todayVisits;
+
+  $('todayIncome').textContent = todayIncome.toLocaleString();
+  $('monthlyIncome').textContent = monthlyIncome.toLocaleString();
+  $('totalReceived').textContent = totalReceived.toLocaleString();
+  $('totalOutstanding').textContent = totalOutstanding.toLocaleString();
+  
+  const outstandingPatients = patients.map(patient => {
+    const outstanding = (patient.visits || []).reduce(
+      (sum, visit) =>
+        sum + (Number(visit.remainingBalance) || 0),
+      0
+    );
+
+    return {
+      id: patient.id,
+      serial: patient.serial,
+      name: patient.name,
+      phone: patient.phone || '',
+      outstanding
+    };
+  })
+  .filter(patient => patient.outstanding > 0)
+  .sort((a, b) => b.outstanding - a.outstanding);
+
+  $('outstandingPatientRows').innerHTML =
+    outstandingPatients.map(patient => `
+      <tr>
+        <td>${esc(patient.serial)}</td>
+        <td>${esc(patient.name)}</td>
+        <td>${esc(patient.phone)}</td>
+        <td style="color:#c00000;font-weight:bold">
+          Rs. ${patient.outstanding.toLocaleString()}
+        </td>
+        <td>
+          <button onclick="viewPatient('${patient.id}')">
+            ${currentLanguage === 'ur' ? 'کھولیں' : 'Open'}
+          </button>
+        </td>
+      </tr>
+    `).join('') || `
+      <tr>
+        <td colspan="5">کوئی بقایا رقم موجود نہیں</td>
+      </tr>
+    `;
+
+}
+
+function calculateBalance() {
+  const total = Number($('totalFee').value) || 0;
+  const paid = Number($('paidAmount').value) || 0;
+
+  $('remainingBalance').value = Math.max(0, total - paid);
+}
+
+
+function addMedicine(data = {}) {
+  let d = document.createElement('div');
+  d.className = 'medicine';
+
+  const isUrdu = currentLanguage === 'ur';
+
+  d.innerHTML = `
+    <input
+      placeholder="${isUrdu ? 'دوا کا نام' : 'Medicine Name'}"
+      class="mname">
+
+    <input
+      placeholder="${isUrdu ? 'مقدار' : 'Quantity'}"
+      class="mQuantity">
+
+    <input
+      placeholder="${isUrdu ? 'خوراک' : 'Dosage'}"
+      class="mdose">
+
+    <button type="button" class="secondary"
+      onclick="this.parentElement.remove()">×</button>
+  `;
+
+  d.querySelector('.mname').value = data.name || '';
+  d.querySelector('.mQuantity').value = data.Quantity || '';
+  d.querySelector('.mdose').value = data.dose || '';
+
+  $('medicines').append(d);
+}
+
+
+function resetForm() {
+  $('patientForm').reset();
+  $('patientId').value = '';
+  $('visitId').value = '';
+  $('medicines').innerHTML = '';
+
+  for (let i = 0; i < 3; i++) addMedicine();
+
+  $('visitDate').value = new Date().toISOString().slice(0, 10);
+
+  const isUrdu = currentLanguage === 'ur';
+
+  $('formTitle').textContent = isUrdu
+    ? 'نیا مریض درج کریں'
+    : 'Add New Patient';
+
+  $('serialLabel').textContent = isUrdu
+    ? 'نیا سیریل نمبر خودکار'
+    : 'New Serial Number (Automatic)';
+
+  pendingFiles = {};
+
+  $('totalFee').value = 0;
+  $('paidAmount').value = 0;
+  $('remainingBalance').value = 0;
+}
+async function fileData(file){return new Promise((resolve,reject)=>{let r=new FileReader();r.onload=()=>resolve({name:file.name,type:file.type,data:r.result});r.onerror=reject;r.readAsDataURL(file)})}
+
+function makeDateClamped(year, month, day) {
+  const first = new Date(year, month, 1);
+  const lastDay = new Date(
+    first.getFullYear(),
+    first.getMonth() + 1,
+    0
+  ).getDate();
+
+  return new Date(
+    first.getFullYear(),
+    first.getMonth(),
+    Math.min(day, lastDay)
+  );
+}
+
+function addMonthsClamped(date, months) {
+  const target = new Date(
+    date.getFullYear(),
+    date.getMonth() + months,
+    1
+  );
+
+  return makeDateClamped(
+    target.getFullYear(),
+    target.getMonth(),
+    date.getDate()
+  );
+}
+
+function calculateAgeFromDOB() {
+  const value = $('dob').value;
+  if (!value) return;
+
+  const [year, month, day] = value.split('-').map(Number);
+  const dob = new Date(year, month - 1, day);
+  const today = new Date();
+
+  today.setHours(0, 0, 0, 0);
+
+  if (dob > today) {
+    $('age').value = '';
+    alert('Date of Birth cannot be in the future.');
+    return;
+  }
+
+  let years = today.getFullYear() - dob.getFullYear();
+
+  let anniversary = makeDateClamped(
+    dob.getFullYear() + years,
+    dob.getMonth(),
+    dob.getDate()
+  );
+
+  if (anniversary > today) years--;
+
+  anniversary = makeDateClamped(
+    dob.getFullYear() + years,
+    dob.getMonth(),
+    dob.getDate()
+  );
+
+  let months =
+    (today.getFullYear() - anniversary.getFullYear()) * 12 +
+    today.getMonth() - anniversary.getMonth();
+
+  let monthDate = addMonthsClamped(anniversary, months);
+
+  if (monthDate > today) {
+    months--;
+    monthDate = addMonthsClamped(anniversary, months);
+  }
+
+  const days = Math.floor(
+    (today - monthDate) / 86400000
+  );
+
+  $('age').value =
+    `${years} years ${months} months ${days} days`;
+}
+
+function calculateDOBFromAge() {
+  const value = $('age').value.trim();
+  if (!value) return;
+
+  const parts = [...value.matchAll(
+    /(\d+)\s*(years?|yrs?|y|months?|mos?|m|days?|d)?/gi
+  )];
+
+  if (!parts.length) return;
+
+  let years = 0;
+  let months = 0;
+  let days = 0;
+  let bareNumberUsed = false;
+
+  parts.forEach(part => {
+    const number = Number(part[1]);
+    const unit = (part[2] || '').toLowerCase();
+
+    if (/^(y|yr|yrs|year|years)$/.test(unit)) {
+      years = number;
+    } else if (/^(m|mo|mos|month|months)$/.test(unit)) {
+      months = number;
+    } else if (/^(d|day|days)$/.test(unit)) {
+      days = number;
+    } else if (!bareNumberUsed) {
+      years = number;
+      bareNumberUsed = true;
+    }
+  });
+
+  if (
+    years < 0 || months < 0 || months > 11 ||
+    days < 0 || days > 31
+  ) return;
+
+  const today = new Date();
+  let dob = makeDateClamped(
+    today.getFullYear() - years,
+    today.getMonth(),
+    today.getDate()
+  );
+
+  dob = addMonthsClamped(dob, -months);
+  dob.setDate(dob.getDate() - days);
+
+  const y = dob.getFullYear();
+  const m = String(dob.getMonth() + 1).padStart(2, '0');
+  const d = String(dob.getDate()).padStart(2, '0');
+
+  $('dob').value = `${y}-${m}-${d}`;
+}
+
+$('dob').addEventListener('change', calculateAgeFromDOB);
+$('age').addEventListener('change', calculateDOBFromAge);
+$('age').addEventListener('blur', calculateDOBFromAge);
+  $('patientForm').onsubmit=async e=>{
+  e.preventDefault();
+
+  const wantsWhatsApp =
+    e.submitter?.id === 'saveAndWhatsAppBtn';
+
+  // WhatsApp window پہلے کھولیں تاکہ browser اسے block نہ کرے
+  let waWindow = wantsWhatsApp
+    ? window.open('about:blank', '_blank')
+    : null;
+
+  let patients=await all(),
+  id=$('patientId').value||crypto.randomUUID(),
+  old=patients.find(p=>p.id===id),
+  visitId=$('visitId').value||crypto.randomUUID();
+
+  let meds=[...document.querySelectorAll('.medicine')]
+    .map(d=>({
+      name:d.querySelector('.mname').value,
+      Quantity:d.querySelector('.mQuantity').value,
+      dose:d.querySelector('.mdose').value
+    }))
+    .filter(m=>m.name||m.Quantity||m.dose);
+
+  let photo=$('photo').files[0]
+    ? await fileData($('photo').files[0])
+    : old?.photo||null;
+
+  let reports=old?.reports||[];
+  for(let f of $('reports').files)
+    reports.push(await fileData(f));
+
+
+let visit = {
+  id: visitId,
+  date: $('visitDate').value,
+
+  // منتخب ڈاکٹر کا نام
+  doctorName: String($('doctorName').value || '').trim(),
+
+  disease: formatDiseaseList($('disease').value),
+  medicines: meds,
+  followup: $('followup').value,
+  notes: $('notes').value,
+
+  totalFee: Number($('totalFee').value) || 0,
+  paidAmount: Number($('paidAmount').value) || 0,
+  remainingBalance: Number($('remainingBalance').value) || 0,
+
+  updatedAt: Date.now()
+};
+
+console.log("VISIT BEFORE SAVE:", JSON.stringify(visit));
+ let visits = old?.visits || [];
+let ix = visits.findIndex(v => v.id === visitId);
+
+if (ix >= 0) {
+
+  // پرانی Payment History محفوظ رکھیں
+  visit.paymentHistory = Array.isArray(visits[ix].paymentHistory)
+    ? visits[ix].paymentHistory
+    : [];
+
+  if (visits[ix].followup === visit.followup) {
+    visit.followupCompleted = visits[ix].followupCompleted === true;
+  } else {
+    visit.followupCompleted = false;
+  }
+
+  visits[ix] = visit;
+} else {
+  visit.followupCompleted = false;
+  visits.push(visit);
+}
+  let p={
+    id,
+    serial:old?.serial||
+      Math.max(0,...patients.map(x=>Number(x.serial)||0))+1,
+    name:$('name').value,
+    age:$('age').value,
+    dob:$('dob').value,
+    gender:$('gender').value,
+    address:$('address').value,
+    phone:$('phone').value,
+    photo,
+    reports,
+    visits,
+   createdAt: old?.createdAt || Date.now(),
+    updatedAt:Date.now(),
+    syncStatus:'pending'
+  };
+
+  await put(p);
+  await refreshSmartSuggestions();
+  scheduleAutoSync();
+
+  // WhatsApp صرف Save & WhatsApp والے بٹن سے کھلے گا
+  if(wantsWhatsApp){
+
+    if(!waWindow){
+      alert('ریکارڈ محفوظ ہوگیا، لیکن براؤزر نے WhatsApp ونڈو روک دی۔');
+    } else {
+      let phone=String(p.phone||'').replace(/\D/g,'');
+
+      if(phone.startsWith('0')){
+        phone='92'+phone.substring(1);
+      }
+
+      if(!phone.startsWith('92')||phone.length!==12){
+        waWindow.close();
+        alert('مریض کا درست پاکستانی موبائل نمبر درج کریں۔');
+      } else {
+        const message=
+          `السلام علیکم ${name}
+اعوان ہومیو پیتھک کلینک پر اعتماد کا شکریہ
+آپ کا پیشنٹ رجسٹریشن نمبر ${serial} ہے
+آئندہ رابطے کے لیے یہ نمبر محفوظ رکھیں شکریہ
+ہم آپ کو بہتر خدمات کی فراہمی کیلئے کوشاں
+اور آپ کی جلد صحت یابی کیلئے دعا گو ہیں `;
+
+
+        waWindow.location.href=
+          'https://wa.me/'+phone+'?text='+encodeURIComponent(message);
+      }
+    }
+  }
+
+  alert('ریکارڈ محفوظ ہوگیا');
+  resetForm();
+  show('search');
+};
+  
+
+
+
+
+async function renderPatients(){
+  let q = ($('q')?.value || '').trim().toLowerCase();
+  let ps = await all();
+
+  if (q) {
+    // سرچ کرنے پر تمام پرانے اور نئے مریض
+    ps = ps.filter(p =>
+      [p.serial, p.name, p.address, p.phone]
+        .some(v => String(v || '').toLowerCase().includes(q))
+    );
+  } else {
+    // سرچ خالی ہو تو صرف آج کے مریض
+    const now = new Date();
+    const today = [
+      now.getFullYear(),
+      String(now.getMonth() + 1).padStart(2, '0'),
+      String(now.getDate()).padStart(2, '0')
+    ].join('-');
+
+    ps = ps.filter(p => {
+      if (!p.createdAt) return false;
+
+      const d = new Date(Number(p.createdAt));
+      if (isNaN(d.getTime())) return false;
+
+      const patientDate = [
+        d.getFullYear(),
+        String(d.getMonth() + 1).padStart(2, '0'),
+        String(d.getDate()).padStart(2, '0')
+      ].join('-');
+
+      return patientDate === today;
+    });
+  }
+
+  // تازہ ترین مریض سب سے اوپر
+  ps.sort((a, b) =>
+    Number(b.createdAt || 0) - Number(a.createdAt || 0)
+  );
+
+  const isUrdu = currentLanguage === 'ur';
+
+  $('patientRows').innerHTML = ps.map(p => `
+    <tr>
+      <td class="serial-cell">${p.serial}</td>
+      <td class="name-cell">${esc(p.name)}</td>
+      <td class="age-cell">${esc(p.age)}<br>${esc(p.gender)}</td>
+      <td>${esc(p.phone || '')}</td>
+      <td>${(p.visits || []).length}</td>
+      <td class="action-cell">
+        <div class="patient-actions">
+          <button onclick="viewPatient('${p.id}')">
+            ${isUrdu ? 'ہسٹری' : 'History'}
+          </button>
+          <button class="secondary" onclick="editPatient('${p.id}')">
+            ${isUrdu ? 'نئی وزٹ / ایڈٹ' : 'New Visit / Edit'}
+          </button>
+          <button class="secondary" onclick="openWhatsApp('${encodeURIComponent(p.phone || '')}','${encodeURIComponent(p.name || '')}','${p.serial}')">
+            WhatsApp
+          </button>
+          <button
+            style="background:#dc2626;color:white;"
+            onclick="deletePatient('${p.id}')">
+            ${isUrdu ? 'حذف کریں' : 'Delete'}
+          </button>
+        </div>
+      </td>
+    </tr>
+  `).join('') || `
+    <tr>
+      <td colspan="6">
+        ${isUrdu ? 'کوئی مریض نہیں ملا' : 'No patients found'}
+      </td>
+    </tr>
+  `;
+}
+
+
+function openWhatsApp(phone,name,serial){
+  phone=decodeURIComponent(phone).replace(/\D/g,'');
+
+  if(phone.startsWith('0')){
+    phone='92'+phone.substring(1);
+  }
+
+  if(!phone.startsWith('92') || phone.length!==12){
+    alert('مریض کا درست پاکستانی موبائل نمبر درج کریں۔');
+    return;
+  }
+
+  name=decodeURIComponent(name);
+
+  const message=
+          `السلام علیکم ${name}
+اعوان ہومیو پیتھک کلینک پر اعتماد کا شکریہ
+آپ کا پیشنٹ رجسٹریشن نمبر ${serial} ہے
+آئندہ رابطے کے لیے یہ نمبر محفوظ رکھیں شکریہ
+ہم آپ کو بہتر خدمات کی فراہمی کیلئے کوشاں
+اور آپ کی جلد صحت یابی کیلئے دعا گو ہیں `;
+
+  window.open(
+    'https://wa.me/'+phone+'?text='+encodeURIComponent(message),
+    '_blank'
+  );
+}
+
+function getLocalToday(){
+  const d = new Date();
+  return d.getFullYear() + '-' +
+    String(d.getMonth()+1).padStart(2,'0') + '-' +
+    String(d.getDate()).padStart(2,'0');
+}
+
+
+
+
+async function loadFollowups() {
+  const patients = await all();
+  const today = getLocalToday();
+  const isUrdu = currentLanguage === 'ur';
+  let records = [];
+
+  patients.forEach(p => {
+    (p.visits || []).forEach(v => {
+      const date = toDateInputValue(v.followup);
+      if (!date) return;
+      if (v.followupCompleted === true) return;
+
+      records.push({
+        patientId: p.id,
+        visitId: v.id,
+        serial: p.serial,
+        name: p.name || '',
+        phone: p.phone || '',
+        date: date
+      });
+    });
+  });
+
+  records.sort((a, b) => a.date.localeCompare(b.date));
+
+ const dueToday = records.filter(x => x.date === today);
+
+const overdue = records.filter(x => x.date < today);
+
+const todayDate = new Date(today + 'T00:00:00');
+const fiveDaysLater = new Date(todayDate);
+fiveDaysLater.setDate(fiveDaysLater.getDate() + 5);
+
+const endDate = [
+  fiveDaysLater.getFullYear(),
+  String(fiveDaysLater.getMonth() + 1).padStart(2, '0'),
+  String(fiveDaysLater.getDate()).padStart(2, '0')
+].join('-');
+
+const upcoming = records.filter(
+  x => x.date > today && x.date <= endDate
+);
+  $('dueTodayCount').textContent = dueToday.length;
+  $('overdueCount').textContent = overdue.length;
+  $('upcomingCount').textContent = upcoming.length;
+
+  function renderRows(list, emptyMessage) {
+    return list.map(x => {
+      const parts = x.date.split('-');
+      const displayDate = parts[2] + '/' + parts[1] + '/' + parts[0];
+
+      return `
+        <tr>
+          <td>${esc(x.serial)}</td>
+          <td>${esc(x.name)}</td>
+          <td>${esc(x.phone)}</td>
+          <td>${displayDate}</td>
+          <td>
+            <div class="actions">
+
+              <button class="secondary"
+                onclick="openFollowupWhatsApp(
+                  '${encodeURIComponent(x.phone)}',
+                  '${encodeURIComponent(x.name)}',
+                  '${x.serial}',
+                  '${x.date}'
+                )">
+                ${isUrdu ? 'WhatsApp یاددہانی' : 'WhatsApp Reminder'}
+              </button>
+
+              <button class="gold"
+                onclick="markFollowupCompleted(
+                  '${x.patientId}',
+                  '${x.visitId}'
+                )">
+                ${isUrdu ? 'فالو اَپ مکمل' : 'Mark Completed'}
+              </button>
+
+              <button
+                onclick="viewPatient('${x.patientId}')">
+                ${isUrdu ? 'مریض کی ہسٹری' : 'Patient History'}
+              </button>
+
+            </div>
+          </td>
+        </tr>
+      `;
+    }).join('') ||
+    `<tr><td colspan="5">${emptyMessage}</td></tr>`;
+  }
+
+  $('dueTodayRows').innerHTML =
+    renderRows(
+      dueToday,
+      isUrdu ? 'آج کوئی فالو اَپ مریض نہیں' : 'No follow-up patients due today'
+    );
+
+  $('overdueRows').innerHTML =
+    renderRows(
+      overdue,
+      isUrdu ? 'کوئی پرانا فالو اَپ مریض نہیں' : 'No overdue follow-ups'
+    );
+
+  $('upcomingRows').innerHTML =
+    renderRows(
+      upcoming,
+      isUrdu ? 'کوئی آنے والا فالو اَپ مریض نہیں' : 'No upcoming follow-ups'
+    );
+}
+async function markFollowupCompleted(patientId, visitId) {
+  const patients = await all();
+  const patient = patients.find(p => p.id === patientId);
+
+  if (!patient) {
+    alert('مریض کا ریکارڈ نہیں ملا۔');
+    return;
+  }
+
+  const visit = (patient.visits || []).find(v => v.id === visitId);
+
+  if (!visit) {
+    alert('وزٹ کا ریکارڈ نہیں ملا۔');
+    return;
+  }
+
+  if (!confirm('کیا آپ اس فالو اَپ کو مکمل نشان زد کرنا چاہتے ہیں؟')) {
+    return;
+  }
+
+  visit.followupCompleted = true;
+  visit.updatedAt = Date.now();
+
+  patient.updatedAt = Date.now();
+  patient.syncStatus = 'pending';
+
+  await put(patient);
+  scheduleAutoSync();
+
+  alert('فالو اَپ مکمل ہوگیا۔');
+  await loadFollowups();
+}
+function openFollowupWhatsApp(phone,name,serial,date){
+
+  phone=decodeURIComponent(phone).replace(/\D/g,'');
+
+  if(phone.startsWith('0')){
+    phone='92'+phone.substring(1);
+  }
+
+  if(!phone.startsWith('92') || phone.length!==12){
+    alert('مریض کا درست پاکستانی موبائل نمبر درج کریں۔');
+    return;
+  }
+
+  name=decodeURIComponent(name);
+
+  const parts=date.split('-');
+  const displayDate=
+    parts[2]+'/'+parts[1]+'/'+parts[0];
+
+  const message=
+    `السلام علیکم ${name}
+اعوان ہومیو پیتھک کلینک کی طرف سے یاددہانی ہے کہ آپ کی اگلی وزٹ کی تاریخ ${displayDate} مقرر ہے۔
+دوا جاری رکھنے اور مکمل صحت یابی کیلئے آپ سے گزارش ہے کہ مقررہ تاریخ پر کلینک تشریف لائیں۔ 
+آپ کا پیشنٹ رجسٹریشن نمبر : ${serial} ہے
+شکریہ
+اعوان ہومیو پیتھک کلینک فتح جنگ`;
+
+  window.open(
+    'https://wa.me/'+phone+'?text='+encodeURIComponent(message),
+    '_blank'
+  );
+}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+
+function toDateInputValue(value) {
+  if (!value) return '';
+
+  const str = String(value).trim();
+
+  // پہلے سے درست YYYY-MM-DD تاریخ
+  const iso = str.match(/^(\d{4}-\d{2}-\d{2})/);
+  if (iso) return iso[1];
+
+  // پرانی تاریخ مثلاً Mon Dec 14 2026
+  const d = new Date(str);
+
+  if (isNaN(d.getTime())) return '';
+
+  const year = d.getFullYear();
+  const month = String(d.getMonth() + 1).padStart(2, '0');
+  const day = String(d.getDate()).padStart(2, '0');
+
+  return `${year}-${month}-${day}`;
+}
+async function editPatient(id, visitId = null) {
+  let p = (await all()).find(x => x.id === id);
+  if (!p) return;
+
+  const isUrdu = currentLanguage === 'ur';
+
+  show('form');
+
+  $('patientId').value = id;
+  $('name').value = p.name;
+  $('age').value = p.age;
+  $('dob').value = p.dob || '';
+  $('gender').value = p.gender;
+  $('address').value = p.address;
+  $('phone').value = p.phone || '';
+
+  $('serialLabel').textContent =
+    (isUrdu ? 'سیریل نمبر: ' : 'Serial No.: ') + p.serial;
+
+  $('formTitle').textContent = isUrdu
+    ? 'مریض کا ریکارڈ / وزٹ درج کریں'
+    : 'Patient Record / Add Visit';
+
+  let v = visitId ? p.visits.find(x => x.id === visitId) : null;
+
+  $('visitId').value = v?.id || '';
+  $('doctorName').value = v?.doctorName || '';
+  $('disease').value = formatDiseaseList(v?.disease || '');
+  $('visitDate').value = toDateInputValue(v?.date) || new Date().toISOString().slice(0, 10);
+$('followup').value = toDateInputValue(v?.followup);  $('notes').value = v?.notes || '';
+
+  $('totalFee').value = v?.totalFee || 0;
+  $('paidAmount').value = v?.paidAmount || 0;
+  calculateBalance();
+
+  $('medicines').innerHTML = '';
+  (v?.medicines || [{}, {}, {}]).forEach(addMedicine);
+}
+
+async function viewPatient(id) {
+  let p = (await all()).find(x => x.id === id);
+
+  if (!p) {
+    alert(currentLanguage === 'ur'
+      ? 'مریض کا ریکارڈ نہیں ملا'
+      : 'Patient record not found');
+    return;
+  }
+
+  currentPrint = p;
+
+  const isUrdu = currentLanguage === 'ur';
+
+  const visits = [...(p.visits || [])].sort((a, b) =>
+    String(b.date || '').localeCompare(String(a.date || ''))
+  );
+
+ const reports = p.reports || [];
+
+const totalOutstanding = visits.reduce(
+  (sum, v) => sum + (Number(v.remainingBalance) || 0),
+  0
+);
+
+show('detail');
+  $('detail').innerHTML = `
+    <div class="cardtitle">
+      <h2>
+        ${esc(p.name)}
+        <span class="pill">#${p.serial}</span>
+      </h2>
+
+      <div class="actions">
+        <button onclick="editPatient('${id}')">
+          ${isUrdu ? 'نئی وزٹ' : 'New Visit'}
+        </button>
+
+       <button class="gold"
+  onclick="openPrint('${id}','${visits[0]?.id || ''}')">
+  ${isUrdu ? 'پرنٹ تیار کریں' : 'Prepare Prescription'}
+</button>      </div>
+    </div>
+
+    <h3>${isUrdu ? 'مریض کی تفصیلات' : 'Patient Information'}</h3>
+
+    <p>
+      ${isUrdu ? 'عمر' : 'Age'}: ${esc(p.age)}
+      · ${isUrdu ? 'جنس' : 'Gender'}: ${esc(p.gender)}
+      · ${isUrdu ? 'فون' : 'Phone'}: ${esc(p.phone || '')}
+    </p>
+
+    <p>
+      ${isUrdu ? 'ایڈریس' : 'Address'}: ${esc(p.address)}
+    </p>
+        <div class="panel" style="border:2px solid #dc2626;margin:15px 0;">
+
+      <h3 style="color:#dc2626;">
+        ${isUrdu ? 'کل بقایا رقم' : 'Total Outstanding'}
+      </h3>
+
+      <h2 style="color:#dc2626;">
+        Rs. ${totalOutstanding.toLocaleString()}
+      </h2>
+
+      ${totalOutstanding > 0 ? `
+        <button
+          style="background:#dc2626;color:white;"
+          onclick="collectPatientPayment('${id}')">
+          ${isUrdu ? 'ادائیگی وصول کریں' : 'Collect Payment'}
+        </button>
+      ` : `
+        <p style="color:green;">
+          ${isUrdu ? 'کوئی بقایا رقم نہیں' : 'No Outstanding Balance'}
+        </p>
+      `}
+
+    </div>
+
+    ${p.photo ? `
+      <img src="${p.photo.data}"
+        style="max-width:130px;max-height:130px">
+    ` : ''}
+
+    <h3>${isUrdu ? 'میڈیکل رپورٹس' : 'Medical Reports'}</h3>
+
+    ${reports.length ? reports.map((r, i) => `
+      <a href="${r.data}" download="${esc(r.name)}">
+        ${esc(r.name)}
+      </a><br>
+    `).join('') :
+      `<p>${isUrdu ? 'کوئی رپورٹ موجود نہیں' : 'No reports available'}</p>`
+    }
+
+    <h3>
+      ${isUrdu ? 'مریض کی مکمل وزٹ ہسٹری' : 'Complete Visit History'}
+      (${visits.length})
+    </h3>
+
+    ${visits.length ? visits.map((v, index) => {
+
+      const medicines = v.medicines || [];
+      const followupDate = v.followup
+  ? String(v.followup).slice(0, 10).split('-').reverse().join('/')
+  : '';
+
+      const totalFee = v.totalFee ?? v.charges;
+      const paidAmount = v.paidAmount ?? v.paid;
+      const remainingBalance = v.remainingBalance;
+
+      return `
+        <div class="panel">
+
+          <h3>
+            ${isUrdu ? 'وزٹ نمبر' : 'Visit No.'} ${visits.length - index}
+          </h3>
+
+          <b>
+            ${isUrdu ? 'تاریخ' : 'Date'}:
+            ${esc(v.date || '')}
+          </b>
+          <p>
+  <b>${isUrdu ? 'معائنہ کرنے والے ڈاکٹر' : 'Checked By'}:</b>
+  ${esc(v.doctorName || (isUrdu ? 'درج نہیں' : 'Not recorded'))}
+</p>
+          ${followupDate ? `
+  <p>
+    <b>${isUrdu ? 'اگلی ملاقات' : 'Follow-up Date'}:</b>
+    ${esc(followupDate)}
+  </p>
+` : ''}
+
+          <p style="white-space:pre-line">
+            <b>${isUrdu ? 'بیماری' : 'Case Details'}:</b><br>
+            ${esc(v.disease || '')}
+          </p>
+
+          <p>
+            <b>${isUrdu ? 'ادویات' : 'Medicines'}:</b><br>
+
+            ${medicines.length ? medicines.map(m =>
+              esc([m.name, m.Quantity, m.dose]
+                .filter(Boolean).join(' — '))
+            ).join('<br>') :
+              (isUrdu ? 'کوئی دوا درج نہیں' : 'No medicines recorded')
+            }
+          </p>
+
+          ${totalFee != null || paidAmount != null || remainingBalance != null ? `
+            <p>
+              <b>${isUrdu ? 'کل فیس' : 'Total Fee'}:</b>
+              ${esc(totalFee ?? 0)}
+              ·
+              <b>${isUrdu ? 'وصول شدہ' : 'Paid'}:</b>
+              ${esc(paidAmount ?? 0)}
+              ·
+              <b>${isUrdu ? 'بقایا' : 'Balance'}:</b>
+              ${esc(remainingBalance ?? 0)}
+            </p>
+          ` : ''}
+
+                    ${(v.paymentHistory || []).length ? `
+            <div style="margin:10px 0;padding:10px;background:#f1f5f9;border-radius:8px;">
+              <b>${isUrdu ? 'ادائیگیوں کی تاریخ' : 'Payment History'}:</b>
+
+              ${(v.paymentHistory || []).map(payment => `
+                <p style="margin:6px 0;">
+                  ${isUrdu ? 'تاریخ' : 'Date'}:
+                  ${esc(payment.date || '')}
+                  ·
+                  ${isUrdu ? 'رقم' : 'Amount'}:
+                  Rs. ${esc(payment.amount || 0)}
+                </p>
+              `).join('')}
+            </div>
+          ` : ''}
+          ${v.notes ? `
+            <p>
+              <b>${isUrdu ? 'نوٹس' : 'Notes'}:</b><br>
+              ${esc(v.notes)}
+            </p>
+          ` : ''}
+
+          <div class="actions">
+
+            <button class="secondary"
+              onclick="editPatient('${id}','${v.id}')">
+              ${isUrdu ? 'اس وزٹ میں ترمیم' : 'Edit This Visit'}
+            </button>
+
+            <button class="gold"
+              onclick="openPrint('${id}','${v.id}')">
+              ${isUrdu ? 'اس وزٹ کا نسخہ پرنٹ کریں' : 'Print This Prescription'}
+            </button>
+
+          </div>
+
+        </div>
+      `;
+    }).join('') :
+      `<p>${isUrdu ? 'ابھی کوئی وزٹ موجود نہیں' : 'No visits available yet'}</p>`
+    }
+  `;
+}
+  async function collectPatientPayment(patientId) {
+  const patients = await all();
+  const patient = patients.find(p => p.id === patientId);
+
+  if (!patient) {
+    alert('مریض کا ریکارڈ نہیں ملا۔');
+    return;
+  }
+
+  const totalBalance = (patient.visits || []).reduce(
+    (sum, visit) => sum + (Number(visit.remainingBalance) || 0),
+    0
+  );
+
+  if (totalBalance <= 0) {
+    alert('اس مریض کا کوئی بقایا نہیں ہے۔');
+    return;
+  }
+
+  const amount = Number(
+    prompt('کل بقایا: ' + totalBalance + '\nوصول شدہ رقم درج کریں:')
+  );
+
+  if (!Number.isFinite(amount) || amount <= 0) {
+    alert('درست رقم درج کریں۔');
+    return;
+  }
+
+  if (amount > totalBalance) {
+    alert('وصول شدہ رقم کل بقایا سے زیادہ نہیں ہو سکتی۔');
+    return;
+  }
+
+  let remainingPayment = amount;
+
+  const visits = [...(patient.visits || [])].sort(
+    (a, b) => String(a.date || '').localeCompare(String(b.date || ''))
+  );
+
+  for (const visit of visits) {
+    if (remainingPayment <= 0) break;
+
+    const balance = Number(visit.remainingBalance) || 0;
+    if (balance <= 0) continue;
+
+    const received = Math.min(balance, remainingPayment);
+
+    visit.paidAmount =
+      (Number(visit.paidAmount) || 0) + received;
+
+    visit.remainingBalance = balance - received;
+
+    if (!Array.isArray(visit.paymentHistory)) {
+      visit.paymentHistory = [];
+    }
+
+    visit.paymentHistory.push({
+      id: crypto.randomUUID(),
+      date: new Date().toISOString(),
+      amount: received
+    });
+
+    visit.updatedAt = Date.now();
+    remainingPayment -= received;
+  }
+
+  patient.visits = visits;
+  patient.updatedAt = Date.now();
+  patient.syncStatus = 'pending';
+
+  await put(patient);
+  scheduleAutoSync();
+
+  alert('ادائیگی کامیابی سے محفوظ ہو گئی۔');
+
+  await viewPatient(patientId);
+}
+async function openPrint(id, visitId){
+  currentPrint = (await all()).find(p => p.id === id);
+  if (!currentPrint) {
+    alert('مریض کا ریکارڈ نہیں ملا');
+    return;
+  }
+
+  currentPrintVisit = currentPrint.visits.find(v => v.id === visitId);
+
+  if (!currentPrintVisit) {
+    alert('منتخب وزٹ کا ریکارڈ نہیں ملا');
+    return;
+  }
+
+  show('printEditor');
+}
+  
+
+function printCurrent() {
+  if (!currentPrint || !currentPrintVisit) {
+    alert('Patient or visit record not found');
+    return;
+  }
+
+  const p = currentPrint;
+  const v = currentPrintVisit;
+
+  const ad = esc($('printAdvice').value);
+  const diet = esc($('dietAdvice').value);
+  const head = esc($('printHeading').value);
+
+  const medicines = (v.medicines || []).map(m => `
+    <tr>
+      <td>${esc(m.name)}</td>
+      <td>${esc(m.Quantity)}</td>
+      <td>${esc(m.dose)}</td>
+    </tr>
+  `).join('');
+
+  const w = window.open('', '_blank');
+  if (!w) {
+    alert('Please allow pop-ups to print the prescription.');
+    return;
+  }
+
+  w.document.write(`
+    <!doctype html>
+    <html lang="en" dir="ltr">
+    <head>
+      <meta charset="utf-8">
+      <title>Patient Prescription</title>
+      <style>
+        @page {
+          size: 175mm 230mm;
+          margin: 10mm;
+        }
+        body {
+          font-family: Arial, sans-serif;
+          color: #173b34;
+          font-size: 14px;
+          direction: ltr;
+          text-align: left;
+        }
+        h2, h3, p {
+          text-align: left;
+        }
+        table {
+          width: 100%;
+          border-collapse: collapse;
+          direction: ltr;
+        }
+        th, td {
+          border: 1px solid #aaa;
+          padding: 8px;
+          text-align: left;
+        }
+        th {
+          background: #edf3f0;
+        }
+   /* Patient Search Table Alignment */
+
+#patientSearchTable {
+  width: 100%;
+  table-layout: auto;
+  direction: ltr;
+  border-collapse: collapse;
+}
+
+#patientSearchTable th,
+#patientSearchTable td {
+  text-align: left;
+  vertical-align: middle;
+  padding: 8px 6px;
+}
+
+#patientSearchTable th:nth-child(2),
+#patientSearchTable td:nth-child(2) {
+  text-align: left;
+  white-space: normal;
+  min-width: 150px;
+}
+#patientSearchTable th:nth-child(1),
+#patientSearchTable td:nth-child(1) {
+  width: 65px;
+  text-align: center;
+}
+
+#patientSearchTable th:nth-child(2),
+#patientSearchTable td:nth-child(2) {
+  width: 180px;
+  text-align: left !important;
+  padding-left: 12px;
+}
+
+#patientSearchTable th:nth-child(3),
+#patientSearchTable td:nth-child(3) {
+  width: 100px;
+}
+/* Patient Search Final Layout */
+
+#patientSearchTable {
+  width: 100%;
+  table-layout: auto;
+  border-collapse: collapse;
+  direction: ltr;
+}
+
+#patientSearchTable th,
+#patientSearchTable td {
+  padding: 9px 8px;
+  vertical-align: middle;
+}
+
+#patientSearchTable .serial-cell {
+  width: 55px;
+  min-width: 55px;
+  text-align: center;
+  white-space: nowrap;
+}
+
+#patientSearchTable .name-cell {
+  text-align: left !important;
+  min-width: 170px;
+  padding-left: 12px;
+}
+
+#patientSearchTable .age-cell {
+  min-width: 95px;
+}
+
+#patientSearchTable .patient-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+#patientSearchTable .patient-actions button {
+  white-space: nowrap;
+  margin: 2px;
+}</style>
+    </head>
     <body>
       <h2>${head}</h2>
       <hr>
